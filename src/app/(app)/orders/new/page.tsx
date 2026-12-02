@@ -1,5 +1,7 @@
 "use client";
 
+import { commerceLabel } from "@/app/(app)/orders/commerce-labels";
+
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -100,8 +102,8 @@ export default function NewOrderPage() {
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     const name = customerOptions.find((c) => c.id === customer)?.name;
-    toast.success("Order created", {
-      description: `${name ? `${name}'s order` : "New order"} for ${usd(total)} has been placed.`,
+    toast.success("주문을 등록했습니다", {
+      description: `${name ? `${name} 고객의 주문` : "새 주문"}을 총 ${usd(total)}로 등록했습니다.`,
     });
     router.push("/orders");
   }
@@ -116,24 +118,24 @@ export default function NewOrderPage() {
           className="-ml-2 gap-2 text-muted-foreground"
         >
           <Link href="/orders">
-            <IconArrowLeft className="size-4" /> Back to orders
+            <IconArrowLeft className="size-4" /> 주문 목록으로
           </Link>
         </Button>
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
-          <h1 className="text-2xl font-semibold tracking-tight">Create Order</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">주문 등록</h1>
           <p className="text-sm text-muted-foreground">
-            Add a new order manually and send it straight to fulfilment.
+            주문을 직접 등록하고 바로 출고 처리할 수 있습니다.
           </p>
         </div>
         <div className="flex items-center gap-2">
           <Button variant="outline" asChild>
-            <Link href="/orders">Cancel</Link>
+            <Link href="/orders">취소</Link>
           </Button>
           <Button type="submit" className="gap-2">
-            <IconDeviceFloppy className="size-4" /> Save order
+            <IconDeviceFloppy className="size-4" /> 주문 저장
           </Button>
         </div>
       </div>
@@ -143,14 +145,14 @@ export default function NewOrderPage() {
           {/* Customer */}
           <Card>
             <CardHeader>
-              <CardTitle>Customer</CardTitle>
-              <CardDescription>Who is this order for?</CardDescription>
+              <CardTitle>고객</CardTitle>
+              <CardDescription>주문할 고객을 선택하세요.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-2">
-              <Label htmlFor="customer">Customer</Label>
+              <Label htmlFor="customer">고객</Label>
               <Select value={customer} onValueChange={setCustomer}>
                 <SelectTrigger id="customer" className="w-full">
-                  <SelectValue placeholder="Select a customer" />
+                  <SelectValue placeholder="고객 선택" />
                 </SelectTrigger>
                 <SelectContent>
                   {customerOptions.map((c) => (
@@ -161,7 +163,7 @@ export default function NewOrderPage() {
                 </SelectContent>
               </Select>
               <p className="text-xs text-muted-foreground">
-                Can&apos;t find them? Create the customer first, then add the order.
+                원하는 고객이 없으면 고객을 먼저 등록한 뒤 주문을 추가하세요.
               </p>
             </CardContent>
           </Card>
@@ -169,17 +171,17 @@ export default function NewOrderPage() {
           {/* Line items */}
           <Card>
             <CardHeader>
-              <CardTitle>Line items</CardTitle>
+              <CardTitle>청구 항목</CardTitle>
               <CardDescription>
-                Add the products included in this order.
+                이 주문에 포함할 상품을 추가하세요.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               {/* Column labels (sm+) */}
               <div className="hidden gap-3 sm:grid sm:grid-cols-[1fr_5rem_7rem_2.25rem]">
-                <Label className="text-xs text-muted-foreground">Product</Label>
-                <Label className="text-xs text-muted-foreground">Qty</Label>
-                <Label className="text-xs text-muted-foreground">Unit price</Label>
+                <Label className="text-xs text-muted-foreground">상품</Label>
+                <Label className="text-xs text-muted-foreground">수량</Label>
+                <Label className="text-xs text-muted-foreground">단가</Label>
                 <span />
               </div>
 
@@ -192,13 +194,13 @@ export default function NewOrderPage() {
                     className="grid gap-3 sm:grid-cols-[1fr_5rem_7rem_2.25rem] sm:items-center"
                   >
                     <div className="space-y-1.5">
-                      <Label className="sm:hidden">Product</Label>
+                      <Label className="sm:hidden">상품</Label>
                       <Select
                         value={it.productId}
                         onValueChange={(v) => onProductChange(it.key, v)}
                       >
                         <SelectTrigger className="w-full">
-                          <SelectValue placeholder="Select a product" />
+                          <SelectValue placeholder="상품 선택" />
                         </SelectTrigger>
                         <SelectContent>
                           {productList.map((p) => (
@@ -211,19 +213,19 @@ export default function NewOrderPage() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <Label className="sm:hidden">Qty</Label>
+                      <Label className="sm:hidden">수량</Label>
                       <Input
                         type="number"
                         min="1"
                         value={it.qty}
                         onChange={(e) => updateItem(it.key, { qty: e.target.value })}
                         className="tabular-nums"
-                        aria-label="Quantity"
+                        aria-label="수량"
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <Label className="sm:hidden">Unit price</Label>
+                      <Label className="sm:hidden">단가</Label>
                       <div className="relative">
                         <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
                           $
@@ -238,7 +240,7 @@ export default function NewOrderPage() {
                           }
                           placeholder="0.00"
                           className="pl-7 tabular-nums"
-                          aria-label="Unit price"
+                          aria-label="단가"
                         />
                       </div>
                     </div>
@@ -250,14 +252,14 @@ export default function NewOrderPage() {
                       className="size-9 justify-self-end text-muted-foreground hover:text-foreground"
                       onClick={() => removeItem(it.key)}
                       disabled={items.length === 1}
-                      aria-label="Remove item"
+                      aria-label="항목 삭제"
                     >
                       <IconTrash className="size-4" />
                     </Button>
 
                     {lineTotal > 0 && (
                       <p className="text-xs text-muted-foreground tabular-nums sm:hidden">
-                        Line total: {usd(lineTotal)}
+                        항목 합계 {usd(lineTotal)}
                       </p>
                     )}
                   </div>
@@ -271,7 +273,7 @@ export default function NewOrderPage() {
                 onClick={addItem}
                 className="gap-2"
               >
-                <IconPlus className="size-4" /> Add item
+                <IconPlus className="size-4" /> 항목 추가
               </Button>
             </CardContent>
           </Card>
@@ -279,21 +281,21 @@ export default function NewOrderPage() {
           {/* Shipping */}
           <Card>
             <CardHeader>
-              <CardTitle>Shipping</CardTitle>
-              <CardDescription>Where should this order be delivered?</CardDescription>
+              <CardTitle>배송</CardTitle>
+              <CardDescription>이 주문을 받을 주소를 입력하세요.</CardDescription>
             </CardHeader>
             <CardContent className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor="ship-name">Recipient name</Label>
+                <Label htmlFor="ship-name">수령인 이름</Label>
                 <Input
                   id="ship-name"
                   value={shipName}
                   onChange={(e) => setShipName(e.target.value)}
-                  placeholder="e.g. Emma Carter"
+                  placeholder="예: 김민지"
                 />
               </div>
               <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor="address1">Address line 1</Label>
+                <Label htmlFor="address1">기본 주소</Label>
                 <Input
                   id="address1"
                   value={address1}
@@ -302,16 +304,16 @@ export default function NewOrderPage() {
                 />
               </div>
               <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor="address2">Address line 2</Label>
+                <Label htmlFor="address2">상세 주소</Label>
                 <Input
                   id="address2"
                   value={address2}
                   onChange={(e) => setAddress2(e.target.value)}
-                  placeholder="Apt, suite, unit (optional)"
+                  placeholder="동·호수 등 상세 주소(선택)"
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="city">City</Label>
+                <Label htmlFor="city">도시</Label>
                 <Input
                   id="city"
                   value={city}
@@ -320,7 +322,7 @@ export default function NewOrderPage() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="region">State / Region</Label>
+                <Label htmlFor="region">시·도</Label>
                 <Input
                   id="region"
                   value={region}
@@ -329,7 +331,7 @@ export default function NewOrderPage() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="zip">ZIP / Postal code</Label>
+                <Label htmlFor="zip">우편번호</Label>
                 <Input
                   id="zip"
                   value={zip}
@@ -339,15 +341,15 @@ export default function NewOrderPage() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="country">Country</Label>
+                <Label htmlFor="country">국가</Label>
                 <Select value={country} onValueChange={setCountry}>
                   <SelectTrigger id="country" className="w-full">
-                    <SelectValue placeholder="Select country" />
+                    <SelectValue placeholder="국가 선택" />
                   </SelectTrigger>
                   <SelectContent>
                     {countries.map((c) => (
                       <SelectItem key={c} value={c}>
-                        {c}
+                        {commerceLabel(c)}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -361,14 +363,14 @@ export default function NewOrderPage() {
         <div className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>Payment</CardTitle>
-              <CardDescription>How is the customer paying?</CardDescription>
+              <CardTitle>결제</CardTitle>
+              <CardDescription>고객이 사용할 결제 수단을 선택하세요.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-2">
-              <Label htmlFor="method">Payment method</Label>
+              <Label htmlFor="method">결제 수단</Label>
               <Select value={method} onValueChange={setMethod}>
                 <SelectTrigger id="method" className="w-full">
-                  <SelectValue placeholder="Select method" />
+                  <SelectValue placeholder="결제 수단 선택" />
                 </SelectTrigger>
                 <SelectContent>
                   {paymentMethods.map((m) => (
@@ -384,33 +386,33 @@ export default function NewOrderPage() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <IconShoppingBag className="size-4" /> Order summary
+                <IconShoppingBag className="size-4" /> 주문 요약
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-2 text-sm">
               <div className="flex justify-between">
-                <span className="text-muted-foreground">Subtotal</span>
+                <span className="text-muted-foreground">소계</span>
                 <span className="font-medium tabular-nums">{usd(subtotal)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-muted-foreground">Shipping</span>
+                <span className="text-muted-foreground">배송</span>
                 <span className="font-medium tabular-nums">
-                  {shipping === 0 ? "Free" : usd(shipping)}
+                  {shipping === 0 ? "무료" : usd(shipping)}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-muted-foreground">Tax (8%)</span>
+                <span className="text-muted-foreground">세금(8%)</span>
                 <span className="font-medium tabular-nums">{usd(tax)}</span>
               </div>
               <Separator />
               <div className="flex items-center justify-between">
-                <span className="font-semibold">Total</span>
+                <span className="font-semibold">합계</span>
                 <span className="text-xl font-semibold tracking-tight tabular-nums">
                   {usd(total)}
                 </span>
               </div>
               <Button type="submit" className="mt-2 w-full gap-2">
-                <IconDeviceFloppy className="size-4" /> Save order
+                <IconDeviceFloppy className="size-4" /> 주문 저장
               </Button>
             </CardContent>
           </Card>

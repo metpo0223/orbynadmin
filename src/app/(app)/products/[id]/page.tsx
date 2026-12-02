@@ -1,3 +1,5 @@
+import { commerceLabel } from "@/app/(app)/orders/commerce-labels";
+
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -34,7 +36,7 @@ import {
 } from "@/components/ui/table";
 import { getProductById, productList, type Product } from "@/data";
 
-export const metadata = { title: "Product" };
+export const metadata = { title: "상품" };
 
 export function generateStaticParams() {
   return productList.map((p) => ({ id: p.id }));
@@ -56,15 +58,15 @@ const brands = [
   "Ironwood",
   "Cascade",
 ];
-const colorways = ["Graphite", "Midnight Blue", "Sandstone", "Forest Green", "Arctic White", "Rose Gold"];
+const colorways = ["그래파이트", "미드나이트 블루", "샌드스톤", "포레스트 그린", "아틱 화이트", "로즈 골드"];
 const materials: Record<string, string> = {
-  Electronics: "Anodized aluminum & tempered glass",
-  Apparel: "Organic cotton blend",
-  Home: "Solid oak & brushed steel",
-  Beauty: "Recyclable ABS",
-  Sports: "Carbon-reinforced polymer",
+  Electronics: "양극산화 알루미늄과 강화유리",
+  Apparel: "유기농 면 혼방",
+  Home: "참나무 원목과 브러시 가공 강철",
+  Beauty: "재활용 가능한 ABS",
+  Sports: "탄소 강화 폴리머",
 };
-const origins = ["Designed in California, US", "Assembled in Vietnam", "Made in Germany", "Crafted in Japan"];
+const origins = ["미국 캘리포니아에서 설계", "베트남에서 조립", "독일산", "일본산"];
 
 function Stars({ rating, className = "size-4" }: { rating: number; className?: string }) {
   const rounded = Math.round(rating);
@@ -96,11 +98,11 @@ export default async function ProductDetailPage({
   const compareAt = Math.round(product.price * 1.25);
   const brand = brands[seed % brands.length];
   const color = colorways[seed % colorways.length];
-  const material = materials[product.category] ?? "Premium composite";
+  const material = materials[product.category] ?? "고급 복합 소재";
   const origin = origins[seed % origins.length];
   const weight = (0.4 + ((seed * 3) % 40) / 10).toFixed(2);
   const dims = `${20 + (seed % 18)} × ${12 + (seed % 12)} × ${3 + (seed % 7)} cm`;
-  const warranty = `${(seed % 2) + 1} year${(seed % 2) + 1 > 1 ? "s" : ""} limited`;
+  const warranty = `${(seed % 2) + 1}년 제한 보증`;
   const modelNo = `${brand.slice(0, 3).toUpperCase()}-${seed}${product.category.slice(0, 1)}`;
 
   const gallery = [
@@ -112,19 +114,19 @@ export default async function ProductDetailPage({
 
   const inStock = product.status !== "Out of Stock";
 
-  const description = `The ${product.name} is engineered for people who refuse to compromise. Every detail — from its ${color.toLowerCase()} ${material.toLowerCase()} finish to the precision-tuned internals — has been obsessed over so it performs beautifully and lasts for years. A favorite in our ${product.category.toLowerCase()} lineup, it ships ready to use out of the box and is backed by our ${warranty.toLowerCase()} warranty.`;
+  const description = `${product.name}은(는) ${color} 색상에 ${material} 소재를 사용했으며, 내부 부품을 정밀하게 조정해 오래 사용할 수 있도록 설계했습니다. ${commerceLabel(product.category)} 카테고리의 인기 상품이며, 개봉 후 바로 사용할 수 있습니다. ${warranty}이 적용됩니다.`;
 
   const specs: { label: string; value: string }[] = [
-    { label: "Brand", value: brand },
+    { label: "브랜드", value: brand },
     { label: "SKU", value: product.id },
-    { label: "Model number", value: modelNo },
-    { label: "Category", value: product.category },
-    { label: "Color", value: color },
-    { label: "Material", value: material },
-    { label: "Weight", value: `${weight} kg` },
-    { label: "Dimensions", value: dims },
-    { label: "Warranty", value: warranty },
-    { label: "Origin", value: origin },
+    { label: "모델 번호", value: modelNo },
+    { label: "카테고리", value: commerceLabel(product.category) },
+    { label: "색상", value: color },
+    { label: "소재", value: material },
+    { label: "무게", value: `${weight} kg` },
+    { label: "크기", value: dims },
+    { label: "보증", value: warranty },
+    { label: "원산지", value: origin },
   ];
 
   const reviews = [
@@ -132,25 +134,25 @@ export default async function ProductDetailPage({
       name: "Emma Carter",
       avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=1",
       rating: 5,
-      date: "2 weeks ago",
-      title: "Exceeded my expectations",
-      body: `Genuinely impressed. The build quality feels premium and it slotted right into my daily routine. Worth every cent — I'd buy the ${product.name} again in a heartbeat.`,
+      date: "2주 전",
+      title: "기대 이상이에요",
+      body: `완성도가 높고 매일 쓰기 편해요. 가격이 아깝지 않아서 다시 고른다면 ${product.name}을 바로 살 것 같아요.`,
     },
     {
       name: "Liam Nguyen",
       avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=12",
       rating: 4,
       date: "1 month ago",
-      title: "Great value, minor nitpicks",
-      body: "Does exactly what it promises and the finish is gorgeous. Took a day to get used to, but now I can't imagine going back. Shipping was fast too.",
+      title: "약간 아쉽지만 가격 대비 좋아요",
+      body: "기대했던 기능을 잘 제공하고 마감도 예뻐요. 익숙해지는 데 하루쯤 걸렸지만 이제는 계속 이 제품만 써요. 배송도 빨랐어요.",
     },
     {
       name: "Olivia Patel",
       avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=5",
       rating: 5,
       date: "1 month ago",
-      title: "My new favorite",
-      body: `Bought one for myself and immediately ordered a second as a gift. The ${color.toLowerCase()} option is stunning in person. Highly recommend.`,
+      title: "요즘 가장 마음에 드는 제품이에요",
+      body: `제가 쓰려고 한 개 샀다가 바로 선물용으로 하나 더 주문했어요. ${color} 색상이 실물로 보면 정말 예뻐요. 추천합니다.`,
     },
   ];
 
@@ -167,7 +169,7 @@ export default async function ProductDetailPage({
       <div className="flex items-center gap-2 text-sm">
         <Button variant="ghost" size="sm" asChild className="-ml-2 gap-2 text-muted-foreground">
           <Link href="/products">
-            <IconArrowLeft className="size-4" /> Back to products
+            <IconArrowLeft className="size-4" /> 상품 목록으로
           </Link>
         </Button>
       </div>
@@ -195,7 +197,7 @@ export default async function ProductDetailPage({
               >
                 <img
                   src={src}
-                  alt={`${product.name} view ${i + 1}`}
+                  alt={`${product.name} 이미지 ${i + 1}`}
                   width={300}
                   height={300}
                   className="aspect-square w-full object-cover"
@@ -212,17 +214,17 @@ export default async function ProductDetailPage({
               variant="secondary"
               className="bg-blue-500/10 text-blue-600 dark:text-blue-400"
             >
-              {product.category}
+              {commerceLabel(product.category)}
             </Badge>
             <Badge variant="secondary" className={statusStyles[product.status]}>
-              {product.status}
+              {commerceLabel(product.status)}
             </Badge>
           </div>
 
           <div className="space-y-2">
             <h1 className="text-3xl font-semibold tracking-tight">{product.name}</h1>
             <p className="text-sm text-muted-foreground">
-              by <span className="font-medium text-foreground">{brand}</span> · SKU {product.id}
+              <span className="font-medium text-foreground">{brand}</span> · SKU {product.id}
             </p>
           </div>
 
@@ -230,7 +232,7 @@ export default async function ProductDetailPage({
             <Stars rating={rating} className="size-4.5" />
             <span className="text-sm font-medium tabular-nums">{rating.toFixed(1)}</span>
             <span className="text-sm text-muted-foreground">
-              ({reviewCount.toLocaleString()} reviews)
+              (리뷰 {reviewCount.toLocaleString()}개)
             </span>
           </div>
 
@@ -245,7 +247,7 @@ export default async function ProductDetailPage({
               variant="secondary"
               className="mb-1.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
             >
-              Save ${(compareAt - product.price).toLocaleString()}
+              ${(compareAt - product.price).toLocaleString()} 할인
             </Badge>
           </div>
 
@@ -256,13 +258,13 @@ export default async function ProductDetailPage({
               <>
                 <IconCircleCheckFilled className="size-4 text-emerald-500" />
                 <span className="font-medium text-emerald-600 dark:text-emerald-400">
-                  {product.stock} in stock
+                  재고 {product.stock}개
                 </span>
-                <span className="text-muted-foreground">· ready to ship</span>
+                <span className="text-muted-foreground">· 발송 가능</span>
               </>
             ) : (
               <span className="font-medium text-rose-600 dark:text-rose-400">
-                Currently out of stock
+                현재 품절
               </span>
             )}
           </div>
@@ -280,7 +282,7 @@ export default async function ProductDetailPage({
               </Button>
             </div>
             <Button size="lg" className="flex-1 gap-2" disabled={!inStock}>
-              <IconShoppingCart className="size-4" /> Add to cart
+              <IconShoppingCart className="size-4" /> 장바구니에 담기
             </Button>
             <Button size="lg" variant="outline" className="size-11 px-0">
               <IconHeart className="size-4" />
@@ -290,7 +292,7 @@ export default async function ProductDetailPage({
           <div className="flex flex-wrap gap-2">
             <Button variant="outline" asChild className="gap-2">
               <Link href={`/products/${product.id}/edit`}>
-                <IconPencil className="size-4" /> Edit product
+                <IconPencil className="size-4" /> 상품 수정
               </Link>
             </Button>
           </div>
@@ -299,21 +301,21 @@ export default async function ProductDetailPage({
             <div className="flex items-center gap-2.5 rounded-lg border bg-card p-3">
               <IconTruck className="size-5 text-muted-foreground" />
               <div className="text-xs">
-                <p className="font-medium">Free shipping</p>
-                <p className="text-muted-foreground">Orders over $50</p>
+                <p className="font-medium">무료 배송</p>
+                <p className="text-muted-foreground">$50 초과 주문</p>
               </div>
             </div>
             <div className="flex items-center gap-2.5 rounded-lg border bg-card p-3">
               <IconRefresh className="size-5 text-muted-foreground" />
               <div className="text-xs">
-                <p className="font-medium">30-day returns</p>
-                <p className="text-muted-foreground">Hassle free</p>
+                <p className="font-medium">30일 이내 반품</p>
+                <p className="text-muted-foreground">간편한 반품</p>
               </div>
             </div>
             <div className="flex items-center gap-2.5 rounded-lg border bg-card p-3">
               <IconShieldCheck className="size-5 text-muted-foreground" />
               <div className="text-xs">
-                <p className="font-medium">Warranty</p>
+                <p className="font-medium">보증</p>
                 <p className="text-muted-foreground">{warranty}</p>
               </div>
             </div>
@@ -324,9 +326,9 @@ export default async function ProductDetailPage({
       {/* Tabs */}
       <Tabs defaultValue="description" className="w-full">
         <TabsList>
-          <TabsTrigger value="description">Description</TabsTrigger>
-          <TabsTrigger value="specifications">Specifications</TabsTrigger>
-          <TabsTrigger value="reviews">Reviews</TabsTrigger>
+          <TabsTrigger value="description">설명</TabsTrigger>
+          <TabsTrigger value="specifications">상품 사양</TabsTrigger>
+          <TabsTrigger value="reviews">리뷰</TabsTrigger>
         </TabsList>
 
         <TabsContent value="description">
@@ -334,17 +336,14 @@ export default async function ProductDetailPage({
             <CardContent className="space-y-4 py-6 text-sm leading-relaxed text-muted-foreground">
               <p>{description}</p>
               <p>
-                Thoughtful engineering runs through the entire {product.name}. We started with
-                premium {material.toLowerCase()} and refined every surface until it felt just
-                right in the hand. The result is a product that looks as good as it performs —
-                equally at home on a desk, a shelf, or in your bag.
+                {product.name}은(는) {material} 소재를 사용해 손에 닿는 면을 매끄럽게 마감했습니다. 책상이나 선반에 두고 쓰거나 가방에 넣어 휴대하기에 좋습니다.
               </p>
               <ul className="grid gap-2 sm:grid-cols-2">
                 {[
-                  "Precision-machined housing with a scratch-resistant finish",
-                  "Optimized for everyday reliability and long service life",
-                  `Ships in fully recyclable packaging from ${origin.toLowerCase()}`,
-                  `Backed by a ${warranty.toLowerCase()} manufacturer warranty`,
+                  "정밀 가공한 외관과 긁힘 방지 마감",
+                  "일상에서 오래 사용할 수 있도록 설계",
+                  `${origin} · 재활용 가능한 포장으로 배송`,
+                  `제조사 ${warranty} 적용`,
                 ].map((f) => (
                   <li key={f} className="flex items-start gap-2 text-foreground">
                     <IconCircleCheckFilled className="mt-0.5 size-4 shrink-0 text-emerald-500" />
@@ -386,7 +385,7 @@ export default async function ProductDetailPage({
                   <Stars rating={rating} className="size-5" />
                 </div>
                 <p className="text-sm text-muted-foreground">
-                  Based on {reviewCount.toLocaleString()} reviews
+                  리뷰 {reviewCount.toLocaleString()}개 기준
                 </p>
                 <Separator />
                 <div className="space-y-2">

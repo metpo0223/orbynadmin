@@ -33,14 +33,14 @@ export type Accent = {
 };
 
 export const accents: Accent[] = [
-  { key: "neutral", label: "Neutral", swatch: "oklch(0.45 0 0)", primary: null, fg: "oklch(0.985 0 0)" },
-  { key: "blue", label: "Blue", swatch: "oklch(0.6 0.2 264)", primary: "oklch(0.58 0.22 264)", fg: "oklch(0.985 0 0)" },
-  { key: "violet", label: "Violet", swatch: "oklch(0.61 0.22 292)", primary: "oklch(0.61 0.22 292)", fg: "oklch(0.985 0 0)" },
-  { key: "green", label: "Green", swatch: "oklch(0.62 0.17 152)", primary: "oklch(0.58 0.16 152)", fg: "oklch(0.985 0 0)" },
-  { key: "teal", label: "Teal", swatch: "oklch(0.64 0.12 195)", primary: "oklch(0.58 0.11 195)", fg: "oklch(0.985 0 0)" },
-  { key: "amber", label: "Amber", swatch: "oklch(0.77 0.16 70)", primary: "oklch(0.77 0.15 70)", fg: "oklch(0.245 0.03 70)" },
-  { key: "orange", label: "Orange", swatch: "oklch(0.67 0.2 42)", primary: "oklch(0.64 0.2 42)", fg: "oklch(0.985 0 0)" },
-  { key: "rose", label: "Rose", swatch: "oklch(0.64 0.24 16)", primary: "oklch(0.62 0.24 16)", fg: "oklch(0.985 0 0)" },
+  { key: "neutral", label: "무채색", swatch: "oklch(0.45 0 0)", primary: null, fg: "oklch(0.985 0 0)" },
+  { key: "blue", label: "파란색", swatch: "oklch(0.6 0.2 264)", primary: "oklch(0.58 0.22 264)", fg: "oklch(0.985 0 0)" },
+  { key: "violet", label: "보라색", swatch: "oklch(0.61 0.22 292)", primary: "oklch(0.61 0.22 292)", fg: "oklch(0.985 0 0)" },
+  { key: "green", label: "초록색", swatch: "oklch(0.62 0.17 152)", primary: "oklch(0.58 0.16 152)", fg: "oklch(0.985 0 0)" },
+  { key: "teal", label: "청록색", swatch: "oklch(0.64 0.12 195)", primary: "oklch(0.58 0.11 195)", fg: "oklch(0.985 0 0)" },
+  { key: "amber", label: "황금색", swatch: "oklch(0.77 0.16 70)", primary: "oklch(0.77 0.15 70)", fg: "oklch(0.245 0.03 70)" },
+  { key: "orange", label: "주황색", swatch: "oklch(0.67 0.2 42)", primary: "oklch(0.64 0.2 42)", fg: "oklch(0.985 0 0)" },
+  { key: "rose", label: "장밋빛", swatch: "oklch(0.64 0.24 16)", primary: "oklch(0.62 0.24 16)", fg: "oklch(0.985 0 0)" },
 ];
 
 export const radii = [
@@ -58,37 +58,37 @@ export const fonts: FontOption[] = [
   { key: "geist", label: "Geist", stack: null },
   {
     key: "system",
-    label: "System",
+    label: "시스템 글꼴",
     stack:
       "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
   },
   {
     key: "serif",
-    label: "Serif",
+    label: "명조체",
     stack: "ui-serif, Georgia, Cambria, 'Times New Roman', serif",
   },
   {
     key: "mono",
-    label: "Mono",
+    label: "고정폭 글꼴",
     stack:
       "var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace",
   },
 ];
 
 export const sidebarVariants: { key: SidebarVariant; label: string }[] = [
-  { key: "inset", label: "Inset" },
-  { key: "sidebar", label: "Sidebar" },
-  { key: "floating", label: "Floating" },
+  { key: "inset", label: "안쪽 배치" },
+  { key: "sidebar", label: "고정 메뉴" },
+  { key: "floating", label: "떠 있는 메뉴" },
 ];
 
 export const collapsibleModes: { key: SidebarCollapsible; label: string }[] = [
-  { key: "icon", label: "Icon" },
-  { key: "offcanvas", label: "Off-canvas" },
+  { key: "icon", label: "아이콘만 표시" },
+  { key: "offcanvas", label: "완전히 숨기기" },
 ];
 
 export const contentLayouts: { key: ContentLayout; label: string }[] = [
-  { key: "full", label: "Full width" },
-  { key: "centered", label: "Centered" },
+  { key: "full", label: "전체 너비" },
+  { key: "centered", label: "가운데 정렬" },
 ];
 
 /** Build a copy-pasteable CSS + notes snippet for the current config. */

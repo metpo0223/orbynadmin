@@ -95,10 +95,10 @@ export default function NewInvoicePage() {
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    toast.success("Invoice created", {
+    toast.success("청구서를 만들었습니다", {
       description: client
-        ? `Draft saved for ${client} · ${usd(total)}`
-        : `Draft saved · ${usd(total)}`,
+        ? `${client} 청구서 초안 저장 완료 · ${usd(total)}`
+        : `초안 저장 완료 · ${usd(total)}`,
     });
     router.push("/invoices");
   }
@@ -106,14 +106,14 @@ export default function NewInvoicePage() {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <PageHeader
-        title="New invoice"
-        description="Build a new invoice, add line items and send it to your client."
+        title="새 청구서"
+        description="청구서에 항목을 추가하고 고객에게 보내세요."
       >
         <Button type="button" variant="outline" asChild>
-          <Link href="/invoices">Cancel</Link>
+          <Link href="/invoices">취소</Link>
         </Button>
         <Button type="submit">
-          Save invoice
+          청구서 저장
         </Button>
       </PageHeader>
 
@@ -121,17 +121,17 @@ export default function NewInvoicePage() {
         {/* Client + dates */}
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle>Bill to</CardTitle>
+            <CardTitle>청구 대상</CardTitle>
             <CardDescription>
-              Choose the client and set the invoice dates.
+              고객을 선택하고 청구 일정을 지정하세요.
             </CardDescription>
           </CardHeader>
           <CardContent className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="client">Client</Label>
+              <Label htmlFor="client">고객</Label>
               <Select value={client} onValueChange={handleClientChange}>
                 <SelectTrigger id="client" className="w-full">
-                  <SelectValue placeholder="Select a client" />
+                  <SelectValue placeholder="고객 선택" />
                 </SelectTrigger>
                 <SelectContent>
                   {clientOptions.map((c) => (
@@ -143,7 +143,7 @@ export default function NewInvoicePage() {
               </Select>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="email">Client email</Label>
+              <Label htmlFor="email">고객 이메일</Label>
               <Input
                 id="email"
                 type="email"
@@ -153,7 +153,7 @@ export default function NewInvoicePage() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="issued">Issue date</Label>
+              <Label htmlFor="issued">발행일</Label>
               <Input
                 id="issued"
                 type="date"
@@ -162,7 +162,7 @@ export default function NewInvoicePage() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="due">Due date</Label>
+              <Label htmlFor="due">납부 기한</Label>
               <Input
                 id="due"
                 type="date"
@@ -176,21 +176,21 @@ export default function NewInvoicePage() {
         {/* Summary */}
         <Card>
           <CardHeader>
-            <CardTitle>Summary</CardTitle>
-            <CardDescription>Totals update as you edit.</CardDescription>
+            <CardTitle>요약</CardTitle>
+            <CardDescription>수정하는 동안 합계가 자동으로 갱신됩니다.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3 text-sm">
             <div className="flex justify-between">
-              <span className="text-muted-foreground">Subtotal</span>
+              <span className="text-muted-foreground">소계</span>
               <span className="font-medium tabular-nums">{usd(subtotal)}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-muted-foreground">Tax (8%)</span>
+              <span className="text-muted-foreground">세금(8%)</span>
               <span className="font-medium tabular-nums">{usd(tax)}</span>
             </div>
             <Separator />
             <div className="flex items-center justify-between">
-              <span className="font-semibold">Total</span>
+              <span className="font-semibold">합계</span>
               <span className="text-xl font-semibold tracking-tight tabular-nums">
                 {usd(total)}
               </span>
@@ -202,18 +202,18 @@ export default function NewInvoicePage() {
       {/* Line items */}
       <Card>
         <CardHeader>
-          <CardTitle>Line items</CardTitle>
+          <CardTitle>청구 항목</CardTitle>
           <CardDescription>
-            Add the products or services you are billing for.
+            청구할 상품이나 서비스를 추가하세요.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           {/* Column labels (desktop) */}
           <div className="hidden gap-3 px-1 text-xs font-medium uppercase tracking-wide text-muted-foreground sm:grid sm:grid-cols-[1fr_5rem_8rem_7rem_2.5rem]">
-            <span>Description</span>
-            <span className="text-right">Qty</span>
-            <span className="text-right">Unit price</span>
-            <span className="text-right">Amount</span>
+            <span>설명</span>
+            <span className="text-right">수량</span>
+            <span className="text-right">단가</span>
+            <span className="text-right">금액</span>
             <span />
           </div>
 
@@ -227,7 +227,7 @@ export default function NewInvoicePage() {
                 onChange={(e) =>
                   updateItem(it.id, { description: e.target.value })
                 }
-                placeholder="e.g. Pro plan — annual license"
+                placeholder="예: Pro 요금제 연간 이용권"
               />
               <Input
                 type="number"
@@ -238,7 +238,7 @@ export default function NewInvoicePage() {
                   updateItem(it.id, { qty: Number(e.target.value) })
                 }
                 className="tabular-nums sm:text-right"
-                aria-label="Quantity"
+                aria-label="수량"
               />
               <Input
                 type="number"
@@ -250,7 +250,7 @@ export default function NewInvoicePage() {
                   updateItem(it.id, { unitPrice: Number(e.target.value) })
                 }
                 className="tabular-nums sm:text-right"
-                aria-label="Unit price"
+                aria-label="단가"
               />
               <div className="flex h-9 items-center justify-end px-1 font-medium tabular-nums sm:h-auto">
                 {usd((it.qty || 0) * (it.unitPrice || 0))}
@@ -262,7 +262,7 @@ export default function NewInvoicePage() {
                 className="justify-self-end text-muted-foreground"
                 onClick={() => removeItem(it.id)}
                 disabled={items.length === 1}
-                aria-label="Remove line item"
+                aria-label="항목 삭제"
               >
                 <IconTrash className="size-4" />
               </Button>
@@ -275,7 +275,7 @@ export default function NewInvoicePage() {
             size="sm"
             onClick={() => setItems((prev) => [...prev, newItem()])}
           >
-            <IconPlus className="size-4" /> Add line item
+            <IconPlus className="size-4" /> 항목 추가
           </Button>
         </CardContent>
       </Card>
@@ -283,16 +283,16 @@ export default function NewInvoicePage() {
       {/* Notes */}
       <Card>
         <CardHeader>
-          <CardTitle>Notes</CardTitle>
+          <CardTitle>메모</CardTitle>
           <CardDescription>
-            Optional message or payment terms shown on the invoice.
+            청구서에 표시할 안내 문구나 결제 조건을 입력하세요(선택).
           </CardDescription>
         </CardHeader>
         <CardContent>
           <Textarea
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            placeholder="Payment is due within 30 days. Thank you for your business!"
+            placeholder="결제 기한은 발행일로부터 30일입니다. 이용해 주셔서 감사합니다."
             className="min-h-24"
           />
         </CardContent>
@@ -300,9 +300,9 @@ export default function NewInvoicePage() {
 
       <div className="flex justify-end gap-2">
         <Button type="button" variant="outline" asChild>
-          <Link href="/invoices">Cancel</Link>
+          <Link href="/invoices">취소</Link>
         </Button>
-        <Button type="submit">Save invoice</Button>
+        <Button type="submit">청구서 저장</Button>
       </div>
     </form>
   );

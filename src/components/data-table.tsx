@@ -56,6 +56,7 @@ interface DataTableProps<TData, TValue> {
   data: TData[];
   searchKey?: string;
   searchPlaceholder?: string;
+  columnLabels?: Record<string, string>;
   toolbar?: React.ReactNode;
 }
 
@@ -63,7 +64,8 @@ export function DataTable<TData, TValue>({
   columns,
   data,
   searchKey,
-  searchPlaceholder = "Search…",
+  searchPlaceholder = "검색…",
+  columnLabels,
   toolbar,
 }: DataTableProps<TData, TValue>) {
   const [sorting, setSorting] = React.useState<SortingState>([]);
@@ -111,11 +113,11 @@ export function DataTable<TData, TValue>({
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="sm">
                 <IconAdjustmentsHorizontal className="size-4" />
-                View
+                열 설정
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-44">
-              <DropdownMenuLabel>Toggle columns</DropdownMenuLabel>
+              <DropdownMenuLabel>표시할 열</DropdownMenuLabel>
               <DropdownMenuSeparator />
               {table
                 .getAllColumns()
@@ -123,11 +125,13 @@ export function DataTable<TData, TValue>({
                 .map((column) => (
                   <DropdownMenuCheckboxItem
                     key={column.id}
-                    className="capitalize"
                     checked={column.getIsVisible()}
                     onCheckedChange={(v) => column.toggleVisibility(!!v)}
                   >
-                    {column.id}
+                    {columnLabels?.[column.id] ??
+                      (typeof column.columnDef.header === "string"
+                        ? column.columnDef.header
+                        : column.id)}
                   </DropdownMenuCheckboxItem>
                 ))}
             </DropdownMenuContent>
@@ -173,7 +177,7 @@ export function DataTable<TData, TValue>({
                   colSpan={columns.length}
                   className="h-24 text-center text-muted-foreground"
                 >
-                  No results.
+                  검색 결과가 없습니다.
                 </TableCell>
               </TableRow>
             )}
@@ -184,17 +188,17 @@ export function DataTable<TData, TValue>({
       <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-between">
         <p className="text-sm text-muted-foreground">
           {selectedCount > 0
-            ? `${selectedCount} of ${totalCount} row(s) selected`
-            : `${totalCount} row(s)`}
+            ? `전체 ${totalCount}개 중 ${selectedCount}개 선택`
+            : `전체 ${totalCount}개`}
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4 sm:justify-end">
           <div className="flex items-center gap-2">
-            <span className="text-sm text-muted-foreground">Rows per page</span>
+            <span className="text-sm text-muted-foreground">페이지당 행 수</span>
             <Select
               value={`${table.getState().pagination.pageSize}`}
               onValueChange={(v) => table.setPageSize(Number(v))}
             >
-              <SelectTrigger size="sm" className="w-[72px]">
+              <SelectTrigger size="sm" className="w-[72px]" aria-label="페이지당 행 수">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -207,14 +211,14 @@ export function DataTable<TData, TValue>({
             </Select>
           </div>
           <span className="text-sm text-muted-foreground">
-            Page {table.getState().pagination.pageIndex + 1} of{" "}
-            {table.getPageCount()}
+            {table.getPageCount() > 0 ? table.getState().pagination.pageIndex + 1 : 0} / {table.getPageCount()} 페이지
           </span>
           <div className="flex items-center gap-1">
             <Button
               variant="outline"
               size="icon"
               className="size-8"
+              aria-label="첫 페이지"
               onClick={() => table.setPageIndex(0)}
               disabled={!table.getCanPreviousPage()}
             >
@@ -224,6 +228,7 @@ export function DataTable<TData, TValue>({
               variant="outline"
               size="icon"
               className="size-8"
+              aria-label="이전 페이지"
               onClick={() => table.previousPage()}
               disabled={!table.getCanPreviousPage()}
             >
@@ -233,6 +238,7 @@ export function DataTable<TData, TValue>({
               variant="outline"
               size="icon"
               className="size-8"
+              aria-label="다음 페이지"
               onClick={() => table.nextPage()}
               disabled={!table.getCanNextPage()}
             >
@@ -242,6 +248,7 @@ export function DataTable<TData, TValue>({
               variant="outline"
               size="icon"
               className="size-8"
+              aria-label="마지막 페이지"
               onClick={() => table.setPageIndex(table.getPageCount() - 1)}
               disabled={!table.getCanNextPage()}
             >

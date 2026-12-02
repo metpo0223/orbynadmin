@@ -42,19 +42,19 @@ type Message = {
 };
 
 const snippets = [
-  "Sounds great, let's ship it 🚀",
-  "Can you review the latest mockups?",
-  "The invoice has been sent over.",
-  "Perfect, talk tomorrow!",
-  "I pushed the fix to staging.",
-  "Thanks for the quick turnaround.",
-  "Let me check and get back to you.",
-  "Meeting moved to 3pm — works?",
-  "Loving the new dashboard design.",
-  "Could we hop on a quick call?",
+  "좋아요, 배포해요 🚀",
+  "최신 시안을 검토해 주실 수 있나요?",
+  "청구서를 보냈습니다.",
+  "좋아요. 내일 이야기해요!",
+  "수정 사항을 스테이징에 배포했어요.",
+  "빠르게 처리해 주셔서 감사합니다.",
+  "확인하고 다시 연락드릴게요.",
+  "회의가 오후 3시로 바뀌었는데 괜찮으세요?",
+  "새 대시보드 디자인이 마음에 들어요.",
+  "잠시 통화할 수 있을까요?",
 ];
 
-const times = ["9:41", "10:12", "11:03", "12:30", "1:15", "2:48", "3:22", "4:07", "Yesterday", "Mon"];
+const times = ["9:41", "10:12", "11:03", "12:30", "1:15", "2:48", "3:22", "4:07", "어제", "월요일"];
 
 const conversations = customers.slice(0, 10).map((c, i) => ({
   id: c.id,
@@ -69,15 +69,15 @@ const conversations = customers.slice(0, 10).map((c, i) => ({
 const seedThreads: Record<string, Message[]> = {};
 conversations.forEach((c, i) => {
   seedThreads[c.id] = [
-    { id: `${c.id}-1`, from: "them", text: "Hey! Do you have a minute to chat?", time: "9:12" },
-    { id: `${c.id}-2`, from: "me", text: "Sure, what's up?", time: "9:14" },
+    { id: `${c.id}-1`, from: "them", text: "안녕하세요! 잠시 이야기할 시간 있으세요?", time: "9:12" },
+    { id: `${c.id}-2`, from: "me", text: "네, 무슨 일이세요?", time: "9:14" },
     {
       id: `${c.id}-3`,
       from: "them",
-      text: "I was reviewing the Q3 numbers and wanted your take on the projections.",
+      text: "3분기 실적을 검토 중인데 전망치에 대한 의견을 듣고 싶어요.",
       time: "9:15",
     },
-    { id: `${c.id}-4`, from: "me", text: "Happy to help. Send them my way and I'll take a look this afternoon.", time: "9:16" },
+    { id: `${c.id}-4`, from: "me", text: "좋아요. 자료를 보내 주시면 오늘 오후에 살펴볼게요.", time: "9:16" },
     { id: `${c.id}-5`, from: "them", text: snippets[i], time: "9:18" },
   ];
 });
@@ -117,7 +117,7 @@ export default function ChatPage() {
       ...prev,
       [activeId]: [
         ...(prev[activeId] ?? []),
-        { id: `${activeId}-${Date.now()}`, from: "me", text, time: "now" },
+        { id: `${activeId}-${Date.now()}`, from: "me", text, time: "방금" },
       ],
     }));
     setDraft("");
@@ -125,15 +125,15 @@ export default function ChatPage() {
 
   function clearChat() {
     setThreads((prev) => ({ ...prev, [activeId]: [] }));
-    toast.success("Conversation cleared");
+    toast.success("대화 내용을 지웠습니다.");
   }
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Messages</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">메시지</h1>
         <p className="text-sm text-muted-foreground">
-          Chat with your customers and teammates in real time.
+          고객 및 팀원과 실시간으로 대화하세요.
         </p>
       </div>
 
@@ -151,7 +151,7 @@ export default function ChatPage() {
               <Input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search conversations"
+                placeholder="대화 검색"
                 className="pl-9"
               />
             </div>
@@ -210,7 +210,7 @@ export default function ChatPage() {
               size="icon"
               className="-ml-1 shrink-0 md:hidden"
               onClick={() => setMobileThreadOpen(false)}
-              aria-label="Back to conversations"
+              aria-label="대화 목록으로 돌아가기"
             >
               <IconArrowLeft className="size-5" />
             </Button>
@@ -226,47 +226,47 @@ export default function ChatPage() {
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-medium">{active.name}</p>
               <p className="text-xs text-muted-foreground">
-                {active.online ? "Online" : "Last seen recently"}
+                {active.online ? "온라인" : "최근 접속"}
               </p>
             </div>
             <Button
               variant="ghost"
               size="icon"
-              onClick={() => toast(`Calling ${active.name}…`, { description: "Voice calls aren't available in the demo." })}
-              aria-label="Voice call"
+              onClick={() => toast(`${active.name}님에게 전화하는 중…`, { description: "데모에서는 음성 통화를 사용할 수 없습니다." })}
+              aria-label="음성 통화"
             >
               <IconPhone className="size-4" />
             </Button>
             <Button
               variant="ghost"
               size="icon"
-              onClick={() => toast(`Starting video call with ${active.name}…`, { description: "Video calls aren't available in the demo." })}
-              aria-label="Video call"
+              onClick={() => toast(`${active.name}님과 영상 통화를 시작하는 중…`, { description: "데모에서는 영상 통화를 사용할 수 없습니다." })}
+              aria-label="영상 통화"
             >
               <IconVideo className="size-4" />
             </Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" aria-label="Conversation actions">
+                <Button variant="ghost" size="icon" aria-label="대화 메뉴">
                   <IconDotsVertical className="size-4" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-48">
-                <DropdownMenuItem onClick={() => toast(`${active.name}'s profile`)}>
-                  <IconUser className="size-4" /> View profile
+                <DropdownMenuItem onClick={() => toast(`${active.name}님의 프로필`)}>
+                  <IconUser className="size-4" /> 프로필 보기
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => toast.success("Notifications muted")}>
-                  <IconBellOff className="size-4" /> Mute notifications
+                <DropdownMenuItem onClick={() => toast.success("알림을 껐습니다.")}>
+                  <IconBellOff className="size-4" /> 알림 끄기
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={clearChat}>
-                  <IconEraser className="size-4" /> Clear messages
+                  <IconEraser className="size-4" /> 메시지 지우기
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
                   variant="destructive"
-                  onClick={() => toast.success(`${active.name} blocked`)}
+                  onClick={() => toast.success(`${active.name}님을 차단했습니다.`)}
                 >
-                  <IconBan className="size-4" /> Block user
+                  <IconBan className="size-4" /> 사용자 차단
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -315,8 +315,8 @@ export default function ChatPage() {
               variant="ghost"
               size="icon"
               className="shrink-0"
-              onClick={() => toast("Attach a file", { description: "File sharing isn't available in the demo." })}
-              aria-label="Attach file"
+              onClick={() => toast("파일 첨부", { description: "데모에서는 파일을 공유할 수 없습니다." })}
+              aria-label="파일 첨부"
             >
               <IconPaperclip className="size-4" />
             </Button>
@@ -326,14 +326,14 @@ export default function ChatPage() {
               onKeyDown={(e) => {
                 if (e.key === "Enter" && !e.nativeEvent.isComposing) send();
               }}
-              placeholder="Type a message…"
+              placeholder="메시지 입력…"
             />
             <Button
               variant="ghost"
               size="icon"
               className="shrink-0"
               onClick={() => setDraft((d) => d + " 🙂")}
-              aria-label="Add emoji"
+              aria-label="이모지 추가"
             >
               <IconMoodSmile className="size-4" />
             </Button>

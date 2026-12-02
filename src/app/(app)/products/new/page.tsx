@@ -1,5 +1,7 @@
 "use client";
 
+import { commerceLabel } from "@/app/(app)/orders/commerce-labels";
+
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -44,8 +46,8 @@ export default function NewProductPage() {
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    toast.success("Product created", {
-      description: `${name || "New product"} has been added to your catalog.`,
+    toast.success("상품을 등록했습니다", {
+      description: `${name || "새 상품"}을 카탈로그에 추가했습니다.`,
     });
     router.push("/products");
   }
@@ -55,24 +57,24 @@ export default function NewProductPage() {
       <div className="flex items-center gap-2">
         <Button variant="ghost" size="sm" asChild className="-ml-2 gap-2 text-muted-foreground">
           <Link href="/products">
-            <IconArrowLeft className="size-4" /> Back to products
+            <IconArrowLeft className="size-4" /> 상품 목록으로
           </Link>
         </Button>
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
-          <h1 className="text-2xl font-semibold tracking-tight">Add product</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">상품 추가</h1>
           <p className="text-sm text-muted-foreground">
-            Create a new product and publish it to your catalog.
+            새 상품을 등록하고 카탈로그에 공개하세요.
           </p>
         </div>
         <div className="flex items-center gap-2">
           <Button variant="outline" asChild>
-            <Link href="/products">Cancel</Link>
+            <Link href="/products">취소</Link>
           </Button>
           <Button type="submit" className="gap-2">
-            <IconDeviceFloppy className="size-4" /> Save product
+            <IconDeviceFloppy className="size-4" /> 상품 저장
           </Button>
         </div>
       </div>
@@ -82,40 +84,40 @@ export default function NewProductPage() {
           {/* General */}
           <Card>
             <CardHeader>
-              <CardTitle>General</CardTitle>
-              <CardDescription>Basic information about the product.</CardDescription>
+              <CardTitle>기본 정보</CardTitle>
+              <CardDescription>상품의 기본 정보입니다.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="name">Product name</Label>
+                <Label htmlFor="name">상품명</Label>
                 <Input
                   id="name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="e.g. Aurora Wireless Headphones"
+                  placeholder="예: 오로라 무선 헤드폰"
                   required
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="description">Description</Label>
+                <Label htmlFor="description">설명</Label>
                 <Textarea
                   id="description"
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  placeholder="Describe the product, its materials, and what makes it special…"
+                  placeholder="상품의 소재와 특징을 설명하세요."
                   className="min-h-32"
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="category">Category</Label>
+                <Label htmlFor="category">카테고리</Label>
                 <Select value={category} onValueChange={setCategory}>
                   <SelectTrigger id="category" className="w-full">
-                    <SelectValue placeholder="Select a category" />
+                    <SelectValue placeholder="카테고리 선택" />
                   </SelectTrigger>
                   <SelectContent>
                     {categories.map((c) => (
                       <SelectItem key={c} value={c}>
-                        {c}
+                        {commerceLabel(c)}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -127,12 +129,12 @@ export default function NewProductPage() {
           {/* Pricing */}
           <Card>
             <CardHeader>
-              <CardTitle>Pricing</CardTitle>
-              <CardDescription>Set the price and product identifier.</CardDescription>
+              <CardTitle>가격</CardTitle>
+              <CardDescription>가격과 상품 식별자를 설정하세요.</CardDescription>
             </CardHeader>
             <CardContent className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
-                <Label htmlFor="price">Price</Label>
+                <Label htmlFor="price">가격</Label>
                 <div className="relative">
                   <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
                     $
@@ -151,7 +153,7 @@ export default function NewProductPage() {
                 </div>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="compareAt">Compare-at price</Label>
+                <Label htmlFor="compareAt">정상가</Label>
                 <div className="relative">
                   <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
                     $
@@ -178,7 +180,7 @@ export default function NewProductPage() {
                   className="tabular-nums"
                 />
                 <p className="text-xs text-muted-foreground">
-                  A unique stock-keeping unit. Leave blank to auto-generate.
+                  상품별 고유한 재고 관리 코드입니다. 비워 두면 자동으로 생성됩니다.
                 </p>
               </div>
             </CardContent>
@@ -187,8 +189,8 @@ export default function NewProductPage() {
           {/* Media */}
           <Card>
             <CardHeader>
-              <CardTitle>Media</CardTitle>
-              <CardDescription>Upload product images or paste an image URL.</CardDescription>
+              <CardTitle>이미지</CardTitle>
+              <CardDescription>상품 이미지를 업로드하거나 이미지 URL을 붙여넣으세요.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <label
@@ -199,15 +201,15 @@ export default function NewProductPage() {
                   <IconUpload className="size-5" />
                 </span>
                 <span className="text-sm font-medium">
-                  Drag &amp; drop images here, or click to browse
+                  이미지를 여기에 끌어다 놓거나 클릭해 파일을 선택하세요
                 </span>
                 <span className="text-xs text-muted-foreground">
-                  PNG, JPG or WEBP up to 5MB
+                  PNG, JPG, WEBP 지원(최대 5MB)
                 </span>
                 <input id="media-upload" type="file" accept="image/*" multiple className="hidden" />
               </label>
               <div className="space-y-2">
-                <Label htmlFor="image-url">Image URL</Label>
+                <Label htmlFor="image-url">이미지 URL</Label>
                 <Input
                   id="image-url"
                   type="url"
@@ -222,12 +224,12 @@ export default function NewProductPage() {
         <div className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>Inventory</CardTitle>
-              <CardDescription>Track stock levels and availability.</CardDescription>
+              <CardTitle>재고</CardTitle>
+              <CardDescription>재고 수량과 판매 가능 여부를 관리하세요.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="stock">Stock quantity</Label>
+                <Label htmlFor="stock">재고 수량</Label>
                 <Input
                   id="stock"
                   type="number"
@@ -239,24 +241,24 @@ export default function NewProductPage() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="status">Availability</Label>
+                <Label htmlFor="status">재고 상태</Label>
                 <Select value={status} onValueChange={setStatus}>
                   <SelectTrigger id="status" className="w-full">
-                    <SelectValue placeholder="Select status" />
+                    <SelectValue placeholder="상태 선택" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="In Stock">In Stock</SelectItem>
-                    <SelectItem value="Low Stock">Low Stock</SelectItem>
-                    <SelectItem value="Out of Stock">Out of Stock</SelectItem>
+                    <SelectItem value="In Stock">재고 있음</SelectItem>
+                    <SelectItem value="Low Stock">재고 부족</SelectItem>
+                    <SelectItem value="Out of Stock">품절</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
               <Separator />
               <div className="flex items-start justify-between gap-4">
                 <div className="space-y-0.5">
-                  <Label htmlFor="track-qty">Track quantity</Label>
+                  <Label htmlFor="track-qty">재고 수량 추적</Label>
                   <p className="text-xs text-muted-foreground">
-                    Automatically reduce stock as orders come in.
+                    주문이 들어오면 재고를 자동으로 차감합니다.
                   </p>
                 </div>
                 <Switch id="track-qty" checked={trackQty} onCheckedChange={setTrackQty} />
@@ -270,10 +272,10 @@ export default function NewProductPage() {
 
       <div className="flex items-center justify-end gap-2">
         <Button variant="outline" asChild>
-          <Link href="/products">Cancel</Link>
+          <Link href="/products">취소</Link>
         </Button>
         <Button type="submit" className="gap-2">
-          <IconDeviceFloppy className="size-4" /> Save product
+          <IconDeviceFloppy className="size-4" /> 상품 저장
         </Button>
       </div>
     </form>

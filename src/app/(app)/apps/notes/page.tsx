@@ -85,46 +85,46 @@ const colorMeta: Record<
     dot: "bg-blue-500",
     badge: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
     bar: "bg-blue-500",
-    label: "Blue",
+    label: "파란색",
   },
   violet: {
     dot: "bg-violet-500",
     badge: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
     bar: "bg-violet-500",
-    label: "Violet",
+    label: "보라색",
   },
   emerald: {
     dot: "bg-emerald-500",
     badge: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
     bar: "bg-emerald-500",
-    label: "Green",
+    label: "초록색",
   },
   amber: {
     dot: "bg-amber-500",
     badge: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
     bar: "bg-amber-500",
-    label: "Amber",
+    label: "황색",
   },
   rose: {
     dot: "bg-rose-500",
     badge: "bg-rose-500/10 text-rose-600 dark:text-rose-400",
     bar: "bg-rose-500",
-    label: "Rose",
+    label: "분홍색",
   },
   slate: {
     dot: "bg-slate-500",
     badge: "bg-slate-500/10 text-slate-600 dark:text-slate-400",
     bar: "bg-slate-500",
-    label: "Slate",
+    label: "회색",
   },
 };
 
 const folders = [
-  { id: "all", label: "All Notes", icon: IconNotes },
-  { id: "work", label: "Work", icon: IconBriefcase },
-  { id: "personal", label: "Personal", icon: IconUser },
-  { id: "ideas", label: "Ideas", icon: IconBulb },
-  { id: "archive", label: "Archive", icon: IconArchive },
+  { id: "all", label: "모든 메모", icon: IconNotes },
+  { id: "work", label: "업무", icon: IconBriefcase },
+  { id: "personal", label: "개인", icon: IconUser },
+  { id: "ideas", label: "아이디어", icon: IconBulb },
+  { id: "archive", label: "보관", icon: IconArchive },
 ] as const;
 
 type NavId = (typeof folders)[number]["id"];
@@ -132,174 +132,174 @@ type NavId = (typeof folders)[number]["id"];
 const seedNotes: Note[] = [
   {
     id: "n1",
-    title: "Q3 Product Roadmap",
+    title: "3분기 제품 로드맵",
     preview:
-      "Three bets for the quarter: onboarding, the analytics suite, and a billing refresh. Ship the checklist first.",
+      "이번 분기의 세 가지 과제는 온보딩, 분석 도구, 결제 개편입니다. 체크리스트를 먼저 출시합니다.",
     folder: "work",
     color: "blue",
     tags: ["roadmap", "planning"],
-    date: "Jul 15",
-    edited: "Edited Jul 15, 2026 · 2:14 PM",
+    date: "7월 15일",
+    edited: "2026년 7월 15일 오후 2:14에 수정",
     pinned: true,
     body: [
-      "We're placing three bets this quarter. Each one should be measurable by the end of September, and every team lead owns a clear slice of the work.",
-      "Onboarding is the biggest lever — week-1 activation has been flat for two quarters. If the new checklist and product tour move it even five points, everything downstream improves.",
-      "Analytics is the differentiator our largest accounts keep asking for. Billing v2 unblocks metered pricing, which unlocks the enterprise motion.",
+      "이번 분기에는 세 가지 과제에 집중합니다. 9월 말까지 성과를 측정하고 팀별 책임 범위를 명확히 합니다.",
+      "온보딩의 개선 여지가 가장 큽니다. 첫 주 활성화율이 두 분기 동안 제자리였습니다. 새 체크리스트와 제품 둘러보기로 5%p만 높여도 후속 지표가 개선됩니다.",
+      "주요 고객이 계속 요청해 온 차별점은 분석 기능입니다. 결제 v2가 종량제를 지원하면 엔터프라이즈 영업에 활용할 수 있습니다.",
     ],
     checklist: {
       heading: "Before the leadership sync",
       items: [
-        { id: "c1", text: "Draft activation funnel dashboard", done: true },
-        { id: "c2", text: "Confirm billing migration timeline", done: true },
-        { id: "c3", text: "Align pricing with finance", done: false },
-        { id: "c4", text: "Share doc for async comments", done: false },
+        { id: "c1", text: "활성화 퍼널 대시보드 초안 작성", done: true },
+        { id: "c2", text: "결제 이전 일정 확정", done: true },
+        { id: "c3", text: "재무팀과 가격 조율", done: false },
+        { id: "c4", text: "의견을 받을 문서 공유", done: false },
       ],
     },
   },
   {
     id: "n2",
-    title: "Launch checklist — Mobile App v2",
+    title: "모바일 앱 v2 출시 체크리스트",
     preview:
-      "Everything that has to be green before we flip the flag. App Store review is the long pole.",
+      "기능을 켜기 전에 확인할 항목입니다. App Store 심사에 가장 오래 걸립니다.",
     folder: "work",
     color: "emerald",
     tags: ["launch", "mobile"],
-    date: "Jul 14",
-    edited: "Edited Jul 14, 2026 · 6:02 PM",
+    date: "7월 14일",
+    edited: "2026년 7월 14일 오후 6:02에 수정",
     pinned: true,
     body: [
-      "Target date is the 28th. App Store review is the long pole, so the build has to be submitted no later than the 22nd to leave buffer for a re-review.",
-      "Marketing has the announcement drafted; we just need the final screenshots once the empty states land.",
+      "목표 날짜는 28일입니다. App Store 심사에 가장 오래 걸리므로 재심사 시간을 확보하려면 늦어도 22일까지 빌드를 제출해야 합니다.",
+      "마케팅 팀에서 공지 초안을 작성했습니다. 빈 상태 화면이 반영되면 최종 스크린샷만 추가하면 됩니다.",
     ],
     checklist: {
       heading: "Ship gate",
       items: [
-        { id: "c1", text: "Crash-free rate above 99.5%", done: true },
-        { id: "c2", text: "Offline mode QA on iOS + Android", done: true },
-        { id: "c3", text: "Submit build for App Store review", done: false },
-        { id: "c4", text: "Schedule staged rollout (10% → 100%)", done: false },
-        { id: "c5", text: "Update help center articles", done: false },
+        { id: "c1", text: "비정상 종료 없는 세션 비율 99.5% 초과", done: true },
+        { id: "c2", text: "iOS 및 Android 오프라인 모드 QA", done: true },
+        { id: "c3", text: "App Store 심사용 빌드 제출", done: false },
+        { id: "c4", text: "단계적 배포 일정 잡기 (10% → 100%)", done: false },
+        { id: "c5", text: "도움말 센터 문서 업데이트", done: false },
       ],
     },
   },
   {
     id: "n3",
-    title: "1:1 with Priya — design system",
+    title: "Priya와 1:1 미팅 · 디자인 시스템",
     preview:
-      "Priya wants to consolidate the icon set and kill the one-off spacing tokens. Agreed to spike it next sprint.",
+      "Priya는 아이콘 세트를 통합하고 일회성 간격 토큰을 정리하자고 했습니다. 다음 스프린트에서 검토하기로 했습니다.",
     folder: "work",
     color: "violet",
     tags: ["design", "1:1"],
-    date: "Jul 12",
-    edited: "Edited Jul 12, 2026 · 11:30 AM",
+    date: "7월 12일",
+    edited: "2026년 7월 12일 오전 11:30에 수정",
     pinned: false,
     body: [
-      "Priya raised that we're carrying two icon libraries and a pile of one-off spacing values. It's slowing every new screen down and creating subtle inconsistencies in dark mode.",
-      "We agreed to spike a consolidation next sprint: pick one icon set, codify the spacing scale, and document both in Storybook. She'll pair with Emma on the audit.",
-      "Follow-up: get Marcus's read on the migration cost for the older Android views.",
+      "Priya가 아이콘 라이브러리 두 개와 일회성 간격 값이 너무 많다고 지적했습니다. 새 화면을 만들 때마다 시간이 걸리고 다크 모드의 일관성도 떨어집니다.",
+      "다음 스프린트에서 아이콘 세트 하나를 고르고 간격 기준을 정해 Storybook에 문서화할 예정입니다. Priya와 Emma가 함께 점검합니다.",
+      "후속 작업으로 기존 Android 화면의 전환 비용에 대해 Marcus의 의견을 듣습니다.",
     ],
   },
   {
     id: "n4",
-    title: "Weekend in Kyoto",
+    title: "교토에서 보내는 주말",
     preview:
-      "Rough itinerary for the trip — temples in the morning, food in the evening, and one full day in Arashiyama.",
+      "오전에는 사찰, 저녁에는 맛집을 둘러보고 아라시야마에는 하루를 배정한 여행 초안입니다.",
     folder: "personal",
     color: "rose",
     tags: ["travel", "japan"],
-    date: "Jul 9",
-    edited: "Edited Jul 9, 2026 · 9:48 PM",
+    date: "7월 9일",
+    edited: "2026년 7월 9일 오후 9:48에 수정",
     pinned: false,
     body: [
-      "Keep the mornings for temples before the crowds arrive, then use the afternoons for wandering and coffee. Evenings are for food — Nishiki Market and Pontocho alley.",
-      "Save a whole day for Arashiyama: the bamboo grove first thing, then the monkey park and a slow lunch by the river.",
+      "붐비기 전 오전에 사찰에 가고 오후에는 산책과 커피를 즐깁니다. 저녁에는 니시키 시장과 폰토초 골목의 맛집을 둘러봅니다.",
+      "아라시야마에는 하루를 온전히 써요. 아침에 대나무숲부터 둘러보고 원숭이 공원에 들른 다음 강가에서 느긋하게 점심을 먹어요.",
     ],
     checklist: {
       heading: "To book",
       items: [
-        { id: "c1", text: "Ryokan for two nights in Gion", done: true },
-        { id: "c2", text: "JR Pass (7-day)", done: false },
-        { id: "c3", text: "Dinner reservation — kaiseki", done: false },
+        { id: "c1", text: "기온 료칸 2박", done: true },
+        { id: "c2", text: "JR 패스 (7일권)", done: false },
+        { id: "c3", text: "가이세키 저녁 예약", done: false },
       ],
     },
   },
   {
     id: "n5",
-    title: "Reading list",
+    title: "독서 목록",
     preview:
-      "Books queued up for the rest of the year. Trying to alternate one fiction, one non-fiction.",
+      "올해 남은 기간에 읽을 책입니다. 소설과 비문학을 한 권씩 번갈아 읽을 예정입니다.",
     folder: "personal",
     color: "amber",
     tags: ["books"],
-    date: "Jul 6",
-    edited: "Edited Jul 6, 2026 · 8:15 AM",
+    date: "7월 6일",
+    edited: "2026년 7월 6일 오전 8:15에 수정",
     pinned: false,
     body: [
-      "The plan is simple: alternate one novel with one non-fiction so it never feels like homework. If a book isn't landing by page fifty, put it down guilt-free.",
+      "숙제처럼 느껴지지 않도록 소설과 비문학을 한 권씩 번갈아 읽습니다. 50쪽까지 읽어도 흥미가 생기지 않으면 편하게 덮어도 됩니다.",
     ],
     checklist: {
       heading: "Queue",
       items: [
-        { id: "c1", text: "The Overstory — Richard Powers", done: true },
-        { id: "c2", text: "Thinking in Systems — Donella Meadows", done: false },
-        { id: "c3", text: "Piranesi — Susanna Clarke", done: false },
-        { id: "c4", text: "The Design of Everyday Things", done: false },
+        { id: "c1", text: "오버스토리 · 리처드 파워스", done: true },
+        { id: "c2", text: "시스템 사고 · 도넬라 메도스", done: false },
+        { id: "c3", text: "피라네시 · 수재나 클라크", done: false },
+        { id: "c4", text: "일상의 디자인", done: false },
       ],
     },
   },
   {
     id: "n6",
-    title: "App idea: a calmer focus timer",
+    title: "앱 아이디어 · 부담 없는 집중 타이머",
     preview:
-      "Not another Pomodoro clone. Ambient soundscapes, gentle session ramps, and zero streak guilt.",
+      "잔잔한 소리와 부드러운 시작으로 집중을 돕고 연속 기록의 부담을 덜어 주는 타이머입니다.",
     folder: "ideas",
     color: "violet",
     tags: ["side-project", "product"],
-    date: "Jul 4",
-    edited: "Edited Jul 4, 2026 · 10:22 PM",
+    date: "7월 4일",
+    edited: "2026년 7월 4일 오후 10:22에 수정",
     pinned: false,
     body: [
-      "Most focus apps punish you with streaks and harsh timers. The opposite bet: a timer that eases you in, fades the UI away, and never guilt-trips a missed day.",
-      "Core loop is a single tap to start, a soft chime to end, and a quiet weekly reflection. Everything else is optional. If it can't be explained in one sentence, it doesn't ship.",
+      "부담 없이 집중을 시작할 수 있는 타이머를 구상합니다. 시작하면 화면이 서서히 사라지고 하루를 건너뛰어도 연속 기록을 강요하지 않습니다.",
+      "한 번 눌러 시작하고, 잔잔한 알림으로 마치며, 일주일에 한 번 돌아봅니다. 나머지는 선택 사항입니다. 한 문장으로 설명할 수 있는 기능만 출시합니다.",
     ],
   },
   {
     id: "n7",
-    title: "Blog post drafts",
+    title: "블로그 게시글 초안",
     preview:
-      "Half-formed titles for the engineering blog. The dark-mode one is closest to ready.",
+      "개발 블로그에 쓸 글감입니다. 다크 모드 글이 가장 많이 준비됐습니다.",
     folder: "ideas",
     color: "blue",
     tags: ["writing", "engineering"],
-    date: "Jul 1",
-    edited: "Edited Jul 1, 2026 · 4:41 PM",
+    date: "7월 1일",
+    edited: "2026년 7월 1일 오후 4:41에 수정",
     pinned: false,
     body: [
-      "A few post ideas worth developing. The dark-mode piece is closest to ready — I've already got the before/after screenshots and the token table.",
+      "발전시켜 볼 만한 글감입니다. 다크 모드 글은 작업 전후 스크린샷과 토큰 표가 있어 가장 많이 준비됐습니다.",
     ],
     checklist: {
       heading: "Candidate titles",
       items: [
-        { id: "c1", text: "Designing dark mode that actually reads well", done: false },
-        { id: "c2", text: "How we cut cold-start bundle size in half", done: false },
-        { id: "c3", text: "A pragmatic guide to feature flags", done: false },
+        { id: "c1", text: "읽기 편한 다크 모드 설계하기", done: false },
+        { id: "c2", text: "첫 실행의 번들 크기를 절반으로 줄인 방법", done: false },
+        { id: "c3", text: "기능 플래그 실전 가이드", done: false },
       ],
     },
   },
   {
     id: "n8",
-    title: "Old sprint retro notes",
+    title: "지난 스프린트 회고 메모",
     preview:
-      "Archived retro from the Q1 billing work. Keeping it for the action items we never closed.",
+      "1분기 결제 작업의 회고입니다. 완료하지 못한 할 일을 확인할 수 있도록 보관했습니다.",
     folder: "archive",
     color: "slate",
     tags: ["retro"],
-    date: "Mar 28",
-    edited: "Edited Mar 28, 2026 · 3:05 PM",
+    date: "3월 28일",
+    edited: "2026년 3월 28일 오후 3:05에 수정",
     pinned: false,
     body: [
-      "Retro from the Q1 billing sprint. Worth keeping because a couple of the action items are still open and keep resurfacing.",
-      "What went well: the migration ran without downtime. What didn't: we underestimated webhook retries and lost two days to flaky tests.",
+      "1분기 결제 스프린트의 회고입니다. 아직 해결되지 않은 과제가 반복해서 언급되므로 보관합니다.",
+      "마이그레이션은 중단 없이 완료했습니다. 웹훅 재시도를 과소평가했고 불안정한 테스트로 이틀을 잃었습니다.",
     ],
   },
 ];
@@ -329,26 +329,26 @@ export default function NotesPage() {
   const [newBody, setNewBody] = useState("");
 
   function createNote() {
-    const t = newTitle.trim() || "Untitled note";
+    const t = newTitle.trim() || "제목 없는 메모";
     const bodyText = newBody.trim();
     const now = new Date();
     const note: Note = {
       id: `n-${Date.now()}`,
       title: t,
-      preview: bodyText ? bodyText.slice(0, 120) : "Empty note — start writing…",
+      preview: bodyText ? bodyText.slice(0, 120) : "빈 메모 · 내용을 입력하세요…",
       folder: newFolder,
       color: "blue",
       tags: [],
-      date: now.toLocaleDateString("en-US", { month: "short", day: "numeric" }),
-      edited: `Edited ${now.toLocaleDateString("en-US", {
+      date: now.toLocaleDateString("ko-KR", { month: "short", day: "numeric" }),
+      edited: `${now.toLocaleDateString("ko-KR", {
         month: "short",
         day: "numeric",
         year: "numeric",
-      })} · just now`,
+      })} · 방금 수정`,
       pinned: false,
       body: bodyText
         ? bodyText.split("\n\n").map((p) => p.trim()).filter(Boolean)
-        : ["Start writing your note here…"],
+        : ["메모 내용을 입력하세요…"],
     };
     setNotes((prev) => [note, ...prev]);
     setSelectedId(note.id);
@@ -357,22 +357,22 @@ export default function NotesPage() {
     setNewTitle("");
     setNewBody("");
     setNewFolder("work");
-    toast.success("Note created", { description: t });
+    toast.success("메모를 만들었습니다.", { description: t });
   }
 
   function archiveNote(id: string) {
     setNotes((prev) =>
       prev.map((n) => (n.id === id ? { ...n, folder: "archive" } : n)),
     );
-    toast.success("Note archived");
+    toast.success("메모를 보관했습니다.");
   }
 
   function shareNote(note: Note) {
     const link = `https://orbynadmin.com/notes/${note.id}`;
     navigator.clipboard
       ?.writeText(link)
-      .then(() => toast.success("Link copied", { description: link }))
-      .catch(() => toast.error("Couldn't copy link"));
+      .then(() => toast.success("링크를 복사했습니다.", { description: link }))
+      .catch(() => toast.error("링크를 복사하지 못했습니다."));
   }
 
   const counts = useMemo(() => {
@@ -450,9 +450,9 @@ export default function NotesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Notes</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">메모</h1>
         <p className="text-sm text-muted-foreground">
-          Capture ideas, plans and checklists — all in one place.
+          아이디어와 계획, 체크리스트를 한곳에 기록하세요.
         </p>
       </div>
 
@@ -460,7 +460,7 @@ export default function NotesPage() {
         {/* LEFT: folders + tags */}
         <div className="hidden flex-col gap-4 border-r p-4 lg:flex">
           <Button className="w-full gap-2" onClick={() => setComposeOpen(true)}>
-            <IconPlus className="size-4" /> New note
+            <IconPlus className="size-4" /> 새 메모
           </Button>
 
           <nav className="flex flex-col gap-0.5">
@@ -488,7 +488,7 @@ export default function NotesPage() {
 
           <div className="space-y-2">
             <p className="flex items-center gap-1.5 px-1 text-xs font-medium text-muted-foreground">
-              <IconTag className="size-3.5" /> Tags
+              <IconTag className="size-3.5" /> 태그
             </p>
             <div className="flex flex-wrap gap-1.5">
               {tagCloud.map((t) => (
@@ -517,7 +517,7 @@ export default function NotesPage() {
               <Input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search notes"
+                placeholder="메모 검색"
                 className="pl-9"
               />
             </div>
@@ -525,7 +525,7 @@ export default function NotesPage() {
               size="icon"
               className="shrink-0 md:hidden"
               onClick={() => setComposeOpen(true)}
-              aria-label="New note"
+              aria-label="새 메모"
             >
               <IconPlus className="size-4" />
             </Button>
@@ -568,7 +568,7 @@ export default function NotesPage() {
               ))}
               {visible.length === 0 && (
                 <div className="p-8 text-center text-sm text-muted-foreground">
-                  No notes found.
+                  검색 조건에 맞는 메모가 없습니다.
                 </div>
               )}
             </div>
@@ -591,7 +591,7 @@ export default function NotesPage() {
                   size="icon"
                   className="-ml-1 mr-0.5 shrink-0 md:hidden"
                   onClick={() => setMobileDetailOpen(false)}
-                  aria-label="Back to notes"
+                  aria-label="메모 목록으로 돌아가기"
                 >
                   <IconArrowLeft className="size-5" />
                 </Button>
@@ -603,14 +603,14 @@ export default function NotesPage() {
                 />
                 <span className="text-xs text-muted-foreground">
                   {folders.find((f) => f.id === selected.folder)?.label ??
-                    "Notes"}
+                    "메모"}
                 </span>
                 <div className="ml-auto flex items-center gap-1">
                   <Button
                     variant="ghost"
                     size="icon"
                     onClick={() => togglePin(selected.id)}
-                    aria-label={selected.pinned ? "Unpin" : "Pin"}
+                    aria-label={selected.pinned ? "고정 해제" : "고정"}
                   >
                     {selected.pinned ? (
                       <IconPinnedFilled className="size-4 text-amber-500" />
@@ -621,12 +621,12 @@ export default function NotesPage() {
 
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="icon" aria-label="Note color">
+                      <Button variant="ghost" size="icon" aria-label="메모 색상">
                         <IconPalette className="size-4" />
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" className="w-40">
-                      <DropdownMenuLabel>Color</DropdownMenuLabel>
+                      <DropdownMenuLabel>색상</DropdownMenuLabel>
                       <DropdownMenuSeparator />
                       <div className="grid grid-cols-6 gap-1.5 p-1.5">
                         {colorChoices.map((c) => (
@@ -648,7 +648,7 @@ export default function NotesPage() {
                   <Button
                     variant="ghost"
                     size="icon"
-                    aria-label="Share"
+                    aria-label="공유"
                     onClick={() => shareNote(selected)}
                   >
                     <IconShare3 className="size-4" />
@@ -656,24 +656,24 @@ export default function NotesPage() {
 
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="icon" aria-label="More">
+                      <Button variant="ghost" size="icon" aria-label="더 보기">
                         <IconDots className="size-4" />
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" className="w-40">
                       <DropdownMenuItem onClick={() => togglePin(selected.id)}>
                         <IconPin className="size-4" />
-                        {selected.pinned ? "Unpin note" : "Pin note"}
+                        {selected.pinned ? "메모 고정 해제" : "메모 고정"}
                       </DropdownMenuItem>
                       <DropdownMenuItem onClick={() => archiveNote(selected.id)}>
-                        <IconArchive className="size-4" /> Archive
+                        <IconArchive className="size-4" /> 보관
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem
                         variant="destructive"
                         onClick={() => setDeleteOpen(true)}
                       >
-                        <IconTrash className="size-4" /> Delete
+                        <IconTrash className="size-4" /> 삭제
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -688,7 +688,7 @@ export default function NotesPage() {
                     size="icon"
                     className="hidden md:inline-flex"
                     onClick={() => setDeleteOpen(true)}
-                    aria-label="Delete note"
+                    aria-label="메모 삭제"
                   >
                     <IconTrash className="size-4" />
                   </Button>
@@ -706,7 +706,7 @@ export default function NotesPage() {
                       <IconClock className="size-3.5" /> {selected.edited}
                     </span>
                     <span className="tabular-nums">
-                      {wordCount(selected)} words
+                      {wordCount(selected)} 단어
                     </span>
                   </div>
 
@@ -773,7 +773,7 @@ export default function NotesPage() {
             </>
           ) : (
             <div className="flex flex-1 items-center justify-center text-sm text-muted-foreground">
-              Select a note to read
+              읽을 메모를 선택하세요.
             </div>
           )}
         </div>
@@ -784,7 +784,7 @@ export default function NotesPage() {
           open={deleteOpen}
           onOpenChange={setDeleteOpen}
           name={selected.title}
-          description="This note will be permanently deleted. This action cannot be undone."
+          description="이 메모를 영구 삭제합니다. 이 작업은 되돌릴 수 없습니다."
           onConfirm={() => deleteNote(selected.id)}
         />
       )}
@@ -792,32 +792,32 @@ export default function NotesPage() {
       <Dialog open={composeOpen} onOpenChange={setComposeOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>New note</DialogTitle>
-            <DialogDescription>Capture a fresh idea or plan.</DialogDescription>
+            <DialogTitle>새 메모</DialogTitle>
+            <DialogDescription>떠오른 아이디어나 계획을 기록하세요.</DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="note-title">Title</Label>
+              <Label htmlFor="note-title">제목</Label>
               <Input
                 id="note-title"
                 value={newTitle}
                 onChange={(e) => setNewTitle(e.target.value)}
-                placeholder="Untitled note"
+                placeholder="제목 없는 메모"
                 autoFocus
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="note-body">Note</Label>
+              <Label htmlFor="note-body">메모</Label>
               <Textarea
                 id="note-body"
                 value={newBody}
                 onChange={(e) => setNewBody(e.target.value)}
-                placeholder="Start writing…"
+                placeholder="내용 입력…"
                 rows={5}
               />
             </div>
             <div className="space-y-2">
-              <Label>Folder</Label>
+              <Label>폴더</Label>
               <Select
                 value={newFolder}
                 onValueChange={(v) => setNewFolder(v as FolderId)}
@@ -839,9 +839,9 @@ export default function NotesPage() {
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setComposeOpen(false)}>
-              Cancel
+              취소
             </Button>
-            <Button onClick={createNote}>Create note</Button>
+            <Button onClick={createNote}>메모 만들기</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

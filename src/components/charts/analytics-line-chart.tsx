@@ -9,8 +9,8 @@ import {
 } from "@/components/ui/chart";
 
 const config = {
-  visitors: { label: "Visitors", color: "var(--chart-1)" },
-  pageviews: { label: "Page Views", color: "var(--chart-2)" },
+  visitors: { label: "방문자", color: "var(--chart-1)" },
+  pageviews: { label: "페이지 조회수", color: "var(--chart-2)" },
 } satisfies ChartConfig;
 
 // A believable 30-day trend of visitors and page views.

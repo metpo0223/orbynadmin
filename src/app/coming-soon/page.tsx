@@ -22,7 +22,7 @@ const social = [
   { icon: IconBrandGithub, label: "GitHub", href: "#" },
   { icon: IconBrandX, label: "X", href: "#" },
   { icon: IconBrandDiscord, label: "Discord", href: "#" },
-  { icon: IconMail, label: "Email", href: "#" },
+  { icon: IconMail, label: "이메일", href: "#" },
 ];
 
 function pad(n: number) {
@@ -60,17 +60,17 @@ export default function ComingSoonPage() {
     e.preventDefault();
     const value = email.trim();
     if (!value) return;
-    toast.success("You're on the list!", {
-      description: `We'll email ${value} the moment we launch.`,
+    toast.success("알림 신청이 완료되었습니다", {
+      description: `출시되면 ${value} 주소로 알려드릴게요.`,
     });
     setEmail("");
   }
 
   const units = [
-    { label: "Days", value: time.days },
-    { label: "Hours", value: time.hours },
-    { label: "Minutes", value: time.minutes },
-    { label: "Seconds", value: time.seconds },
+    { label: "일", value: time.days },
+    { label: "시간", value: time.hours },
+    { label: "분", value: time.minutes },
+    { label: "초", value: time.seconds },
   ];
 
   return (
@@ -103,7 +103,7 @@ export default function ComingSoonPage() {
           className="gap-1.5 bg-violet-500/10 text-violet-600 dark:text-violet-400"
         >
           <IconPointFilled className="size-3 animate-pulse" />
-          Launching soon
+          출시 예정
         </Badge>
       </header>
 
@@ -119,15 +119,14 @@ export default function ComingSoonPage() {
             className="mt-8 gap-1.5 bg-sky-500/10 text-sky-600 dark:text-sky-400"
           >
             <IconSparkles className="size-3.5" />
-            OrbynAdmin 2.0 — a whole new workspace
+            OrbynAdmin 2.0의 새로운 워크스페이스
           </Badge>
 
           <h1 className="mt-6 text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
-            Something big is coming
+            새로운 OrbynAdmin을 준비하고 있습니다
           </h1>
           <p className="mx-auto mt-4 max-w-md text-balance text-lg text-muted-foreground">
-            We&apos;re putting the finishing touches on a faster, more beautiful
-            way to run your business. Be the first to know when we go live.
+            업무를 더 빠르고 편리하게 관리할 수 있도록 마무리 작업을 하고 있습니다. 출시 소식을 가장 먼저 받아보세요.
           </p>
 
           {/* Countdown */}
@@ -157,15 +156,15 @@ export default function ComingSoonPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@company.com"
-              aria-label="Email address"
+              aria-label="이메일 주소"
               className="h-11 flex-1"
             />
             <Button type="submit" size="lg" className="h-11 gap-2 px-5 text-sm">
-              Notify me <IconArrowRight className="size-4" />
+              알림 받기 <IconArrowRight className="size-4" />
             </Button>
           </form>
           <p className="mt-3 text-xs text-muted-foreground">
-            No spam, ever. Just one email when we launch.
+            출시할 때 이메일을 한 번만 보내드립니다.
           </p>
 
           {/* Status + social */}
@@ -178,7 +177,7 @@ export default function ComingSoonPage() {
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60" />
                 <span className="relative inline-flex size-2.5 rounded-full bg-emerald-500" />
               </span>
-              Follow our build in public
+              개발 진행 상황 보기
               <IconArrowRight className="size-3.5 text-muted-foreground" />
             </Link>
 
@@ -200,7 +199,7 @@ export default function ComingSoonPage() {
 
       {/* Footer */}
       <footer className="px-6 py-6 text-center text-sm text-muted-foreground">
-        © 2026 OrbynAdmin. All rights reserved.
+        © 2026 OrbynAdmin. 모든 권리 보유.
       </footer>
     </div>
   );

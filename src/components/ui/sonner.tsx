@@ -10,6 +10,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
   return (
     <Sonner
       theme={theme as ToasterProps["theme"]}
+      containerAriaLabel="상태 알림"
       className="toaster group"
       icons={{
         success: (
@@ -37,6 +38,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
         } as React.CSSProperties
       }
       toastOptions={{
+        closeButtonAriaLabel: "알림 닫기",
         classNames: {
           toast: "cn-toast",
         },

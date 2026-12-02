@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     template: "%s · OrbynAdmin",
   },
   description:
-    "A polished admin & SaaS dashboard template built with Next.js, Tailwind and shadcn/ui.",
+    "주문, 상품, 고객 현황을 한곳에서 관리하는 대시보드입니다.",
 };
 
 export default function RootLayout({
@@ -31,7 +31,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="ko"
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >

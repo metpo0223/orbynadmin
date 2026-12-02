@@ -31,19 +31,19 @@ import {
 } from "@/components/ui/accordion";
 
 export const metadata: Metadata = {
-  title: { absolute: "OrbynAdmin — The free & open-source admin template" },
+  title: { absolute: "OrbynAdmin | 무료 오픈 소스 관리자 템플릿" },
   description:
-    "A premium, MIT-licensed admin & SaaS dashboard template built with Next.js 16, Tailwind and shadcn/ui. Free forever.",
+    "Next.js 16, Tailwind, shadcn/ui로 만든 관리자 및 SaaS 대시보드 템플릿입니다. MIT 라이선스로 무료로 제공됩니다.",
 };
 
 const STARS = "12,480";
 
 const navLinks = [
-  { label: "Features", href: "#features" },
-  { label: "Preview", href: "#preview" },
-  { label: "Testimonials", href: "#testimonials" },
-  { label: "Open source", href: "#open-source" },
-  { label: "FAQ", href: "#faq" },
+  { label: "기능", href: "#features" },
+  { label: "미리보기", href: "#preview" },
+  { label: "사용 후기", href: "#testimonials" },
+  { label: "오픈 소스", href: "#open-source" },
+  { label: "자주 묻는 질문", href: "#faq" },
 ];
 
 const logos = [
@@ -59,117 +59,117 @@ const logos = [
 const features = [
   {
     icon: IconLayoutDashboard,
-    title: "40+ pages & views",
-    body: "Dashboards, tables, detail pages, CRUD forms, kanban, settings and auth — all wired up and ready to ship.",
+    title: "40개 이상의 화면",
+    body: "대시보드, 테이블, 상세 페이지, 데이터 관리 양식, 칸반, 설정, 인증을 바로 사용할 수 있습니다.",
     tint: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
   },
   {
     icon: IconBolt,
-    title: "Blazing fast",
-    body: "Built on Next.js 16 with the App Router and Turbopack. Server components by default for instant page loads.",
+    title: "빠른 페이지 로딩",
+    body: "Next.js 16의 App Router와 Turbopack을 사용합니다. 서버 컴포넌트를 기본으로 사용해 페이지를 빠르게 불러옵니다.",
     tint: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
   },
   {
     icon: IconPalette,
-    title: "Light & dark, done right",
-    body: "Every screen is designed for both themes using semantic tokens. No half-baked dark mode as an afterthought.",
+    title: "라이트 및 다크 테마",
+    body: "의미 기반 디자인 토큰을 사용해 모든 화면이 라이트 및 다크 테마에 맞게 표시됩니다.",
     tint: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
   },
   {
     icon: IconChartBar,
-    title: "Beautiful charts",
-    body: "Area, bar and donut charts powered by Recharts and the shadcn chart primitives — responsive and theme-aware.",
+    title: "데이터 시각화 차트",
+    body: "Recharts와 shadcn 차트 컴포넌트로 만든 영역, 막대, 도넛 차트가 화면 크기와 테마에 맞춰 표시됩니다.",
     tint: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
   },
   {
     icon: IconShieldLock,
-    title: "Fully type-safe",
-    body: "Written in strict TypeScript end to end. Autocomplete everywhere, fewer runtime surprises in production.",
+    title: "타입 안전성",
+    body: "전체 코드에 TypeScript 엄격 모드를 적용해 자동 완성을 지원하고 실행 중 오류를 줄입니다.",
     tint: "bg-sky-500/10 text-sky-600 dark:text-sky-400",
   },
   {
     icon: IconAccessible,
-    title: "Accessible by default",
-    body: "Radix primitives under every component mean keyboard navigation and screen-reader support out of the box.",
+    title: "기본 접근성 지원",
+    body: "모든 컴포넌트가 Radix를 기반으로 하며 키보드 탐색과 화면 읽기 프로그램을 지원합니다.",
     tint: "bg-rose-500/10 text-rose-600 dark:text-rose-400",
   },
 ];
 
 const stats = [
-  { value: `${STARS}`, label: "GitHub stars" },
-  { value: "40+", label: "Pages & views" },
-  { value: "48", label: "UI components" },
-  { value: "100%", label: "Free & open" },
+  { value: `${STARS}`, label: "GitHub 스타" },
+  { value: "40+", label: "페이지 및 화면" },
+  { value: "48", label: "UI 컴포넌트" },
+  { value: "100%", label: "무료 오픈 소스" },
 ];
 
 const testimonials = [
   {
     quote:
-      "We replaced our entire internal admin with OrbynAdmin in a weekend. The code is clean enough that our whole team was productive on day one.",
+      "주말 동안 사내 관리자 화면 전체를 OrbynAdmin으로 교체했습니다. 코드가 깔끔해서 팀원 모두가 첫날부터 바로 작업할 수 있었어요.",
     name: "Sofia Rossi",
-    role: "Head of Growth, Northwind",
+    role: "Northwind 성장 전략 책임자",
     avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=32",
   },
   {
     quote:
-      "Genuinely the best free template I've come across. The dark mode is flawless and the components are a joy to extend.",
+      "지금까지 써 본 무료 템플릿 중 가장 좋았어요. 다크 모드가 매끄럽고 컴포넌트 확장도 편합니다.",
     name: "Alex Morgan",
-    role: "Staff Engineer, Vertex Labs",
+    role: "Vertex Labs 스태프 엔지니어",
     avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=8",
   },
   {
     quote:
-      "MIT licensed and this polished? I kept waiting for the catch. There isn't one. We shipped our dashboard two sprints early.",
+      "MIT 라이선스인데도 완성도가 높아서 놀랐어요. 대시보드를 예정보다 두 스프린트 일찍 출시했습니다.",
     name: "Hannah Kim",
-    role: "Product Lead, Lumen",
+    role: "Lumen 제품 책임자",
     avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=47",
   },
 ];
 
 const included = [
-  "Unlimited projects, forever",
-  "Full source code, no obfuscation",
-  "Light & dark themes",
-  "Commercial use allowed",
-  "No attribution required",
-  "Community support on Discord",
+  "프로젝트 수 제한 없음",
+  "난독화되지 않은 전체 소스 코드",
+  "라이트 및 다크 테마",
+  "상업적 사용 가능",
+  "별도 출처 표기 불필요",
+  "Discord 커뮤니티 지원",
 ];
 
 const faqs = [
   {
-    q: "Is it really free?",
-    a: "Yes — completely free and open source under the MIT license. Use it for personal projects, client work or commercial products at no cost, with no attribution required.",
+    q: "정말 무료인가요?",
+    a: "네. MIT 라이선스로 공개된 무료 오픈 소스입니다. 개인 프로젝트, 고객 프로젝트, 상업용 제품에 무료로 사용할 수 있습니다.",
   },
   {
-    q: "What's the tech stack?",
-    a: "Next.js 16 with the App Router, React 19, Tailwind CSS v4, shadcn/ui on top of Radix primitives, Recharts for data visualisation and Tabler icons.",
+    q: "어떤 기술을 사용하나요?",
+    a: "Next.js 16의 App Router, React 19, Tailwind CSS v4, Radix 기반의 shadcn/ui, Recharts, Tabler 아이콘을 사용합니다.",
   },
   {
-    q: "Can I use it for commercial projects?",
-    a: "Absolutely. The MIT license permits commercial use, modification and redistribution. Build and sell products on top of it freely.",
+    q: "상업용 프로젝트에도 사용할 수 있나요?",
+    a: "네. MIT 라이선스는 상업적 사용, 수정, 재배포를 허용합니다. 이 템플릿으로 만든 제품을 판매할 수도 있습니다.",
   },
   {
-    q: "Do you offer support?",
-    a: "Community support is available through our GitHub issues and Discord server. Contributions and pull requests are always welcome.",
+    q: "어디에서 도움을 받을 수 있나요?",
+    a: "GitHub 이슈와 Discord 서버에서 커뮤니티의 도움을 받을 수 있습니다. 코드 기여와 풀 리퀘스트도 환영합니다.",
   },
 ];
 
 const footerColumns = [
   {
-    title: "Product",
-    links: ["Features", "Components", "Templates", "Changelog", "Roadmap"],
+    title: "제품",
+    links: ["기능", "컴포넌트", "템플릿", "변경 내역", "로드맵"],
   },
   {
-    title: "Resources",
-    links: ["Documentation", "Guides", "Examples", "Figma kit", "Support"],
+    title: "자료",
+    links: ["문서", "가이드", "예제", "Figma 키트", "지원"],
   },
   {
-    title: "Community",
-    links: ["GitHub", "Discord", "X / Twitter", "Contributors", "Showcase"],
+    title: "커뮤니티",
+    links: ["GitHub", "Discord", "X / Twitter", "기여자", "활용 사례"],
   },
   {
-    title: "Legal",
-    links: ["MIT License", "Privacy", "Terms", "Security", "Brand"],
+    title: "법적 고지",
+    links: ["MIT 라이선스", "개인정보 처리방침", "이용약관", "보안", "브랜드"],
   },
 ];
 
@@ -189,7 +189,7 @@ export default function LandingPage() {
                 variant="secondary"
                 className="hidden bg-emerald-500/10 text-emerald-600 sm:inline-flex dark:text-emerald-400"
               >
-                OSS
+                오픈 소스
               </Badge>
             </Link>
             <nav className="hidden items-center gap-1 md:flex">
@@ -213,7 +213,7 @@ export default function LandingPage() {
             >
               <Link href="#">
                 <IconBrandGithub className="size-4" />
-                <span className="hidden sm:inline">Star</span>
+                <span className="hidden sm:inline">스타</span>
                 <span className="ml-0.5 flex items-center gap-1 rounded-md bg-muted px-1.5 py-0.5 text-xs tabular-nums">
                   <IconStarFilled className="size-3 text-amber-500" />
                   {STARS}
@@ -222,7 +222,7 @@ export default function LandingPage() {
             </Button>
             <Button size="sm" className="h-9 px-3.5" asChild>
               <Link href="/dashboard">
-                Open dashboard <IconArrowRight className="size-4" />
+                대시보드 열기 <IconArrowRight className="size-4" />
               </Link>
             </Button>
           </div>
@@ -240,22 +240,19 @@ export default function LandingPage() {
                 className="group mb-6 inline-flex items-center gap-2 rounded-full border bg-background/60 py-1 pl-1 pr-3 text-sm shadow-sm backdrop-blur transition-colors hover:bg-muted"
               >
                 <Badge className="gap-1 rounded-full bg-primary px-2 text-primary-foreground">
-                  <IconSparkles className="size-3" /> New
+                  <IconSparkles className="size-3" /> 신규
                 </Badge>
                 <span className="text-muted-foreground">
-                  v2.0 — MIT licensed, now on Next.js 16
+                  v2.0 · MIT 라이선스 · Next.js 16 적용
                 </span>
                 <IconArrowRight className="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
               </Link>
 
               <h1 className="text-balance text-4xl font-semibold tracking-tight sm:text-6xl">
-                The open-source admin template you&apos;ll actually enjoy
-                building on
+                오픈 소스로 빠르게 만드는 관리자 화면
               </h1>
               <p className="mt-6 max-w-2xl text-balance text-lg text-muted-foreground">
-                A premium, production-ready dashboard built with Next.js 16,
-                Tailwind and shadcn/ui. Free forever, MIT licensed, and crafted
-                down to the last pixel — in light and dark.
+                Next.js 16, Tailwind, shadcn/ui로 만든 실서비스용 대시보드입니다. MIT 라이선스로 무료로 제공되며 라이트 및 다크 테마를 지원합니다.
               </p>
 
               <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row">
@@ -265,7 +262,7 @@ export default function LandingPage() {
                   asChild
                 >
                   <Link href="/dashboard">
-                    Open the dashboard <IconArrowRight className="size-4" />
+                    대시보드 열기 <IconArrowRight className="size-4" />
                   </Link>
                 </Button>
                 <Button
@@ -275,7 +272,7 @@ export default function LandingPage() {
                   asChild
                 >
                   <Link href="#">
-                    <IconBrandGithub className="size-4" /> Star on GitHub
+                    <IconBrandGithub className="size-4" /> GitHub에서 스타 누르기
                   </Link>
                 </Button>
               </div>
@@ -302,8 +299,7 @@ export default function LandingPage() {
                     ))}
                   </span>
                   <span>
-                    Loved by <span className="font-medium text-foreground">12,000+</span>{" "}
-                    developers
+                    <span className="font-medium text-foreground">12,000+</span>명의 개발자가 선택했습니다
                   </span>
                 </div>
               </div>
@@ -315,7 +311,7 @@ export default function LandingPage() {
         <section className="border-t border-dashed">
           <div className="mx-auto w-full max-w-6xl px-6 py-12">
             <p className="text-center text-xs font-medium uppercase tracking-widest text-muted-foreground">
-              Trusted by teams at
+              OrbynAdmin을 사용하는 팀
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
               {logos.map((name) => (
@@ -339,14 +335,13 @@ export default function LandingPage() {
                 variant="secondary"
                 className="bg-blue-500/10 text-blue-600 dark:text-blue-400"
               >
-                Everything included
+                주요 기능
               </Badge>
               <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-                Batteries included, opinions optional
+                바로 시작하고 원하는 대로 수정하세요
               </h2>
               <p className="mt-4 text-lg text-muted-foreground">
-                Start from a foundation that already handles the hard parts, so
-                you can focus on what makes your product different.
+                기본 기능이 갖춰진 템플릿에서 시작해 제품에 필요한 기능을 만드는 데 집중하세요.
               </p>
             </div>
 
@@ -399,14 +394,13 @@ export default function LandingPage() {
                 variant="secondary"
                 className="bg-violet-500/10 text-violet-600 dark:text-violet-400"
               >
-                See it in action
+                화면 미리보기
               </Badge>
               <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-                A dashboard that looks like you hired a designer
+                완성도 높은 대시보드 디자인
               </h2>
               <p className="mt-4 text-lg text-muted-foreground">
-                Real layouts, real components, real polish. Here&apos;s a peek at
-                what ships in the box.
+                템플릿에서 제공하는 레이아웃과 컴포넌트를 미리 확인해 보세요.
               </p>
             </div>
 
@@ -431,10 +425,10 @@ export default function LandingPage() {
                 variant="secondary"
                 className="bg-amber-500/10 text-amber-600 dark:text-amber-400"
               >
-                Loved by developers
+                개발자 사용 후기
               </Badge>
               <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-                Don&apos;t just take our word for it
+                OrbynAdmin을 사용한 팀의 이야기
               </h2>
             </div>
 
@@ -484,14 +478,13 @@ export default function LandingPage() {
               <CardContent className="relative grid gap-10 py-4 lg:grid-cols-2 lg:items-center">
                 <div>
                   <Badge className="gap-1 border-0 bg-white/15 text-primary-foreground">
-                    <IconHeartFilled className="size-3" /> MIT Licensed
+                    <IconHeartFilled className="size-3" /> MIT 라이선스
                   </Badge>
                   <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-                    100% free. Forever.
+                    모든 기능을 무료로
                   </h2>
                   <p className="mt-4 max-w-md text-primary-foreground/70">
-                    No paywalls, no &ldquo;pro&rdquo; tier, no locked components.
-                    Every page you see is open source and yours to build on.
+                    모든 페이지와 컴포넌트의 소스 코드가 공개되어 있어 원하는 대로 수정할 수 있습니다.
                   </p>
                   <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                     <Button
@@ -501,7 +494,7 @@ export default function LandingPage() {
                       asChild
                     >
                       <Link href="#">
-                        <IconBrandGithub className="size-4" /> View on GitHub
+                        <IconBrandGithub className="size-4" /> GitHub에서 보기
                       </Link>
                     </Button>
                     <Button
@@ -510,7 +503,7 @@ export default function LandingPage() {
                       asChild
                     >
                       <Link href="/dashboard">
-                        Live demo <IconArrowRight className="size-4" />
+                        데모 보기 <IconArrowRight className="size-4" />
                       </Link>
                     </Button>
                   </div>
@@ -538,14 +531,13 @@ export default function LandingPage() {
                 variant="secondary"
                 className="bg-sky-500/10 text-sky-600 dark:text-sky-400"
               >
-                FAQ
+                지원 안내
               </Badge>
               <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-                Questions, answered
+                자주 묻는 질문
               </h2>
               <p className="mt-4 text-muted-foreground">
-                Everything you need to know before you clone the repo. Still
-                curious? Ask in our Discord.
+                저장소를 복제하기 전에 궁금한 점을 확인하세요. 추가 질문은 Discord에 남겨 주세요.
               </p>
             </div>
             <Accordion type="single" collapsible className="w-full">
@@ -567,16 +559,15 @@ export default function LandingPage() {
         <section className="border-t">
           <div className="mx-auto w-full max-w-6xl px-6 py-24 text-center">
             <h2 className="mx-auto max-w-2xl text-balance text-3xl font-semibold tracking-tight sm:text-5xl">
-              Ready to build something great?
+              지금 대시보드를 만들어 보세요
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">
-              Clone the repo, run one command and you&apos;re staring at a
-              production-grade dashboard. It really is that fast.
+              저장소를 복제한 다음 명령어 하나만 실행하면 실서비스용 대시보드를 열 수 있습니다.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Button size="lg" className="h-11 gap-2 px-6 text-sm" asChild>
                 <Link href="/dashboard">
-                  Open dashboard <IconArrowRight className="size-4" />
+                  대시보드 열기 <IconArrowRight className="size-4" />
                 </Link>
               </Button>
               <Button
@@ -586,7 +577,7 @@ export default function LandingPage() {
                 asChild
               >
                 <Link href="#">
-                  <IconBrandGithub className="size-4" /> Star on GitHub
+                  <IconBrandGithub className="size-4" /> GitHub에서 스타 누르기
                 </Link>
               </Button>
             </div>
@@ -606,8 +597,7 @@ export default function LandingPage() {
                 <span className="tracking-tight">OrbynAdmin</span>
               </Link>
               <p className="max-w-xs text-sm text-muted-foreground">
-                The free & open-source admin template for building beautiful
-                dashboards, faster.
+                대시보드를 빠르게 만드는 무료 오픈 소스 관리자 템플릿입니다.
               </p>
               <div className="flex items-center gap-2">
                 <SocialLink icon={IconBrandGithub} label="GitHub" />
@@ -635,10 +625,9 @@ export default function LandingPage() {
             ))}
           </div>
           <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t pt-8 text-sm text-muted-foreground sm:flex-row">
-            <p>© {new Date().getFullYear()} OrbynAdmin. Released under the MIT License.</p>
+            <p>© {new Date().getFullYear()} OrbynAdmin. MIT 라이선스로 배포됩니다.</p>
             <p className="flex items-center gap-1.5">
-              Built with <IconHeartFilled className="size-3.5 text-rose-500" /> by
-              the open-source community
+              오픈 소스 커뮤니티가 만들었습니다 <IconHeartFilled className="size-3.5 text-rose-500" />
             </p>
           </div>
         </div>
@@ -682,22 +671,22 @@ function SocialLink({
 
 function BrowserMock() {
   const navItems = [
-    { label: "Dashboard", active: true },
-    { label: "Customers", active: false },
-    { label: "Orders", active: false },
-    { label: "Products", active: false },
-    { label: "Analytics", active: false },
-    { label: "Settings", active: false },
+    { label: "대시보드", active: true },
+    { label: "고객", active: false },
+    { label: "주문", active: false },
+    { label: "상품", active: false },
+    { label: "분석", active: false },
+    { label: "설정", active: false },
   ];
   const tiles = [
-    { label: "Revenue", value: "$284,392", delta: "+12.5%", tint: "text-emerald-500" },
-    { label: "Customers", value: "2,318", delta: "+8.2%", tint: "text-emerald-500" },
-    { label: "Active", value: "18,472", delta: "+3.1%", tint: "text-emerald-500" },
-    { label: "Churn", value: "1.8%", delta: "-0.4%", tint: "text-rose-500" },
+    { label: "매출", value: "$284,392", delta: "+12.5%", tint: "text-emerald-500" },
+    { label: "고객", value: "2,318", delta: "+8.2%", tint: "text-emerald-500" },
+    { label: "활성 사용자", value: "18,472", delta: "+3.1%", tint: "text-emerald-500" },
+    { label: "이탈률", value: "1.8%", delta: "-0.4%", tint: "text-rose-500" },
   ];
   const bars = [42, 58, 51, 70, 64, 82, 76, 94, 88, 100, 91, 78];
   const rows = [
-    { name: "Emma Carter", plan: "Enterprise", amount: "$4,920" },
+    { name: "Emma Carter", plan: "엔터프라이즈", amount: "$4,920" },
     { name: "Liam Nguyen", plan: "Pro", amount: "$1,280" },
     { name: "Olivia Patel", plan: "Pro", amount: "$980" },
   ];
@@ -750,18 +739,18 @@ function BrowserMock() {
           <div className="flex items-center justify-between">
             <div>
               <div className="text-sm font-semibold tracking-tight">
-                Welcome back, Alex
+                Alex님, 다시 오신 것을 환영합니다
               </div>
               <div className="text-xs text-muted-foreground">
-                Here&apos;s what&apos;s happening today
+                오늘의 현황을 확인하세요
               </div>
             </div>
             <div className="flex items-center gap-2">
               <span className="hidden h-7 items-center rounded-md border px-2.5 text-xs text-muted-foreground sm:flex">
-                Last 30 days
+                최근 30일
               </span>
               <span className="flex h-7 items-center rounded-md bg-primary px-2.5 text-xs text-primary-foreground">
-                Export
+                내보내기
               </span>
             </div>
           </div>
@@ -787,7 +776,7 @@ function BrowserMock() {
           <div className="grid gap-3 lg:grid-cols-[1.6fr_1fr]">
             <div className="rounded-lg border bg-background p-4">
               <div className="mb-4 flex items-center justify-between">
-                <div className="text-xs font-medium">Revenue overview</div>
+                <div className="text-xs font-medium">매출 개요</div>
                 <div className="text-[11px] text-muted-foreground">2026</div>
               </div>
               <div className="flex h-32 items-end gap-1.5">
@@ -805,7 +794,7 @@ function BrowserMock() {
               </div>
             </div>
             <div className="rounded-lg border bg-background p-4">
-              <div className="mb-3 text-xs font-medium">Top customers</div>
+              <div className="mb-3 text-xs font-medium">주요 고객</div>
               <div className="space-y-3">
                 {rows.map((r) => (
                   <div key={r.name} className="flex items-center gap-2.5">

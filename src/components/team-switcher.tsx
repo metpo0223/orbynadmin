@@ -53,7 +53,7 @@ export function TeamSwitcher() {
             sideOffset={4}
           >
             <DropdownMenuLabel className="text-xs text-muted-foreground">
-              Workspaces
+              작업 공간
             </DropdownMenuLabel>
             {workspaces.map((ws) => (
               <DropdownMenuItem
@@ -81,7 +81,7 @@ export function TeamSwitcher() {
                 <IconPlus className="size-4" />
               </div>
               <span className="font-medium text-muted-foreground">
-                Add workspace
+                작업 공간 추가
               </span>
             </DropdownMenuItem>
           </DropdownMenuContent>

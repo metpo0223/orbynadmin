@@ -1,5 +1,6 @@
 "use client";
 
+import { koreanLabel } from "@/app/(app)/dashboard/labels";
 import { useState } from "react";
 import { toast } from "sonner";
 import {
@@ -56,36 +57,36 @@ function ChartMenu({ title }: { title: string }) {
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon">
           <IconDotsVertical className="size-4" />
-          <span className="sr-only">{title} options</span>
+          <span className="sr-only">{title} 옵션</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem
           onSelect={() =>
-            toast.success(`${title} refreshed`, {
-              description: "Showing the latest available data.",
+            toast.success(`${title} 새로고침 완료`, {
+              description: "최신 데이터를 표시했습니다.",
             })
           }
         >
-          <IconRefresh className="size-4" /> Refresh
+          <IconRefresh className="size-4" /> 새로고침
         </DropdownMenuItem>
         <DropdownMenuItem
           onSelect={() =>
-            toast.success("Chart exported", {
-              description: `${title} was saved as a PNG image.`,
+            toast.success("차트를 내보냈습니다", {
+              description: `${title} 차트를 PNG 이미지로 저장했습니다.`,
             })
           }
         >
-          <IconPhoto className="size-4" /> Download PNG
+          <IconPhoto className="size-4" /> PNG 다운로드
         </DropdownMenuItem>
         <DropdownMenuItem
           onSelect={() =>
-            toast("Opening full report", {
-              description: `Preparing a detailed ${title.toLowerCase()} report.`,
+            toast("전체 보고서 열기", {
+              description: `${title} 상세 보고서를 준비하고 있습니다.`,
             })
           }
         >
-          <IconReportAnalytics className="size-4" /> View full report
+          <IconReportAnalytics className="size-4" /> 전체 보고서 보기
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -93,10 +94,10 @@ function ChartMenu({ title }: { title: string }) {
 }
 
 const stats: StatCardType[] = [
-  { label: "Sessions", value: "94,271", change: 11.4, trend: "up", hint: "vs. last 30 days" },
-  { label: "Users", value: "62,840", change: 7.8, trend: "up", hint: "vs. last 30 days" },
-  { label: "Bounce Rate", value: "38.2%", change: 2.1, trend: "down", hint: "vs. last 30 days" },
-  { label: "Avg. Session", value: "3m 42s", change: 4.6, trend: "up", hint: "vs. last 30 days" },
+  { label: "세션", value: "94,271", change: 11.4, trend: "up", hint: "이전 30일 대비" },
+  { label: "사용자", value: "62,840", change: 7.8, trend: "up", hint: "이전 30일 대비" },
+  { label: "이탈률", value: "38.2%", change: 2.1, trend: "down", hint: "이전 30일 대비" },
+  { label: "평균 세션 시간", value: "3m 42s", change: 4.6, trend: "up", hint: "이전 30일 대비" },
 ];
 
 const topPages = [
@@ -109,9 +110,9 @@ const topPages = [
 ];
 
 const devices = [
-  { label: "Desktop", value: 54, icon: IconDeviceDesktop },
-  { label: "Mobile", value: 38, icon: IconDeviceMobile },
-  { label: "Tablet", value: 8, icon: IconDeviceTablet },
+  { label: "데스크톱", value: 54, icon: IconDeviceDesktop },
+  { label: "모바일", value: 38, icon: IconDeviceMobile },
+  { label: "태블릿", value: 8, icon: IconDeviceTablet },
 ];
 
 const countries = [
@@ -128,42 +129,42 @@ export default function AnalyticsPage() {
   const [range, setRange] = useState("Last 30 days");
 
   function handleExport() {
-    toast.success("Exported to CSV", {
-      description: `Analytics for “${range}” is downloading.`,
+    toast.success("CSV로 내보냈습니다", {
+      description: `“${koreanLabel(range)}” 분석 데이터를 다운로드하고 있습니다.`,
     });
   }
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Analytics"
-        description="Traffic and engagement across your web properties."
+        title="분석"
+        description="웹사이트 방문과 이용 현황을 확인하세요."
       >
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline" size="sm">
-              <IconCalendar className="size-4" /> {range}
+              <IconCalendar className="size-4" /> {koreanLabel(range)}
               <IconChevronDown className="size-4 opacity-60" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuRadioGroup
-              value={range}
+              value={koreanLabel(range)}
               onValueChange={(v) => {
                 setRange(v);
-                toast.success("Date range updated", { description: v });
+                toast.success("기간을 변경했습니다", { description: koreanLabel(v) });
               }}
             >
               {RANGES.map((r) => (
                 <DropdownMenuRadioItem key={r} value={r}>
-                  {r}
+                  {koreanLabel(r)}
                 </DropdownMenuRadioItem>
               ))}
             </DropdownMenuRadioGroup>
           </DropdownMenuContent>
         </DropdownMenu>
         <Button size="sm" onClick={handleExport}>
-          <IconDownload className="size-4" /> Export
+          <IconDownload className="size-4" /> 내보내기
         </Button>
       </PageHeader>
 
@@ -176,12 +177,12 @@ export default function AnalyticsPage() {
       <div className="grid gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle>Visitors Trend</CardTitle>
+            <CardTitle>방문자 추이</CardTitle>
             <CardDescription>
-              Daily visitors and page views over the last 30 days
+              최근 30일의 일별 방문자 수와 페이지 조회수
             </CardDescription>
             <CardAction>
-              <ChartMenu title="Visitors Trend" />
+              <ChartMenu title="방문자 추이" />
             </CardAction>
           </CardHeader>
           <CardContent>
@@ -191,8 +192,8 @@ export default function AnalyticsPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Traffic Sources</CardTitle>
-            <CardDescription>Where your visitors come from</CardDescription>
+            <CardTitle>유입 경로</CardTitle>
+            <CardDescription>방문자가 유입된 경로</CardDescription>
           </CardHeader>
           <CardContent>
             <TrafficDonutChart />
@@ -217,17 +218,17 @@ export default function AnalyticsPage() {
       <div className="grid gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle>Top Pages</CardTitle>
-            <CardDescription>Most visited pages this period</CardDescription>
+            <CardTitle>인기 페이지</CardTitle>
+            <CardDescription>이 기간에 가장 많이 방문한 페이지</CardDescription>
           </CardHeader>
           <CardContent className="px-0">
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="pl-6">Page</TableHead>
-                  <TableHead className="text-right">Views</TableHead>
-                  <TableHead className="text-right">Unique</TableHead>
-                  <TableHead className="pr-6 text-right">Bounce</TableHead>
+                  <TableHead className="pl-6">페이지</TableHead>
+                  <TableHead className="text-right">조회수</TableHead>
+                  <TableHead className="text-right">순 방문자</TableHead>
+                  <TableHead className="pr-6 text-right">이탈률</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -252,8 +253,8 @@ export default function AnalyticsPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Devices</CardTitle>
-            <CardDescription>Sessions by device type</CardDescription>
+            <CardTitle>기기</CardTitle>
+            <CardDescription>기기 유형별 세션 수</CardDescription>
           </CardHeader>
           <CardContent className="space-y-5">
             {devices.map((d) => (
@@ -276,8 +277,8 @@ export default function AnalyticsPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Visitors by Country</CardTitle>
-          <CardDescription>Top locations by session volume</CardDescription>
+          <CardTitle>국가별 방문자</CardTitle>
+          <CardDescription>세션 수가 가장 많은 지역</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
           {countries.map((c) => (

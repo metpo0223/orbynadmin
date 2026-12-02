@@ -1,5 +1,6 @@
 "use client";
 
+import { koreanLabel } from "@/app/(app)/dashboard/labels";
 import { useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
@@ -76,36 +77,36 @@ function ChartMenu({ title }: { title: string }) {
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon">
           <IconDotsVertical className="size-4" />
-          <span className="sr-only">{title} options</span>
+          <span className="sr-only">{title} 옵션</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-48">
         <DropdownMenuItem
           onSelect={() =>
-            toast.success(`${title} refreshed`, {
-              description: "Showing the latest available data.",
+            toast.success(`${title} 새로고침 완료`, {
+              description: "최신 데이터를 표시했습니다.",
             })
           }
         >
-          <IconRefresh className="size-4" /> Refresh
+          <IconRefresh className="size-4" /> 새로고침
         </DropdownMenuItem>
         <DropdownMenuItem
           onSelect={() =>
-            toast.success("Chart exported", {
-              description: `${title} was saved as a PNG image.`,
+            toast.success("차트를 내보냈습니다", {
+              description: `${title} 차트를 PNG 이미지로 저장했습니다.`,
             })
           }
         >
-          <IconPhoto className="size-4" /> Download PNG
+          <IconPhoto className="size-4" /> PNG 다운로드
         </DropdownMenuItem>
         <DropdownMenuItem
           onSelect={() =>
-            toast("Opening full report", {
-              description: `Preparing a detailed ${title.toLowerCase()} report.`,
+            toast("전체 보고서 열기", {
+              description: `${title} 상세 보고서를 준비하고 있습니다.`,
             })
           }
         >
-          <IconReportAnalytics className="size-4" /> View full report
+          <IconReportAnalytics className="size-4" /> 전체 보고서 보기
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -116,8 +117,8 @@ export default function DashboardPage() {
   const [addOpen, setAddOpen] = useState(false);
 
   function handleExport() {
-    toast.success("Exported to CSV", {
-      description: "Your dashboard summary is downloading.",
+    toast.success("CSV로 내보냈습니다", {
+      description: "대시보드 요약을 다운로드하고 있습니다.",
     });
   }
 
@@ -126,22 +127,22 @@ export default function DashboardPage() {
     const data = new FormData(e.currentTarget);
     const name = (data.get("name") as string)?.trim() || "New widget";
     setAddOpen(false);
-    toast.success("Widget added", {
-      description: `“${name}” was pinned to your dashboard.`,
+    toast.success("위젯을 추가했습니다", {
+      description: `대시보드에 “${name}” 위젯을 고정했습니다.`,
     });
   }
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Welcome back, Alex 👋"
-        description="Here's what's happening with your business today."
+        title="Alex님, 다시 오셨군요 👋"
+        description="오늘의 비즈니스 현황을 확인하세요."
       >
         <Button variant="outline" onClick={handleExport}>
-          <IconDownload className="size-4" /> Export
+          <IconDownload className="size-4" /> 내보내기
         </Button>
         <Button onClick={() => setAddOpen(true)}>
-          <IconPlus className="size-4" /> Add widget
+          <IconPlus className="size-4" /> 위젯 추가
         </Button>
       </PageHeader>
 
@@ -154,12 +155,12 @@ export default function DashboardPage() {
       <div className="grid gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle>Revenue Overview</CardTitle>
+            <CardTitle>매출 개요</CardTitle>
             <CardDescription>
-              Monthly revenue and profit for the past year
+              최근 1년의 월별 매출과 이익
             </CardDescription>
             <CardAction>
-              <ChartMenu title="Revenue Overview" />
+              <ChartMenu title="매출 개요" />
             </CardAction>
           </CardHeader>
           <CardContent>
@@ -169,8 +170,8 @@ export default function DashboardPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Traffic Sources</CardTitle>
-            <CardDescription>Where your visitors come from</CardDescription>
+            <CardTitle>유입 경로</CardTitle>
+            <CardDescription>방문자가 유입된 경로</CardDescription>
           </CardHeader>
           <CardContent>
             <TrafficDonutChart />
@@ -195,12 +196,12 @@ export default function DashboardPage() {
       <div className="grid gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle>Recent Orders</CardTitle>
-            <CardDescription>Latest transactions from your store</CardDescription>
+            <CardTitle>최근 주문</CardTitle>
+            <CardDescription>스토어의 최근 거래 내역</CardDescription>
             <CardAction>
               <Button variant="ghost" size="sm" asChild>
                 <Link href="/orders">
-                  View all <IconArrowUpRight className="size-4" />
+                  전체 보기 <IconArrowUpRight className="size-4" />
                 </Link>
               </Button>
             </CardAction>
@@ -209,10 +210,10 @@ export default function DashboardPage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="pl-6">Customer</TableHead>
-                  <TableHead>Product</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead className="pr-6 text-right">Amount</TableHead>
+                  <TableHead className="pl-6">고객</TableHead>
+                  <TableHead>상품</TableHead>
+                  <TableHead>상태</TableHead>
+                  <TableHead className="pr-6 text-right">금액</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -245,8 +246,8 @@ export default function DashboardPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Top Products</CardTitle>
-            <CardDescription>Best sellers by revenue this month</CardDescription>
+            <CardTitle>인기 상품</CardTitle>
+            <CardDescription>이번 달 매출 상위 상품</CardDescription>
           </CardHeader>
           <CardContent className="space-y-0.5">
             {topProducts
@@ -273,7 +274,7 @@ export default function DashboardPage() {
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium">{p.name}</p>
                     <p className="truncate text-xs text-muted-foreground">
-                      {p.category} · {p.sold.toLocaleString()} sold
+                      {p.category} · {p.sold.toLocaleString()} 개 판매
                     </p>
                   </div>
                   <div className="shrink-0 text-right">
@@ -293,8 +294,8 @@ export default function DashboardPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Recent Activity</CardTitle>
-          <CardDescription>What your team has been up to</CardDescription>
+          <CardTitle>최근 활동</CardTitle>
+          <CardDescription>팀의 최근 활동 내역</CardDescription>
         </CardHeader>
         <CardContent>
           <ol className="relative space-y-5 border-l pl-6">
@@ -321,32 +322,32 @@ export default function DashboardPage() {
         <DialogContent>
           <form onSubmit={handleAddWidget}>
             <DialogHeader>
-              <DialogTitle>Add a widget</DialogTitle>
+              <DialogTitle>위젯 추가</DialogTitle>
               <DialogDescription>
-                Choose a widget to pin to your dashboard.
+                대시보드에 고정할 위젯을 선택하세요.
               </DialogDescription>
             </DialogHeader>
             <div className="grid gap-4 py-4">
               <div className="space-y-2">
-                <Label htmlFor="widget-name">Widget name</Label>
+                <Label htmlFor="widget-name">위젯 이름</Label>
                 <Input
                   id="widget-name"
                   name="name"
-                  placeholder="e.g. Weekly signups"
+                  placeholder="예시. 주간 가입자 수"
                   required
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="widget-type">Type</Label>
+                <Label htmlFor="widget-type">유형</Label>
                 <Select name="type" defaultValue="metric">
                   <SelectTrigger id="widget-type" className="w-full">
-                    <SelectValue placeholder="Select a type" />
+                    <SelectValue placeholder="유형 선택" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="metric">Metric card</SelectItem>
-                    <SelectItem value="line">Line chart</SelectItem>
-                    <SelectItem value="bar">Bar chart</SelectItem>
-                    <SelectItem value="table">Table</SelectItem>
+                    <SelectItem value="metric">지표 카드</SelectItem>
+                    <SelectItem value="line">꺾은선 차트</SelectItem>
+                    <SelectItem value="bar">막대 차트</SelectItem>
+                    <SelectItem value="table">표</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -354,11 +355,11 @@ export default function DashboardPage() {
             <DialogFooter>
               <DialogClose asChild>
                 <Button type="button" variant="outline">
-                  Cancel
+                  취소
                 </Button>
               </DialogClose>
               <Button type="submit">
-                <IconPlus className="size-4" /> Add widget
+                <IconPlus className="size-4" /> 위젯 추가
               </Button>
             </DialogFooter>
           </form>
@@ -377,7 +378,7 @@ function StatusBadge({ status }: { status: string }) {
   };
   return (
     <Badge variant="secondary" className={map[status]}>
-      {status}
+      {koreanLabel(status)}
     </Badge>
   );
 }

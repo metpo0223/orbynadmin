@@ -10,8 +10,8 @@ import {
 import { visitorsByDay } from "@/data";
 
 const config = {
-  desktop: { label: "Desktop", color: "var(--chart-1)" },
-  mobile: { label: "Mobile", color: "var(--chart-3)" },
+  desktop: { label: "데스크톱", color: "var(--chart-1)" },
+  mobile: { label: "모바일", color: "var(--chart-3)" },
 } satisfies ChartConfig;
 
 export function VisitorsBarChart() {

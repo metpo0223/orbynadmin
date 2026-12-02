@@ -46,29 +46,29 @@ import {
 
 // --- Area: revenue over the year -------------------------------------------
 const areaConfig = {
-  revenue: { label: "Revenue", color: "var(--chart-1)" },
+  revenue: { label: "매출", color: "var(--chart-1)" },
 } satisfies ChartConfig;
 
 // --- Bar: stacked visitors by device ---------------------------------------
 const barConfig = {
-  desktop: { label: "Desktop", color: "var(--chart-1)" },
-  mobile: { label: "Mobile", color: "var(--chart-3)" },
+  desktop: { label: "데스크톱", color: "var(--chart-1)" },
+  mobile: { label: "모바일", color: "var(--chart-3)" },
 } satisfies ChartConfig;
 
 // --- Line: revenue vs profit -----------------------------------------------
 const lineConfig = {
-  revenue: { label: "Revenue", color: "var(--chart-1)" },
-  profit: { label: "Profit", color: "var(--chart-2)" },
+  revenue: { label: "매출", color: "var(--chart-1)" },
+  profit: { label: "이익", color: "var(--chart-2)" },
 } satisfies ChartConfig;
 
 // --- Pie (donut): traffic sources ------------------------------------------
 const pieConfig = {
-  value: { label: "Visitors" },
-  Organic: { label: "Organic", color: "var(--chart-1)" },
-  Direct: { label: "Direct", color: "var(--chart-2)" },
-  Referral: { label: "Referral", color: "var(--chart-3)" },
-  Social: { label: "Social", color: "var(--chart-4)" },
-  Email: { label: "Email", color: "var(--chart-5)" },
+  value: { label: "방문자" },
+  Organic: { label: "자연 검색", color: "var(--chart-1)" },
+  Direct: { label: "직접 방문", color: "var(--chart-2)" },
+  Referral: { label: "추천 링크", color: "var(--chart-3)" },
+  Social: { label: "소셜 미디어", color: "var(--chart-4)" },
+  Email: { label: "이메일", color: "var(--chart-5)" },
 } satisfies ChartConfig;
 
 const trafficTotal = trafficSources.reduce((a, b) => a + b.value, 0);
@@ -80,43 +80,43 @@ const salesData = salesByCategory.map((s, i) => ({
 }));
 
 const radialConfig = {
-  value: { label: "Share" },
-  Electronics: { label: "Electronics", color: "var(--chart-1)" },
-  Apparel: { label: "Apparel", color: "var(--chart-2)" },
-  Home: { label: "Home", color: "var(--chart-3)" },
-  Beauty: { label: "Beauty", color: "var(--chart-4)" },
-  Other: { label: "Other", color: "var(--chart-5)" },
+  value: { label: "비중" },
+  Electronics: { label: "전자제품", color: "var(--chart-1)" },
+  Apparel: { label: "의류", color: "var(--chart-2)" },
+  Home: { label: "생활용품", color: "var(--chart-3)" },
+  Beauty: { label: "뷰티", color: "var(--chart-4)" },
+  Other: { label: "기타", color: "var(--chart-5)" },
 } satisfies ChartConfig;
 
 // --- Radar: product scorecard ----------------------------------------------
 const radarData = [
-  { metric: "Performance", current: 88, target: 95 },
-  { metric: "Reliability", current: 74, target: 90 },
-  { metric: "Security", current: 92, target: 96 },
-  { metric: "Usability", current: 81, target: 85 },
-  { metric: "Scalability", current: 69, target: 82 },
-  { metric: "Support", current: 85, target: 88 },
+  { metric: "성능", current: 88, target: 95 },
+  { metric: "안정성", current: 74, target: 90 },
+  { metric: "보안", current: 92, target: 96 },
+  { metric: "사용성", current: 81, target: 85 },
+  { metric: "확장성", current: 69, target: 82 },
+  { metric: "지원", current: 85, target: 88 },
 ];
 
 const radarConfig = {
-  current: { label: "Current", color: "var(--chart-1)" },
-  target: { label: "Target", color: "var(--chart-2)" },
+  current: { label: "현재", color: "var(--chart-1)" },
+  target: { label: "목표", color: "var(--chart-2)" },
 } satisfies ChartConfig;
 
 export default function ChartsExamplePage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Charts"
-        description="A gallery of recharts visualizations wrapped in the shadcn chart primitives — themed for light and dark."
+        title="차트"
+        description="라이트 모드와 다크 모드를 지원하는 shadcn 및 Recharts 차트 예제입니다."
       />
 
       <div className="grid gap-4 lg:grid-cols-2">
         {/* Area */}
         <Card>
           <CardHeader>
-            <CardTitle>Revenue trend</CardTitle>
-            <CardDescription>Monthly revenue across the year</CardDescription>
+            <CardTitle>매출 추이</CardTitle>
+            <CardDescription>연간 월별 매출</CardDescription>
           </CardHeader>
           <CardContent>
             <ChartContainer config={areaConfig} className="aspect-auto h-[260px] w-full">
@@ -152,8 +152,8 @@ export default function ChartsExamplePage() {
         {/* Stacked Bar */}
         <Card>
           <CardHeader>
-            <CardTitle>Visitors by device</CardTitle>
-            <CardDescription>Desktop vs mobile sessions this week</CardDescription>
+            <CardTitle>기기별 방문자</CardTitle>
+            <CardDescription>이번 주 데스크톱 및 모바일 세션 비교</CardDescription>
           </CardHeader>
           <CardContent>
             <ChartContainer config={barConfig} className="aspect-auto h-[260px] w-full">
@@ -179,8 +179,8 @@ export default function ChartsExamplePage() {
         {/* Line */}
         <Card>
           <CardHeader>
-            <CardTitle>Revenue vs profit</CardTitle>
-            <CardDescription>Gross revenue and net profit by month</CardDescription>
+            <CardTitle>매출과 이익 비교</CardTitle>
+            <CardDescription>월별 총매출과 순이익</CardDescription>
           </CardHeader>
           <CardContent>
             <ChartContainer config={lineConfig} className="aspect-auto h-[260px] w-full">
@@ -218,8 +218,8 @@ export default function ChartsExamplePage() {
         {/* Donut Pie */}
         <Card>
           <CardHeader>
-            <CardTitle>Traffic sources</CardTitle>
-            <CardDescription>Where this week&apos;s visitors came from</CardDescription>
+            <CardTitle>유입 경로</CardTitle>
+            <CardDescription>이번 주 방문자의 유입 경로</CardDescription>
           </CardHeader>
           <CardContent>
             <ChartContainer config={pieConfig} className="mx-auto aspect-auto h-[260px]">
@@ -250,7 +250,7 @@ export default function ChartsExamplePage() {
                               y={(viewBox.cy || 0) + 20}
                               className="fill-muted-foreground text-xs"
                             >
-                              Visitors
+                              방문자
                             </tspan>
                           </text>
                         );
@@ -267,8 +267,8 @@ export default function ChartsExamplePage() {
         {/* Radial Bar */}
         <Card>
           <CardHeader>
-            <CardTitle>Sales by category</CardTitle>
-            <CardDescription>Share of revenue per product category</CardDescription>
+            <CardTitle>카테고리별 매출</CardTitle>
+            <CardDescription>상품 카테고리별 매출 비중</CardDescription>
           </CardHeader>
           <CardContent>
             <ChartContainer config={radialConfig} className="mx-auto aspect-auto h-[260px]">
@@ -293,8 +293,8 @@ export default function ChartsExamplePage() {
         {/* Radar */}
         <Card>
           <CardHeader>
-            <CardTitle>Product scorecard</CardTitle>
-            <CardDescription>Current health against target across metrics</CardDescription>
+            <CardTitle>제품 성과</CardTitle>
+            <CardDescription>지표별 현재 성과와 목표 비교</CardDescription>
           </CardHeader>
           <CardContent>
             <ChartContainer config={radarConfig} className="mx-auto aspect-auto h-[260px]">

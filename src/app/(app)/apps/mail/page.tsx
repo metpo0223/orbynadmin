@@ -61,10 +61,10 @@ type Email = {
 };
 
 const labels = {
-  work: { text: "Work", className: "bg-blue-500/10 text-blue-600 dark:text-blue-400" },
-  billing: { text: "Billing", className: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" },
-  urgent: { text: "Urgent", className: "bg-rose-500/10 text-rose-600 dark:text-rose-400" },
-  team: { text: "Team", className: "bg-amber-500/10 text-amber-600 dark:text-amber-400" },
+  work: { text: "업무", className: "bg-blue-500/10 text-blue-600 dark:text-blue-400" },
+  billing: { text: "결제", className: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" },
+  urgent: { text: "긴급", className: "bg-rose-500/10 text-rose-600 dark:text-rose-400" },
+  team: { text: "팀", className: "bg-amber-500/10 text-amber-600 dark:text-amber-400" },
 };
 
 const seedEmails: Email[] = [
@@ -73,10 +73,10 @@ const seedEmails: Email[] = [
     sender: "Emma Carter",
     email: "emma.carter@vertexlabs.com",
     avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=1",
-    subject: "Q3 roadmap review — your input needed",
-    preview: "Hi Alex, I've compiled the draft roadmap for next quarter and would love your feedback before…",
-    body: "Hi Alex,\n\nI've compiled the draft roadmap for next quarter and would love your feedback before Friday's leadership sync. The main themes are onboarding improvements, the new analytics suite, and a refresh of the billing flow.\n\nCould you take a look at the shared doc and drop comments where you see gaps? I'm especially unsure about the sequencing of the analytics work.\n\nThanks so much,\nEmma",
-    time: "9:41 AM",
+    subject: "3분기 로드맵 검토 요청",
+    preview: "Alex님, 다음 분기 로드맵 초안을 정리했습니다. 검토 의견을 부탁드립니다…",
+    body: "Alex님, 안녕하세요.\n\n다음 분기 로드맵 초안을 정리했습니다. 금요일 경영진 회의 전에 의견을 부탁드립니다. 주요 과제는 온보딩 개선, 새 분석 도구, 결제 과정 개편입니다.\n\n공유 문서를 검토하고 보완할 부분에 댓글을 남겨 주시겠어요? 특히 분석 작업 순서에 대한 의견을 부탁드립니다.\n\n감사합니다.\nEmma",
+    time: "오전 9:41",
     read: false,
     starred: true,
     label: labels.work,
@@ -86,10 +86,10 @@ const seedEmails: Email[] = [
     sender: "Stripe",
     email: "receipts@stripe.com",
     avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=32",
-    subject: "Your receipt from OrbynAdmin. — $2,400.00",
-    preview: "Thanks for your payment. Here is the receipt for your Enterprise subscription renewal…",
-    body: "Thanks for your payment.\n\nHere is the receipt for your Enterprise subscription renewal. Your card ending in 4242 was charged $2,400.00 for the annual plan.\n\nYou can view and download your full invoice history from the billing portal at any time.\n\n— The Stripe Team",
-    time: "8:15 AM",
+    subject: "OrbynAdmin 영수증 · $2,400.00",
+    preview: "결제해 주셔서 감사합니다. 엔터프라이즈 구독 갱신 영수증을 보내 드립니다…",
+    body: "결제해 주셔서 감사합니다.\n\n엔터프라이즈 연간 구독을 갱신했습니다. 끝자리 4242인 카드로 $2,400.00를 결제했습니다.\n\n결제 포털에서 언제든 전체 청구서 내역을 조회하고 다운로드할 수 있습니다.\n\nStripe 팀 드림",
+    time: "오전 8:15",
     read: false,
     starred: false,
     label: labels.billing,
@@ -99,10 +99,10 @@ const seedEmails: Email[] = [
     sender: "Liam Nguyen",
     email: "liam.nguyen@northwind.com",
     avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=12",
-    subject: "Re: Staging deploy is green ✅",
-    preview: "Confirmed — I pushed the fix for the auth redirect and everything looks stable on staging now…",
-    body: "Confirmed — I pushed the fix for the auth redirect and everything looks stable on staging now.\n\nI'll monitor error rates over the next few hours, but I think we're clear to promote to production first thing tomorrow. Let me know if you'd like me to hold.\n\nCheers,\nLiam",
-    time: "Yesterday",
+    subject: "답장: 스테이징 배포 완료 ✅",
+    preview: "인증 리디렉션 수정 사항을 스테이징에 배포했고 안정적으로 작동하는 것을 확인했습니다…",
+    body: "인증 리디렉션 수정 사항을 스테이징에 배포했고 안정적으로 작동하는 것을 확인했습니다.\n\n앞으로 몇 시간 동안 오류율을 지켜보겠습니다. 문제가 없으면 내일 오전에 운영 환경으로 배포하겠습니다. 보류가 필요하면 알려 주세요.\n\n감사합니다.\nLiam",
+    time: "어제",
     read: true,
     starred: false,
     label: labels.team,
@@ -112,10 +112,10 @@ const seedEmails: Email[] = [
     sender: "Olivia Patel",
     email: "olivia.patel@lumenco.com",
     avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=5",
-    subject: "Contract renewal — action required",
-    preview: "Our current agreement expires at the end of the month. I've attached the updated terms for…",
-    body: "Hi Alex,\n\nOur current agreement expires at the end of the month. I've attached the updated terms for the next 12 months, which include the volume discount we discussed on our last call.\n\nPlease review and sign at your convenience. Happy to jump on a call if anything needs clarifying.\n\nBest,\nOlivia",
-    time: "Yesterday",
+    subject: "계약 갱신 · 검토 및 서명 요청",
+    preview: "현 계약은 이번 달 말에 만료됩니다. 갱신 계약 조건을 첨부했습니다…",
+    body: "Alex님, 안녕하세요.\n\n현 계약은 이번 달 말에 만료됩니다. 지난 통화에서 논의한 수량 할인을 반영해 향후 12개월의 갱신 조건을 첨부했습니다.\n\n편하실 때 검토 후 서명해 주세요. 궁금한 점이 있으면 통화로 설명해 드리겠습니다.\n\n감사합니다.\nOlivia",
+    time: "어제",
     read: false,
     starred: true,
     label: labels.urgent,
@@ -125,10 +125,10 @@ const seedEmails: Email[] = [
     sender: "GitHub",
     email: "notifications@github.com",
     avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=45",
-    subject: "[orbynadmin/platform] 3 pull requests need review",
-    preview: "You have been requested to review pull requests in orbynadmin/platform. Oldest is 2 days old…",
-    body: "You have been requested to review the following pull requests in orbynadmin/platform:\n\n• #482 Add rate limiting to the public API\n• #485 Refactor billing webhooks\n• #487 Fix dark mode contrast on the settings page\n\nThe oldest has been waiting 2 days.",
-    time: "Yesterday",
+    subject: "[orbynadmin/platform] 풀 리퀘스트 3건 검토 요청",
+    preview: "orbynadmin/platform 저장소의 풀 리퀘스트 검토를 요청받았습니다. 가장 오래된 요청은 2일 전입니다…",
+    body: "orbynadmin/platform 저장소의 다음 풀 리퀘스트를 검토해 주세요.\n\n• #482 공개 API 요청 제한 추가\n• #485 결제 웹훅 리팩터링\n• #487 설정 페이지의 다크 모드 대비 수정\n\n가장 오래된 요청은 2일 전입니다.",
+    time: "어제",
     read: true,
     starred: false,
     label: labels.work,
@@ -138,10 +138,10 @@ const seedEmails: Email[] = [
     sender: "Noah Kim",
     email: "noah.kim@aperture.com",
     avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=13",
-    subject: "Design handoff for the new dashboard",
-    preview: "The Figma file is ready for engineering. I've annotated the spacing and included both themes…",
-    body: "Hey team,\n\nThe Figma file is ready for engineering. I've annotated the spacing and included both light and dark themes, plus the empty and loading states.\n\nLet me know if anything is unclear — I'll be around all afternoon.\n\nNoah",
-    time: "Mon",
+    subject: "새 대시보드 디자인 인계",
+    preview: "개발팀에 전달할 Figma 파일이 준비되었습니다. 간격과 두 가지 테마를 포함했습니다…",
+    body: "팀 여러분, 안녕하세요.\n\n개발팀에 전달할 Figma 파일이 준비되었습니다. 간격을 주석으로 남겼고 라이트 모드, 다크 모드, 빈 상태, 로딩 상태를 포함했습니다.\n\n궁금한 점이 있으면 알려 주세요. 오늘 오후에 바로 답변드리겠습니다.\n\nNoah",
+    time: "월요일",
     read: true,
     starred: false,
     label: labels.team,
@@ -151,10 +151,10 @@ const seedEmails: Email[] = [
     sender: "Ava Brooks",
     email: "ava.brooks@blueharbor.com",
     avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=9",
-    subject: "Thanks for the demo!",
-    preview: "Really enjoyed the walkthrough yesterday. The team is excited to move forward with a pilot…",
-    body: "Hi Alex,\n\nReally enjoyed the walkthrough yesterday. The team is excited to move forward with a pilot in the marketing org.\n\nWhat would be the best next step to get a trial workspace set up? We'd ideally like to start before the end of the month.\n\nThanks,\nAva",
-    time: "Mon",
+    subject: "시연 감사드립니다!",
+    preview: "어제 설명을 잘 들었습니다. 팀에서 시범 도입을 진행하고 싶어 합니다…",
+    body: "Alex님, 안녕하세요.\n\n어제 설명을 잘 들었습니다. 마케팅 팀에서 시범 도입을 진행하고 싶어 합니다.\n\n체험용 작업 공간을 만들려면 어떻게 시작하면 될까요? 가능하면 월말 전에 시작하고 싶습니다.\n\n감사합니다.\nAva",
+    time: "월요일",
     read: true,
     starred: true,
   },
@@ -163,10 +163,10 @@ const seedEmails: Email[] = [
     sender: "Security Alerts",
     email: "security@orbynadmin.com",
     avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=60",
-    subject: "New sign-in from Chrome on macOS",
-    preview: "We noticed a new sign-in to your account. If this was you, no action is needed…",
-    body: "We noticed a new sign-in to your account from Chrome on macOS in San Francisco, US.\n\nIf this was you, no action is needed. If you don't recognize this activity, please reset your password immediately and enable two-factor authentication.",
-    time: "Sun",
+    subject: "macOS의 Chrome에서 새로 로그인했습니다",
+    preview: "계정에서 새로운 로그인 활동이 확인되었습니다. 본인의 로그인이라면 별도 조치가 필요하지 않습니다…",
+    body: "미국 샌프란시스코에서 macOS의 Chrome을 통해 계정에 새로 로그인했습니다.\n\n본인의 로그인이라면 별도 조치가 필요하지 않습니다. 모르는 활동이라면 즉시 비밀번호를 재설정하고 2단계 인증을 사용하세요.",
+    time: "일요일",
     read: true,
     starred: false,
     label: labels.urgent,
@@ -176,10 +176,10 @@ const seedEmails: Email[] = [
     sender: "Ethan Silva",
     email: "ethan.silva@sunroot.com",
     avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=15",
-    subject: "Onboarding complete 🎉",
-    preview: "Just finished setting up the workspace and inviting the rest of the team. Everything working…",
-    body: "Just finished setting up the workspace and inviting the rest of the team. Everything is working smoothly so far.\n\nOne small question — is there a way to bulk-import our existing contacts from a CSV? Couldn't find it in the settings.\n\nThanks for all the help getting us started!\nEthan",
-    time: "Sun",
+    subject: "온보딩 완료 🎉",
+    preview: "작업 공간을 설정하고 팀원들을 초대했습니다. 지금까지 순조롭게 진행되고 있습니다…",
+    body: "작업 공간을 설정하고 팀원들을 초대했습니다. 지금까지 순조롭게 진행되고 있습니다.\n\n한 가지 궁금한 점이 있습니다. 기존 연락처를 CSV에서 일괄로 가져올 수 있나요? 설정에서는 관련 옵션을 찾지 못했습니다.\n\n시작하는 데 도움을 주셔서 감사합니다!\nEthan",
+    time: "일요일",
     read: true,
     starred: false,
   },
@@ -188,10 +188,10 @@ const seedEmails: Email[] = [
     sender: "Product Digest",
     email: "digest@orbynadmin.com",
     avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=52",
-    subject: "What's new this week in OrbynAdmin",
-    preview: "This week we shipped saved views, faster search, and a redesigned notifications center…",
-    body: "Here's what shipped this week:\n\n• Saved views — pin your favorite filters to any table\n• 3x faster global search\n• A redesigned notifications center\n\nRead the full changelog and let us know what you'd like to see next.",
-    time: "Sat",
+    subject: "이번 주 OrbynAdmin 업데이트",
+    preview: "이번 주에 저장한 보기, 검색 속도 개선, 새 알림 센터를 출시했습니다…",
+    body: "이번 주에 출시한 기능입니다.\n\n• 저장한 보기 · 원하는 필터를 테이블에 고정\n• 3배 빨라진 통합 검색\n• 새로 디자인한 알림 센터\n\n전체 변경 내역을 확인하고 다음에 추가할 기능에 대한 의견을 보내 주세요.",
+    time: "토요일",
     read: true,
     starred: false,
     label: labels.work,
@@ -199,12 +199,12 @@ const seedEmails: Email[] = [
 ];
 
 const folders = [
-  { id: "inbox", name: "Inbox", icon: IconInbox, count: 4 },
-  { id: "starred", name: "Starred", icon: IconStar, count: 4 },
-  { id: "sent", name: "Sent", icon: IconSend, count: 0 },
-  { id: "drafts", name: "Drafts", icon: IconFile, count: 2 },
-  { id: "archive", name: "Archive", icon: IconArchive, count: 0 },
-  { id: "trash", name: "Trash", icon: IconTrash, count: 0 },
+  { id: "inbox", name: "받은편지함", icon: IconInbox, count: 4 },
+  { id: "starred", name: "별표 편지함", icon: IconStar, count: 4 },
+  { id: "sent", name: "보낸편지함", icon: IconSend, count: 0 },
+  { id: "drafts", name: "임시보관함", icon: IconFile, count: 2 },
+  { id: "archive", name: "보관", icon: IconArchive, count: 0 },
+  { id: "trash", name: "휴지통", icon: IconTrash, count: 0 },
 ];
 
 export default function MailPage() {
@@ -243,7 +243,7 @@ export default function MailPage() {
 
   function markUnread(id: string) {
     setEmails((prev) => prev.map((e) => (e.id === id ? { ...e, read: false } : e)));
-    toast.success("Marked as unread");
+    toast.success("읽지 않음으로 표시했습니다.");
   }
 
   function removeEmail(id: string) {
@@ -256,12 +256,12 @@ export default function MailPage() {
 
   function archiveEmail(id: string) {
     removeEmail(id);
-    toast.success("Conversation archived");
+    toast.success("대화를 보관했습니다.");
   }
 
   function deleteEmail(id: string) {
     removeEmail(id);
-    toast.success("Moved to trash");
+    toast.success("휴지통으로 이동했습니다.");
   }
 
   function openCompose() {
@@ -276,8 +276,8 @@ export default function MailPage() {
     if (!selected) return;
     setComposeMode("reply");
     setTo(selected.email);
-    setSubject(`Re: ${selected.subject}`);
-    setBodyText(`\n\n---\nOn ${selected.time}, ${selected.sender} wrote:\n${selected.body}`);
+    setSubject(`답장: ${selected.subject}`);
+    setBodyText(`\n\n---\n${selected.sender} 작성 (${selected.time})\n${selected.body}`);
     setComposeOpen(true);
   }
 
@@ -285,20 +285,20 @@ export default function MailPage() {
     if (!selected) return;
     setComposeMode("forward");
     setTo("");
-    setSubject(`Fwd: ${selected.subject}`);
+    setSubject(`전달: ${selected.subject}`);
     setBodyText(
-      `\n\n---------- Forwarded message ----------\nFrom: ${selected.sender} <${selected.email}>\nSubject: ${selected.subject}\n\n${selected.body}`,
+      `\n\n---------- 전달된 메일 ----------\n보낸 사람: ${selected.sender} <${selected.email}>\n제목: ${selected.subject}\n\n${selected.body}`,
     );
     setComposeOpen(true);
   }
 
   function sendMail() {
     if (!to.trim()) {
-      toast.error("Add at least one recipient");
+      toast.error("받는 사람을 한 명 이상 입력하세요.");
       return;
     }
     setComposeOpen(false);
-    toast.success("Message sent", { description: `To ${to.trim()}` });
+    toast.success("메일을 보냈습니다.", { description: `받는 사람 ${to.trim()}` });
     setTo("");
     setSubject("");
     setBodyText("");
@@ -307,9 +307,9 @@ export default function MailPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Mail</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">메일</h1>
         <p className="text-sm text-muted-foreground">
-          Your unified inbox across every workspace.
+          모든 작업 공간의 메일을 한곳에서 확인하세요.
         </p>
       </div>
 
@@ -317,7 +317,7 @@ export default function MailPage() {
         {/* Folders */}
         <div className="hidden flex-col gap-4 border-r p-4 md:flex">
           <Button className="w-full gap-2" onClick={openCompose}>
-            <IconPencil className="size-4" /> Compose
+            <IconPencil className="size-4" /> 메일 쓰기
           </Button>
           <nav className="flex flex-col gap-0.5">
             {folders.map((f) => (
@@ -352,15 +352,15 @@ export default function MailPage() {
               <Input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search mail"
+                placeholder="메일 검색"
                 className="pl-9"
               />
             </div>
             <Button
               variant="ghost"
               size="icon"
-              onClick={() => toast.success("Inbox refreshed", { description: "You're all caught up." })}
-              aria-label="Refresh"
+              onClick={() => toast.success("받은편지함을 새로고침했습니다.", { description: "확인할 새 메일이 없습니다." })}
+              aria-label="새로고침"
             >
               <IconRefresh className="size-4" />
             </Button>
@@ -405,7 +405,7 @@ export default function MailPage() {
               ))}
               {visible.length === 0 && (
                 <div className="p-8 text-center text-sm text-muted-foreground">
-                  No messages found.
+                  조건에 맞는 메일이 없습니다.
                 </div>
               )}
             </div>
@@ -427,7 +427,7 @@ export default function MailPage() {
                   size="icon"
                   className="-ml-1 shrink-0 md:hidden"
                   onClick={() => setMobileReadOpen(false)}
-                  aria-label="Back to inbox"
+                  aria-label="받은편지함으로 돌아가기"
                 >
                   <IconArrowLeft className="size-5" />
                 </Button>
@@ -435,7 +435,7 @@ export default function MailPage() {
                   variant="ghost"
                   size="icon"
                   onClick={() => archiveEmail(selected.id)}
-                  aria-label="Archive"
+                  aria-label="보관"
                 >
                   <IconArchive className="size-4" />
                 </Button>
@@ -443,15 +443,15 @@ export default function MailPage() {
                   variant="ghost"
                   size="icon"
                   onClick={() => deleteEmail(selected.id)}
-                  aria-label="Delete"
+                  aria-label="삭제"
                 >
                   <IconTrash className="size-4" />
                 </Button>
                 <Separator orientation="vertical" className="mx-1 h-5" />
-                <Button variant="ghost" size="icon" onClick={openReply} aria-label="Reply">
+                <Button variant="ghost" size="icon" onClick={openReply} aria-label="답장">
                   <IconArrowBackUp className="size-4" />
                 </Button>
-                <Button variant="ghost" size="icon" onClick={openForward} aria-label="Forward">
+                <Button variant="ghost" size="icon" onClick={openForward} aria-label="전달">
                   <IconArrowForwardUp className="size-4" />
                 </Button>
                 <Button
@@ -459,7 +459,7 @@ export default function MailPage() {
                   size="icon"
                   className="ml-auto"
                   onClick={() => toggleStar(selected.id)}
-                  aria-label={selected.starred ? "Unstar" : "Star"}
+                  aria-label={selected.starred ? "별표 해제" : "별표 표시"}
                 >
                   {selected.starred ? (
                     <IconStarFilled className="size-4 text-amber-500" />
@@ -469,13 +469,13 @@ export default function MailPage() {
                 </Button>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon" aria-label="More actions">
+                    <Button variant="ghost" size="icon" aria-label="추가 메뉴">
                       <IconDotsVertical className="size-4" />
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="w-44">
                     <DropdownMenuItem onClick={() => markUnread(selected.id)}>
-                      <IconMail className="size-4" /> Mark as unread
+                      <IconMail className="size-4" /> 읽지 않음으로 표시
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => toggleStar(selected.id)}>
                       {selected.starred ? (
@@ -483,17 +483,17 @@ export default function MailPage() {
                       ) : (
                         <IconStar className="size-4" />
                       )}
-                      {selected.starred ? "Remove star" : "Add star"}
+                      {selected.starred ? "별표 해제" : "별표 표시"}
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => archiveEmail(selected.id)}>
-                      <IconArchive className="size-4" /> Archive
+                      <IconArchive className="size-4" /> 보관
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem
                       variant="destructive"
                       onClick={() => deleteEmail(selected.id)}
                     >
-                      <IconTrash className="size-4" /> Delete
+                      <IconTrash className="size-4" /> 삭제
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -526,10 +526,10 @@ export default function MailPage() {
                   <Separator className="my-6" />
                   <div className="flex gap-2">
                     <Button variant="outline" size="sm" onClick={openReply}>
-                      <IconArrowBackUp className="size-4" /> Reply
+                      <IconArrowBackUp className="size-4" /> 답장
                     </Button>
                     <Button variant="outline" size="sm" onClick={openForward}>
-                      <IconArrowForwardUp className="size-4" /> Forward
+                      <IconArrowForwardUp className="size-4" /> 전달
                     </Button>
                   </div>
                 </div>
@@ -537,7 +537,7 @@ export default function MailPage() {
             </>
           ) : (
             <div className="flex flex-1 items-center justify-center text-sm text-muted-foreground">
-              Select an email to read
+              읽을 메일을 선택하세요.
             </div>
           )}
         </div>
@@ -548,18 +548,18 @@ export default function MailPage() {
           <DialogHeader>
             <DialogTitle>
               {composeMode === "reply"
-                ? "Reply"
+                ? "답장"
                 : composeMode === "forward"
-                  ? "Forward"
-                  : "New message"}
+                  ? "전달"
+                  : "새 메일"}
             </DialogTitle>
             <DialogDescription>
-              Compose your message and send it on its way.
+              메일을 작성해 보내세요.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="mail-to">To</Label>
+              <Label htmlFor="mail-to">받는 사람</Label>
               <Input
                 id="mail-to"
                 type="email"
@@ -570,31 +570,31 @@ export default function MailPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="mail-subject">Subject</Label>
+              <Label htmlFor="mail-subject">제목</Label>
               <Input
                 id="mail-subject"
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
-                placeholder="Subject"
+                placeholder="제목"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="mail-body">Message</Label>
+              <Label htmlFor="mail-body">내용</Label>
               <Textarea
                 id="mail-body"
                 value={bodyText}
                 onChange={(e) => setBodyText(e.target.value)}
-                placeholder="Write your message…"
+                placeholder="메일 내용 입력…"
                 rows={8}
               />
             </div>
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setComposeOpen(false)}>
-              Cancel
+              취소
             </Button>
             <Button onClick={sendMail}>
-              <IconSend className="size-4" /> Send
+              <IconSend className="size-4" /> 보내기
             </Button>
           </DialogFooter>
         </DialogContent>

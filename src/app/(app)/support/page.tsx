@@ -63,6 +63,9 @@ import {
   tickets as seedTickets,
   type Ticket,
   type TicketPriority,
+  ticketPriorityLabels,
+  ticketStatusLabels,
+  ticketCategoryLabel,
   type TicketStatus,
 } from "./tickets-data";
 
@@ -83,7 +86,7 @@ const statusStyles: Record<TicketStatus, string> = {
 };
 
 function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-US", {
+  return new Date(iso).toLocaleDateString("ko-KR", {
     month: "short",
     day: "numeric",
   });
@@ -119,10 +122,10 @@ function StatTile({
 }
 
 const TABS: { value: string; label: string }[] = [
-  { value: "all", label: "All" },
-  { value: "Open", label: "Open" },
-  { value: "Pending", label: "Pending" },
-  { value: "Resolved", label: "Resolved" },
+  { value: "all", label: "전체" },
+  { value: "Open", label: "접수" },
+  { value: "Pending", label: "대기 중" },
+  { value: "Resolved", label: "해결 완료" },
 ];
 
 export default function SupportPage() {
@@ -157,7 +160,7 @@ export default function SupportPage() {
   function handleCreate(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    const subject = (data.get("subject") as string)?.trim() || "New request";
+    const subject = (data.get("subject") as string)?.trim() || "새 문의";
     const priority = (data.get("priority") as TicketPriority) || "Medium";
     const category = (data.get("category") as string) || "General";
     const description = (data.get("description") as string)?.trim() || "";
@@ -175,7 +178,7 @@ export default function SupportPage() {
       priority,
       status: "Open",
       category,
-      assignee: "Unassigned",
+      assignee: "미배정",
       assigneeAvatar: "",
       created: TODAY,
       updated: TODAY,
@@ -187,7 +190,7 @@ export default function SupportPage() {
               author: currentUser.name,
               avatar: currentUser.avatar,
               role: "requester",
-              time: "Just now",
+              time: "방금",
               body: description,
             },
           ]
@@ -197,81 +200,81 @@ export default function SupportPage() {
     setRows((prev) => [ticket, ...prev]);
     setOpen(false);
     setTab("all");
-    toast.success("Ticket created", {
-      description: `${id} · “${subject}” was added to the queue.`,
+    toast.success("문의를 등록했습니다", {
+      description: `${id} · ${subject} 문의를 목록에 추가했습니다.`,
     });
   }
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Support"
-        description="Track, triage and resolve customer conversations."
+        title="고객 지원"
+        description="고객 문의를 확인하고 우선순위를 지정해 처리하세요."
       >
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
             <Button>
-              <IconPlus className="size-4" /> New ticket
+              <IconPlus className="size-4" /> 새 문의
             </Button>
           </DialogTrigger>
           <DialogContent>
             <form onSubmit={handleCreate}>
               <DialogHeader>
-                <DialogTitle>New ticket</DialogTitle>
+                <DialogTitle>새 문의</DialogTitle>
                 <DialogDescription>
-                  Open a support conversation on behalf of a customer.
+                  고객을 대신해 새 문의를 등록하세요.
                 </DialogDescription>
               </DialogHeader>
               <div className="grid gap-4 py-4">
                 <div className="space-y-2">
-                  <Label htmlFor="subject">Subject</Label>
+                  <Label htmlFor="subject">제목</Label>
                   <Input
                     id="subject"
                     name="subject"
-                    placeholder="Briefly describe the issue"
+                    placeholder="문제 요약을 입력하세요"
                     required
                   />
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="space-y-2">
-                    <Label htmlFor="priority">Priority</Label>
+                    <Label htmlFor="priority">우선순위</Label>
                     <Select name="priority" defaultValue="Medium">
                       <SelectTrigger id="priority" className="w-full">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="Low">Low</SelectItem>
-                        <SelectItem value="Medium">Medium</SelectItem>
-                        <SelectItem value="High">High</SelectItem>
-                        <SelectItem value="Urgent">Urgent</SelectItem>
+                        <SelectItem value="Low">낮음</SelectItem>
+                        <SelectItem value="Medium">보통</SelectItem>
+                        <SelectItem value="High">높음</SelectItem>
+                        <SelectItem value="Urgent">긴급</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="category">Category</Label>
+                    <Label htmlFor="category">분류</Label>
                     <Select name="category" defaultValue="Bug">
                       <SelectTrigger id="category" className="w-full">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="Bug">Bug</SelectItem>
-                        <SelectItem value="Billing">Billing</SelectItem>
-                        <SelectItem value="How-to">How-to</SelectItem>
+                        <SelectItem value="Bug">오류</SelectItem>
+                        <SelectItem value="Billing">결제</SelectItem>
+                        <SelectItem value="How-to">사용 방법</SelectItem>
                         <SelectItem value="Feature Request">
-                          Feature Request
+                          기능 요청
                         </SelectItem>
-                        <SelectItem value="Account">Account</SelectItem>
+                        <SelectItem value="Account">계정</SelectItem>
                         <SelectItem value="API">API</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="description">Description</Label>
+                  <Label htmlFor="description">내용</Label>
                   <Textarea
                     id="description"
                     name="description"
-                    placeholder="Add any context that will help your team…"
+                    placeholder="담당자가 문의를 이해하는 데 필요한 내용을 입력하세요…"
                     rows={4}
                   />
                 </div>
@@ -279,11 +282,11 @@ export default function SupportPage() {
               <DialogFooter>
                 <DialogClose asChild>
                   <Button type="button" variant="outline">
-                    Cancel
+                    취소
                   </Button>
                 </DialogClose>
                 <Button type="submit">
-                  <IconPlus className="size-4" /> Create ticket
+                  <IconPlus className="size-4" /> 문의 등록
                 </Button>
               </DialogFooter>
             </form>
@@ -293,27 +296,27 @@ export default function SupportPage() {
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatTile
-          label="Open"
+          label="접수"
           value={stats.openCount.toLocaleString()}
-          hint="Awaiting first action"
+          hint="초기 응대 대기 중"
           icon={IconInbox}
         />
         <StatTile
-          label="Pending"
+          label="대기 중"
           value={stats.pendingCount.toLocaleString()}
-          hint="Waiting on customer"
+          hint="고객 답변 대기 중"
           icon={IconClockPause}
         />
         <StatTile
-          label="Resolved today"
+          label="오늘 해결한 문의"
           value={stats.resolvedToday.toLocaleString()}
-          hint="Closed in the last 24h"
+          hint="최근 24시간 동안 해결"
           icon={IconCircleCheck}
         />
         <StatTile
-          label="Avg. response"
-          value="1.8h"
-          hint="First reply this week"
+          label="평균 응답 시간"
+          value="1.8시간"
+          hint="이번 주 첫 답변 기준"
           icon={IconClockHour4}
         />
       </div>
@@ -335,7 +338,7 @@ export default function SupportPage() {
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search tickets…"
+                placeholder="문의 검색…"
                 className="pl-9"
               />
             </div>
@@ -345,12 +348,12 @@ export default function SupportPage() {
             <Table className="min-w-[920px]">
               <TableHeader>
                 <TableRow>
-                  <TableHead className="pl-6">Ticket</TableHead>
-                  <TableHead>Requester</TableHead>
-                  <TableHead>Priority</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Assignee</TableHead>
-                  <TableHead>Updated</TableHead>
+                  <TableHead className="pl-6">문의</TableHead>
+                  <TableHead>요청자</TableHead>
+                  <TableHead>우선순위</TableHead>
+                  <TableHead>상태</TableHead>
+                  <TableHead>담당자</TableHead>
+                  <TableHead>최근 업데이트</TableHead>
                   <TableHead className="w-10 pr-6" />
                 </TableRow>
               </TableHeader>
@@ -366,7 +369,7 @@ export default function SupportPage() {
                           {t.subject}
                         </Link>
                         <p className="text-xs text-muted-foreground tabular-nums">
-                          {t.id} · {t.category}
+                          {t.id} · {ticketCategoryLabel(t.category)}
                         </p>
                       </div>
                     </TableCell>
@@ -396,7 +399,7 @@ export default function SupportPage() {
                         variant="secondary"
                         className={priorityStyles[t.priority]}
                       >
-                        {t.priority}
+                        {ticketPriorityLabels[t.priority]}
                       </Badge>
                     </TableCell>
                     <TableCell>
@@ -404,13 +407,13 @@ export default function SupportPage() {
                         variant="secondary"
                         className={statusStyles[t.status]}
                       >
-                        {t.status}
+                        {ticketStatusLabels[t.status]}
                       </Badge>
                     </TableCell>
                     <TableCell>
-                      {t.assignee === "Unassigned" ? (
+                      {t.assignee === "미배정" ? (
                         <span className="text-sm text-muted-foreground">
-                          Unassigned
+                          미배정
                         </span>
                       ) : (
                         <div className="flex items-center gap-2">
@@ -437,23 +440,23 @@ export default function SupportPage() {
                         <DropdownMenuTrigger asChild>
                           <Button variant="ghost" size="icon" className="size-8">
                             <IconDotsVertical className="size-4" />
-                            <span className="sr-only">Ticket actions</span>
+                            <span className="sr-only">문의 작업</span>
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end" className="w-44">
                           <DropdownMenuItem asChild>
                             <Link href={`/support/${t.id}`}>
-                              <IconEye className="size-4" /> View ticket
+                              <IconEye className="size-4" /> 문의 보기
                             </Link>
                           </DropdownMenuItem>
                           <DropdownMenuItem
                             onSelect={() =>
-                              toast.success("Ticket assigned to you", {
-                                description: `${t.id} is now yours.`,
+                              toast.success("내게 문의를 배정했습니다", {
+                                description: `${t.id} 문의의 담당자가 되었습니다.`,
                               })
                             }
                           >
-                            <IconUserPlus className="size-4" /> Assign to me
+                            <IconUserPlus className="size-4" /> 나에게 배정
                           </DropdownMenuItem>
                           <DropdownMenuSeparator />
                           <DropdownMenuItem
@@ -465,13 +468,12 @@ export default function SupportPage() {
                                     : x
                                 )
                               );
-                              toast.success("Ticket resolved", {
-                                description: `${t.id} was marked as resolved.`,
+                              toast.success("문의를 해결 완료로 표시했습니다", {
+                                description: `${t.id} 문의를 해결 완료로 변경했습니다.`,
                               });
                             }}
                           >
-                            <IconCircleCheckFilled className="size-4" /> Mark
-                            resolved
+                            <IconCircleCheckFilled className="size-4" /> 해결 완료로 표시
                           </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
@@ -485,7 +487,7 @@ export default function SupportPage() {
                       className="py-12 text-center text-muted-foreground"
                     >
                       <IconTicket className="mx-auto mb-2 size-6 opacity-50" />
-                      No tickets match your filters.
+                      선택한 필터에 해당하는 문의가 없습니다.
                     </TableCell>
                   </TableRow>
                 )}
@@ -495,7 +497,7 @@ export default function SupportPage() {
 
           <div className="px-6">
             <p className="text-sm text-muted-foreground">
-              {filtered.length} ticket{filtered.length === 1 ? "" : "s"}
+              문의 {filtered.length}건
             </p>
           </div>
         </CardContent>

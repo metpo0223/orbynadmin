@@ -1,5 +1,7 @@
 "use client";
 
+import { commerceLabel } from "@/app/(app)/orders/commerce-labels";
+
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -53,8 +55,8 @@ export default function NewCustomerPage() {
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setSaving(true);
-    toast.success("Customer created", {
-      description: "The new customer has been added to your directory.",
+    toast.success("고객을 등록했습니다", {
+      description: "새 고객이 목록에 추가되었습니다.",
     });
     router.push("/customers");
   }
@@ -65,28 +67,28 @@ export default function NewCustomerPage() {
         href="/customers"
         className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
       >
-        <IconArrowLeft className="size-4" /> Back to customers
+        <IconArrowLeft className="size-4" /> 고객 목록으로
       </Link>
 
       <form id="customer-form" onSubmit={handleSubmit} className="space-y-6">
         <PageHeader
-          title="Add Customer"
-          description="Create a new customer record and configure their account."
+          title="고객 추가"
+          description="고객을 등록하고 계정 정보를 설정하세요."
         >
           <Button variant="outline" asChild>
-            <Link href="/customers">Cancel</Link>
+            <Link href="/customers">취소</Link>
           </Button>
           <Button type="submit" disabled={saving}>
-            <IconDeviceFloppy className="size-4" /> Save customer
+            <IconDeviceFloppy className="size-4" /> 고객 저장
           </Button>
         </PageHeader>
 
         {/* Profile */}
         <Card>
           <CardHeader>
-            <CardTitle>Profile</CardTitle>
+            <CardTitle>프로필</CardTitle>
             <CardDescription>
-              Personal information and how to reach this customer.
+              고객의 기본 정보와 연락처입니다.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
@@ -98,25 +100,25 @@ export default function NewCustomerPage() {
               </Avatar>
               <div className="space-y-2">
                 <Button type="button" variant="outline" size="sm">
-                  <IconUpload className="size-4" /> Upload photo
+                  <IconUpload className="size-4" /> 사진 업로드
                 </Button>
                 <p className="text-xs text-muted-foreground">
-                  JPG, PNG or GIF. Recommended 400×400px, max 2MB.
+                  JPG, PNG, GIF를 지원합니다. 권장 크기는 400×400px이며 최대 용량은 2MB입니다.
                 </p>
               </div>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
-                <Label htmlFor="firstName">First name</Label>
+                <Label htmlFor="firstName">이름</Label>
                 <Input id="firstName" name="firstName" placeholder="Emma" required />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="lastName">Last name</Label>
+                <Label htmlFor="lastName">성</Label>
                 <Input id="lastName" name="lastName" placeholder="Carter" required />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
+                <Label htmlFor="email">이메일</Label>
                 <Input
                   id="email"
                   name="email"
@@ -126,7 +128,7 @@ export default function NewCustomerPage() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="phone">Phone</Label>
+                <Label htmlFor="phone">전화번호</Label>
                 <Input
                   id="phone"
                   name="phone"
@@ -141,15 +143,15 @@ export default function NewCustomerPage() {
         {/* Company */}
         <Card>
           <CardHeader>
-            <CardTitle>Company</CardTitle>
+            <CardTitle>회사</CardTitle>
             <CardDescription>
-              Organization and location this customer belongs to.
+              고객의 소속 회사와 지역 정보입니다.
             </CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
-                <Label htmlFor="company">Company</Label>
+                <Label htmlFor="company">회사</Label>
                 <Input
                   id="company"
                   name="company"
@@ -157,23 +159,23 @@ export default function NewCustomerPage() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="role">Role</Label>
+                <Label htmlFor="role">역할</Label>
                 <Input
                   id="role"
                   name="role"
-                  placeholder="Billing Owner"
+                  placeholder="청구 담당자"
                 />
               </div>
               <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor="location">Location</Label>
+                <Label htmlFor="location">지역</Label>
                 <Select name="location" defaultValue={LOCATIONS[0]}>
                   <SelectTrigger id="location" className="w-full">
-                    <SelectValue placeholder="Select a location" />
+                    <SelectValue placeholder="지역 선택" />
                   </SelectTrigger>
                   <SelectContent>
                     {LOCATIONS.map((loc) => (
                       <SelectItem key={loc} value={loc}>
-                        {loc}
+                        {commerceLabel(loc)}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -186,36 +188,36 @@ export default function NewCustomerPage() {
         {/* Account */}
         <Card>
           <CardHeader>
-            <CardTitle>Account</CardTitle>
+            <CardTitle>계정</CardTitle>
             <CardDescription>
-              Plan, status and preferences for this account.
+              이 계정의 요금제, 상태 및 수신 설정입니다.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
-                <Label htmlFor="plan">Plan</Label>
+                <Label htmlFor="plan">요금제</Label>
                 <Select name="plan" defaultValue="Free">
                   <SelectTrigger id="plan" className="w-full">
-                    <SelectValue placeholder="Select a plan" />
+                    <SelectValue placeholder="요금제 선택" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="Free">Free</SelectItem>
-                    <SelectItem value="Pro">Pro</SelectItem>
-                    <SelectItem value="Enterprise">Enterprise</SelectItem>
+                    <SelectItem value="Free">무료</SelectItem>
+                    <SelectItem value="Pro">프로</SelectItem>
+                    <SelectItem value="Enterprise">기업용</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="status">Status</Label>
+                <Label htmlFor="status">상태</Label>
                 <Select name="status" defaultValue="Active">
                   <SelectTrigger id="status" className="w-full">
-                    <SelectValue placeholder="Select a status" />
+                    <SelectValue placeholder="상태 선택" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="Active">Active</SelectItem>
-                    <SelectItem value="Inactive">Inactive</SelectItem>
-                    <SelectItem value="Pending">Pending</SelectItem>
+                    <SelectItem value="Active">활성</SelectItem>
+                    <SelectItem value="Inactive">비활성</SelectItem>
+                    <SelectItem value="Pending">대기 중</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -226,18 +228,18 @@ export default function NewCustomerPage() {
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-4">
                 <div className="space-y-0.5">
-                  <Label htmlFor="welcome">Send welcome email</Label>
+                  <Label htmlFor="welcome">환영 이메일 보내기</Label>
                   <p className="text-sm text-muted-foreground">
-                    Email the customer their login details and a getting-started guide.
+                    고객에게 로그인 정보와 시작 가이드를 이메일로 보냅니다.
                   </p>
                 </div>
                 <Switch id="welcome" name="welcome" defaultChecked />
               </div>
               <div className="flex items-center justify-between gap-4">
                 <div className="space-y-0.5">
-                  <Label htmlFor="newsletter">Subscribe to newsletter</Label>
+                  <Label htmlFor="newsletter">뉴스레터 구독</Label>
                   <p className="text-sm text-muted-foreground">
-                    Include this customer in product updates and monthly announcements.
+                    상품 소식과 월간 공지를 이 고객에게 보냅니다.
                   </p>
                 </div>
                 <Switch id="newsletter" name="newsletter" />
@@ -245,12 +247,12 @@ export default function NewCustomerPage() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="notes">Internal notes</Label>
+              <Label htmlFor="notes">내부 메모</Label>
               <Textarea
                 id="notes"
                 name="notes"
                 rows={3}
-                placeholder="Add any context about this customer for your team…"
+                placeholder="팀에서 참고할 고객 정보를 입력하세요."
               />
             </div>
           </CardContent>
@@ -258,10 +260,10 @@ export default function NewCustomerPage() {
 
         <div className="flex items-center justify-end gap-2">
           <Button variant="outline" asChild>
-            <Link href="/customers">Cancel</Link>
+            <Link href="/customers">취소</Link>
           </Button>
           <Button type="submit" disabled={saving}>
-            <IconDeviceFloppy className="size-4" /> Save customer
+            <IconDeviceFloppy className="size-4" /> 고객 저장
           </Button>
         </div>
       </form>

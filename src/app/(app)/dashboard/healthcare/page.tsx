@@ -1,5 +1,6 @@
 "use client";
 
+import { koreanLabel } from "@/app/(app)/dashboard/labels";
 import { useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import {
@@ -178,8 +179,8 @@ function formatTime(t: string) {
 // --- charts (inline recharts) ----------------------------------------------
 
 const visitsConfig = {
-  outpatient: { label: "Outpatient", color: "var(--chart-1)" },
-  inpatient: { label: "Inpatient", color: "var(--chart-2)" },
+  outpatient: { label: "외래", color: "var(--chart-1)" },
+  inpatient: { label: "입원", color: "var(--chart-2)" },
 } satisfies ChartConfig;
 
 function PatientVisitsChart() {
@@ -235,7 +236,7 @@ function PatientVisitsChart() {
 }
 
 const deptConfig = {
-  appts: { label: "Appointments" },
+  appts: { label: "진료 예약" },
 } satisfies ChartConfig;
 
 function DepartmentBarChart() {
@@ -280,32 +281,32 @@ export default function HealthcarePage() {
     const added = appointments.length - SEED_APPOINTMENTS.length;
     return [
       {
-        label: "Patients Today",
+        label: "오늘의 환자",
         value: "148",
         change: 6.2,
         trend: "up" as const,
-        hint: "vs 139 yesterday",
+        hint: "어제 139명",
       },
       {
-        label: "Appointments",
+        label: "진료 예약",
         value: String(72 + added),
         change: 3.1,
         trend: "up" as const,
-        hint: "scheduled today",
+        hint: "오늘 예약",
       },
       {
-        label: "Bed Occupancy",
+        label: "병상 가동률",
         value: "84%",
         change: 2.4,
         trend: "down" as const,
-        hint: "212 of 252 beds",
+        hint: "전체 252병상 중 212병상 사용",
       },
       {
-        label: "Revenue",
+        label: "매출",
         value: "$486K",
         change: 9.4,
         trend: "up" as const,
-        hint: "July 2026, month to date",
+        hint: "2026년 7월 누계",
       },
     ];
   }, [appointments.length]);
@@ -314,11 +315,11 @@ export default function HealthcarePage() {
     e.preventDefault();
     const name = patient.trim();
     if (!name) {
-      toast.error("Enter the patient name to continue");
+      toast.error("계속하려면 환자 이름을 입력하세요");
       return;
     }
     if (!date || !time) {
-      toast.error("Pick a date and time for the visit");
+      toast.error("진료 날짜와 시간을 선택하세요");
       return;
     }
     const appt: Appointment = {
@@ -334,8 +335,8 @@ export default function HealthcarePage() {
     setAppointments((prev) => [appt, ...prev]);
     setOpen(false);
     setPatient("");
-    toast.success("Appointment booked", {
-      description: `${name} with ${appt.doctor} on ${appt.date} at ${appt.time}.`,
+    toast.success("진료를 예약했습니다", {
+      description: `${name} · ${appt.doctor} · ${appt.date} ${appt.time}`,
     });
   }
 
@@ -345,22 +346,22 @@ export default function HealthcarePage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Healthcare"
-        description="Patients, appointments and clinic operations at a glance."
+        title="의료"
+        description="환자, 진료 예약 및 의료기관 운영 현황을 확인하세요."
       >
         <Button
           variant="outline"
           size="sm"
           onClick={() =>
-            toast.success("Export started", {
-              description: "Your clinic report will download shortly.",
+            toast.success("내보내기를 시작했습니다", {
+              description: "잠시 후 의료기관 보고서가 다운로드됩니다.",
             })
           }
         >
-          <IconDownload className="size-4" /> Export
+          <IconDownload className="size-4" /> 내보내기
         </Button>
         <Button size="sm" onClick={() => setOpen(true)}>
-          <IconPlus className="size-4" /> New appointment
+          <IconPlus className="size-4" /> 새 진료 예약
         </Button>
       </PageHeader>
 
@@ -373,17 +374,17 @@ export default function HealthcarePage() {
       <div className="grid gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle>Patient Visits</CardTitle>
-            <CardDescription>Outpatient and inpatient volume, last 12 weeks</CardDescription>
+            <CardTitle>환자 방문</CardTitle>
+            <CardDescription>최근 12주간 외래 및 입원 환자 수</CardDescription>
             <CardAction>
               <div className="flex items-center gap-3 text-xs text-muted-foreground">
                 <span className="flex items-center gap-1.5">
                   <span className="size-2 rounded-full" style={{ background: "var(--chart-1)" }} />
-                  Outpatient
+                  외래
                 </span>
                 <span className="flex items-center gap-1.5">
                   <span className="size-2 rounded-full" style={{ background: "var(--chart-2)" }} />
-                  Inpatient
+                  입원
                 </span>
               </div>
             </CardAction>
@@ -395,12 +396,12 @@ export default function HealthcarePage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Appointments by Department</CardTitle>
+            <CardTitle>진료과별 예약</CardTitle>
             <CardDescription>
               <span className="text-2xl font-semibold tracking-tight text-foreground tabular-nums">
                 {totalAppts}
               </span>{" "}
-              booked this week
+              이번 주 예약
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -412,19 +413,19 @@ export default function HealthcarePage() {
       <div className="grid gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle>Upcoming Appointments</CardTitle>
-            <CardDescription>Next visits across all departments</CardDescription>
+            <CardTitle>예정된 진료</CardTitle>
+            <CardDescription>전체 진료과의 다음 진료 일정</CardDescription>
             <CardAction>
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={() =>
-                  toast.success("Schedule refreshed", {
-                    description: "Showing the latest bookings.",
+                  toast.success("일정을 새로고침했습니다", {
+                    description: "최신 예약을 표시했습니다.",
                   })
                 }
               >
-                <IconRefresh className="size-4" /> Refresh
+                <IconRefresh className="size-4" /> 새로고침
               </Button>
             </CardAction>
           </CardHeader>
@@ -432,11 +433,11 @@ export default function HealthcarePage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="pl-6">Patient</TableHead>
-                  <TableHead>Doctor</TableHead>
-                  <TableHead>Department</TableHead>
-                  <TableHead>Date &amp; Time</TableHead>
-                  <TableHead>Status</TableHead>
+                  <TableHead className="pl-6">환자</TableHead>
+                  <TableHead>의사</TableHead>
+                  <TableHead>부서</TableHead>
+                  <TableHead>날짜 및 시간</TableHead>
+                  <TableHead>상태</TableHead>
                   <TableHead className="pr-6" />
                 </TableRow>
               </TableHeader>
@@ -458,14 +459,14 @@ export default function HealthcarePage() {
                     <TableCell className="whitespace-nowrap text-muted-foreground">
                       {a.doctor}
                     </TableCell>
-                    <TableCell className="whitespace-nowrap">{a.department}</TableCell>
+                    <TableCell className="whitespace-nowrap">{koreanLabel(a.department)}</TableCell>
                     <TableCell className="whitespace-nowrap tabular-nums">
                       <span className="font-medium">{a.date}</span>
                       <span className="text-muted-foreground"> · {a.time}</span>
                     </TableCell>
                     <TableCell>
                       <Badge variant="secondary" className={STATUS_CLS[a.status]}>
-                        {a.status}
+                        {koreanLabel(a.status)}
                       </Badge>
                     </TableCell>
                     <TableCell className="pr-6 text-right">
@@ -473,37 +474,37 @@ export default function HealthcarePage() {
                         <DropdownMenuTrigger asChild>
                           <Button variant="ghost" size="icon">
                             <IconDotsVertical className="size-4" />
-                            <span className="sr-only">{a.patient} actions</span>
+                            <span className="sr-only">{a.patient} 작업 메뉴</span>
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
                           <DropdownMenuItem
                             onSelect={() =>
-                              toast("Opening patient record", {
-                                description: `${a.patient} · ${a.department}`,
+                              toast("환자 기록 열기", {
+                                description: `${a.patient} · ${koreanLabel(a.department)}`,
                               })
                             }
                           >
-                            <IconEye className="size-4" /> View
+                            <IconEye className="size-4" /> 보기
                           </DropdownMenuItem>
                           <DropdownMenuItem
                             onSelect={() =>
-                              toast.success("Reschedule requested", {
-                                description: `We will email ${a.patient} with new slots.`,
+                              toast.success("일정 변경을 요청했습니다", {
+                                description: `${a.patient}님에게 가능한 새 일정을 이메일로 안내합니다.`,
                               })
                             }
                           >
-                            <IconCalendarEvent className="size-4" /> Reschedule
+                            <IconCalendarEvent className="size-4" /> 일정 변경
                           </DropdownMenuItem>
                           <DropdownMenuSeparator />
                           <DropdownMenuItem
                             onSelect={() =>
-                              toast("Appointment cancelled", {
-                                description: `${a.id} was released from the schedule.`,
+                              toast("진료 예약을 취소했습니다", {
+                                description: `${a.id} 예약을 일정에서 제거했습니다.`,
                               })
                             }
                           >
-                            <IconX className="size-4" /> Cancel visit
+                            <IconX className="size-4" /> 진료 취소
                           </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
@@ -518,8 +519,8 @@ export default function HealthcarePage() {
         <div className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle>Staff on Duty</CardTitle>
-              <CardDescription>{onCall} clinicians on call right now</CardDescription>
+              <CardTitle>근무 중인 의료진</CardTitle>
+              <CardDescription>{onCall} 현재 당직 중인 의료진</CardDescription>
             </CardHeader>
             <CardContent className="space-y-0.5">
               {STAFF.map((s) => (
@@ -542,14 +543,14 @@ export default function HealthcarePage() {
                       variant="secondary"
                       className="gap-1 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
                     >
-                      <IconPhoneCall className="size-3" /> On call
+                      <IconPhoneCall className="size-3" /> 당직 중
                     </Badge>
                   ) : (
                     <Badge
                       variant="secondary"
                       className="bg-slate-500/10 text-slate-600 dark:text-slate-400"
                     >
-                      Available
+                      배정 가능
                     </Badge>
                   )}
                 </div>
@@ -559,8 +560,8 @@ export default function HealthcarePage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Department Load</CardTitle>
-              <CardDescription>Current capacity utilisation</CardDescription>
+              <CardTitle>진료과별 가동률</CardTitle>
+              <CardDescription>현재 수용 인원 대비 가동률</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               {DEPARTMENTS.map((d) => (
@@ -568,7 +569,7 @@ export default function HealthcarePage() {
                   <div className="flex items-center justify-between text-sm">
                     <span className="flex items-center gap-2">
                       <span className="size-2.5 rounded-full" style={{ background: d.color }} />
-                      {d.name}
+                      {koreanLabel(d.name)}
                     </span>
                     <span
                       className={`font-medium tabular-nums ${
@@ -595,15 +596,14 @@ export default function HealthcarePage() {
         <DialogContent>
           <form onSubmit={handleCreate}>
             <DialogHeader>
-              <DialogTitle>New appointment</DialogTitle>
+              <DialogTitle>새 진료 예약</DialogTitle>
               <DialogDescription>
-                Book a patient into the clinic schedule. A clinician is assigned
-                by department.
+                환자의 진료를 예약하세요. 진료과에 따라 의료진이 배정됩니다.
               </DialogDescription>
             </DialogHeader>
             <div className="grid gap-4 py-4">
               <div className="space-y-2">
-                <Label htmlFor="appt-patient">Patient name</Label>
+                <Label htmlFor="appt-patient">환자 이름</Label>
                 <div className="relative">
                   <IconUserPlus className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
@@ -617,7 +617,7 @@ export default function HealthcarePage() {
                 </div>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="appt-dept">Department</Label>
+                <Label htmlFor="appt-dept">부서</Label>
                 <Select value={dept} onValueChange={setDept}>
                   <SelectTrigger id="appt-dept" className="w-full">
                     <SelectValue />
@@ -626,18 +626,18 @@ export default function HealthcarePage() {
                     {DEPARTMENTS.map((d) => (
                       <SelectItem key={d.name} value={d.name}>
                         <span className="size-2.5 rounded-full" style={{ background: d.color }} />
-                        {d.name}
+                        {koreanLabel(d.name)}
                       </SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
                 <p className="text-xs text-muted-foreground">
-                  Assigned to {DEPT_DOCTOR[dept]}.
+                  담당 의료진 {DEPT_DOCTOR[dept]}.
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="appt-date">Date</Label>
+                  <Label htmlFor="appt-date">날짜</Label>
                   <div className="relative">
                     <IconCalendarEvent className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
                     <Input
@@ -650,7 +650,7 @@ export default function HealthcarePage() {
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="appt-time">Time</Label>
+                  <Label htmlFor="appt-time">시간</Label>
                   <div className="relative">
                     <IconClock className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
                     <Input
@@ -667,11 +667,11 @@ export default function HealthcarePage() {
             <DialogFooter>
               <DialogClose asChild>
                 <Button type="button" variant="outline">
-                  Cancel
+                  취소
                 </Button>
               </DialogClose>
               <Button type="submit">
-                <IconCalendarEvent className="size-4" /> Book appointment
+                <IconCalendarEvent className="size-4" /> 진료 예약하기
               </Button>
             </DialogFooter>
           </form>

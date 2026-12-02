@@ -35,11 +35,11 @@ type Task = {
 };
 
 const tags = {
-  design: { text: "Design", className: "bg-violet-500/10 text-violet-600 dark:text-violet-400" },
-  eng: { text: "Engineering", className: "bg-blue-500/10 text-blue-600 dark:text-blue-400" },
-  marketing: { text: "Marketing", className: "bg-amber-500/10 text-amber-600 dark:text-amber-400" },
-  ops: { text: "Ops", className: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" },
-  sales: { text: "Sales", className: "bg-rose-500/10 text-rose-600 dark:text-rose-400" },
+  design: { text: "디자인", className: "bg-violet-500/10 text-violet-600 dark:text-violet-400" },
+  eng: { text: "개발", className: "bg-blue-500/10 text-blue-600 dark:text-blue-400" },
+  marketing: { text: "마케팅", className: "bg-amber-500/10 text-amber-600 dark:text-amber-400" },
+  ops: { text: "운영", className: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" },
+  sales: { text: "영업", className: "bg-rose-500/10 text-rose-600 dark:text-rose-400" },
 };
 
 const priorityStyles: Record<Priority, string> = {
@@ -48,19 +48,21 @@ const priorityStyles: Record<Priority, string> = {
   Low: "bg-slate-500/10 text-slate-600 dark:text-slate-400",
 };
 
+const priorityLabels: Record<Priority, string> = { Low: "낮음", Medium: "보통", High: "높음" };
+
 const seedTasks: Task[] = [
-  { id: "k1", title: "Finalize Q3 marketing budget", due: "Jul 15", overdue: true, priority: "High", tag: tags.marketing, assigneeIndex: 3, done: false },
-  { id: "k2", title: "Review pull request #487", due: "Jul 17", priority: "Medium", tag: tags.eng, assigneeIndex: 1, done: false },
-  { id: "k3", title: "Ship dark mode contrast fixes", due: "Jul 18", priority: "Medium", tag: tags.design, assigneeIndex: 5, done: false },
-  { id: "k4", title: "Prepare board deck", due: "Jul 19", priority: "High", tag: tags.ops, assigneeIndex: 0, done: false },
-  { id: "k5", title: "Onboard new enterprise account", due: "Jul 20", priority: "High", tag: tags.sales, assigneeIndex: 7, done: false },
-  { id: "k6", title: "Update API documentation", due: "Jul 21", priority: "Low", tag: tags.eng, assigneeIndex: 2, done: false },
-  { id: "k7", title: "Draft weekly product digest", due: "Jul 22", priority: "Low", tag: tags.marketing, assigneeIndex: 9, done: false },
-  { id: "k8", title: "Kickoff analytics redesign", due: "Jul 14", overdue: true, priority: "Medium", tag: tags.design, assigneeIndex: 4, done: true },
-  { id: "k9", title: "Migrate search index", due: "Jul 12", priority: "High", tag: tags.eng, assigneeIndex: 6, done: true },
-  { id: "k10", title: "Publish new pricing page", due: "Jul 11", priority: "Low", tag: tags.marketing, assigneeIndex: 8, done: true },
-  { id: "k11", title: "Renew SSL certificates", due: "Jul 10", priority: "Medium", tag: tags.ops, assigneeIndex: 10, done: true },
-  { id: "k12", title: "Send Q2 retrospective notes", due: "Jul 9", priority: "Low", tag: tags.ops, assigneeIndex: 11, done: true },
+  { id: "k1", title: "3분기 마케팅 예산 확정", due: "7월 15일", overdue: true, priority: "High", tag: tags.marketing, assigneeIndex: 3, done: false },
+  { id: "k2", title: "풀 리퀘스트 #487 검토", due: "7월 17일", priority: "Medium", tag: tags.eng, assigneeIndex: 1, done: false },
+  { id: "k3", title: "다크 모드 대비 개선 사항 배포", due: "7월 18일", priority: "Medium", tag: tags.design, assigneeIndex: 5, done: false },
+  { id: "k4", title: "이사회 발표 자료 준비", due: "7월 19일", priority: "High", tag: tags.ops, assigneeIndex: 0, done: false },
+  { id: "k5", title: "신규 엔터프라이즈 계정 온보딩", due: "7월 20일", priority: "High", tag: tags.sales, assigneeIndex: 7, done: false },
+  { id: "k6", title: "API 문서 업데이트", due: "7월 21일", priority: "Low", tag: tags.eng, assigneeIndex: 2, done: false },
+  { id: "k7", title: "주간 제품 소식 초안 작성", due: "7월 22일", priority: "Low", tag: tags.marketing, assigneeIndex: 9, done: false },
+  { id: "k8", title: "분석 화면 개편 착수", due: "7월 14일", overdue: true, priority: "Medium", tag: tags.design, assigneeIndex: 4, done: true },
+  { id: "k9", title: "검색 인덱스 마이그레이션", due: "7월 12일", priority: "High", tag: tags.eng, assigneeIndex: 6, done: true },
+  { id: "k10", title: "새 요금 페이지 공개", due: "7월 11일", priority: "Low", tag: tags.marketing, assigneeIndex: 8, done: true },
+  { id: "k11", title: "SSL 인증서 갱신", due: "7월 10일", priority: "Medium", tag: tags.ops, assigneeIndex: 10, done: true },
+  { id: "k12", title: "2분기 회고 공유", due: "7월 9일", priority: "Low", tag: tags.ops, assigneeIndex: 11, done: true },
 ];
 
 export default function TasksPage() {
@@ -95,10 +97,10 @@ export default function TasksPage() {
   }
 
   const tiles = [
-    { label: "Total", value: total, icon: IconListCheck, className: "bg-blue-500/10 text-blue-600 dark:text-blue-400" },
-    { label: "Completed", value: completed, icon: IconCircleCheck, className: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" },
-    { label: "In progress", value: inProgress, icon: IconProgress, className: "bg-amber-500/10 text-amber-600 dark:text-amber-400" },
-    { label: "Overdue", value: overdue, icon: IconAlertTriangle, className: "bg-rose-500/10 text-rose-600 dark:text-rose-400" },
+    { label: "전체", value: total, icon: IconListCheck, className: "bg-blue-500/10 text-blue-600 dark:text-blue-400" },
+    { label: "완료", value: completed, icon: IconCircleCheck, className: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" },
+    { label: "진행 중", value: inProgress, icon: IconProgress, className: "bg-amber-500/10 text-amber-600 dark:text-amber-400" },
+    { label: "기한 초과", value: overdue, icon: IconAlertTriangle, className: "bg-rose-500/10 text-rose-600 dark:text-rose-400" },
   ];
 
   function list(filter: "all" | "active" | "completed") {
@@ -108,7 +110,7 @@ export default function TasksPage() {
     if (items.length === 0) {
       return (
         <div className="py-12 text-center text-sm text-muted-foreground">
-          No tasks here yet.
+          아직 작업이 없습니다.
         </div>
       );
     }
@@ -144,7 +146,7 @@ export default function TasksPage() {
                 </div>
               </div>
               <Badge variant="secondary" className={priorityStyles[t.priority]}>
-                {t.priority}
+                {priorityLabels[t.priority]}
               </Badge>
               <Avatar className="size-7">
                 <AvatarImage src={assignee.avatar} alt={assignee.name} />
@@ -159,7 +161,7 @@ export default function TasksPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Tasks" description="Keep track of everything your team needs to do." />
+      <PageHeader title="작업" description="팀이 처리할 작업을 확인하고 진행 상태를 관리하세요." />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {tiles.map((tile) => (
@@ -191,18 +193,18 @@ export default function TasksPage() {
               onKeyDown={(e) => {
                 if (e.key === "Enter" && !e.nativeEvent.isComposing) addTask();
               }}
-              placeholder="Add a task and press Enter…"
+              placeholder="작업을 입력하고 Enter 키를 누르세요…"
             />
             <Button onClick={addTask}>
-              <IconPlus className="size-4" /> Add
+              <IconPlus className="size-4" /> 추가
             </Button>
           </div>
 
           <Tabs defaultValue="all">
             <TabsList>
-              <TabsTrigger value="all">All ({total})</TabsTrigger>
-              <TabsTrigger value="active">Active ({inProgress})</TabsTrigger>
-              <TabsTrigger value="completed">Completed ({completed})</TabsTrigger>
+              <TabsTrigger value="all">전체 ({total})</TabsTrigger>
+              <TabsTrigger value="active">진행 중 ({inProgress})</TabsTrigger>
+              <TabsTrigger value="completed">완료 ({completed})</TabsTrigger>
             </TabsList>
             <TabsContent value="all">{list("all")}</TabsContent>
             <TabsContent value="active">{list("active")}</TabsContent>

@@ -1,5 +1,6 @@
 "use client";
 
+import { koreanLabel } from "@/app/(app)/dashboard/labels";
 import { useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import {
@@ -219,32 +220,32 @@ export default function CryptoPage() {
 
   const stats = [
     {
-      label: "Portfolio Value",
+      label: "포트폴리오 가치",
       value: fmtUSD(totalValue),
       change: Number(weightedChange.toFixed(1)),
       trend: weightedChange >= 0 ? ("up" as const) : ("down" as const),
-      hint: "across 3 chains",
+      hint: "3개 체인 합계",
     },
     {
-      label: "24h Profit / Loss",
+      label: "24시간 손익",
       value: `${pnl24h >= 0 ? "+" : "-"}${fmtUSD(Math.abs(pnl24h))}`,
       change: Number(Math.abs(weightedChange).toFixed(1)),
       trend: pnl24h >= 0 ? ("up" as const) : ("down" as const),
-      hint: "unrealized",
+      hint: "미실현 손익",
     },
     {
-      label: "Best Performer",
+      label: "수익률 상위 자산",
       value: best.symbol,
       change: best.change24h,
       trend: "up" as const,
       hint: `${best.name} · 24h`,
     },
     {
-      label: "Staking Rewards",
+      label: "스테이킹 보상",
       value: "$1,942",
       change: 5.1,
       trend: "up" as const,
-      hint: "6.8% avg APY",
+      hint: "평균 연 수익률 6.8%",
     },
   ];
 
@@ -260,10 +261,10 @@ export default function CryptoPage() {
       const next = new Set(prev);
       if (next.has(symbol)) {
         next.delete(symbol);
-        toast("Removed from watchlist", { description: symbol });
+        toast("관심 목록에서 제거했습니다", { description: symbol });
       } else {
         next.add(symbol);
-        toast.success("Added to watchlist", { description: symbol });
+        toast.success("관심 목록에 추가했습니다", { description: symbol });
       }
       return next;
     });
@@ -274,7 +275,7 @@ export default function CryptoPage() {
     const asset = assetBySymbol[tradeSymbol];
     const usd = Math.max(0, Number(tradeAmount) || 0);
     if (!asset || usd <= 0) {
-      toast.error("Enter an amount to continue");
+      toast.error("계속하려면 금액을 입력하세요");
       return;
     }
     const units = usd / asset.price;
@@ -289,17 +290,15 @@ export default function CryptoPage() {
     };
     setTxs((prev) => [tx, ...prev]);
     setTradeOpen(false);
-    toast.success(`${tradeSide} order filled`, {
-      description: `${tradeSide === "Buy" ? "Bought" : "Sold"} ${tx.amount} ${
-        asset.symbol
-      } for ${fmtUSD(usd)}.`,
+    toast.success(`${koreanLabel(tradeSide)} 주문이 체결됐습니다`, {
+      description: `${tx.amount} ${asset.symbol} · ${fmtUSD(usd)}`,
     });
   }
 
   function copyAddress() {
     navigator.clipboard.writeText(RECEIVE_ADDRESS).then(
-      () => toast.success("Address copied", { description: "Your wallet address is on the clipboard." }),
-      () => toast.error("Could not copy address")
+      () => toast.success("주소를 복사했습니다", { description: "지갑 주소를 클립보드에 복사했습니다." }),
+      () => toast.error("주소를 복사하지 못했습니다")
     );
   }
 
@@ -309,15 +308,15 @@ export default function CryptoPage() {
     };
     if (nav.share) {
       nav
-        .share({ title: "My wallet address", text: RECEIVE_ADDRESS })
+        .share({ title: "내 지갑 주소", text: RECEIVE_ADDRESS })
         .catch(() => {});
     } else {
       navigator.clipboard.writeText(RECEIVE_ADDRESS).then(
         () =>
-          toast.success("Ready to share", {
-            description: "Address copied to your clipboard.",
+          toast.success("공유할 준비가 되었습니다", {
+            description: "주소를 클립보드에 복사했습니다.",
           }),
-        () => toast.error("Could not share")
+        () => toast.error("공유하지 못했습니다")
       );
     }
   }
@@ -334,9 +333,9 @@ export default function CryptoPage() {
     const asset = assetBySymbol[sendSymbol];
     const units = Math.max(0, Number(sendAmount) || 0);
     const to = sendTo.trim();
-    if (!asset || units <= 0) return toast.error("Enter an amount to send");
-    if (!to) return toast.error("Enter a destination address");
-    if (units > asset.holdings) return toast.error("Amount exceeds your balance");
+    if (!asset || units <= 0) return toast.error("보낼 수량을 입력하세요");
+    if (!to) return toast.error("받는 사람 주소를 입력하세요");
+    if (units > asset.holdings) return toast.error("잔액을 초과했습니다");
     const short = to.length > 12 ? `${to.slice(0, 6)}…${to.slice(-4)}` : to;
     const tx: CryptoTx = {
       id: `TX-N${nextId.current++}`,
@@ -350,8 +349,8 @@ export default function CryptoPage() {
     };
     setTxs((prev) => [tx, ...prev]);
     setSendOpen(false);
-    toast.success("Transfer sent", {
-      description: `Sent ${units} ${asset.symbol} (${fmtUSD(units * asset.price)}).`,
+    toast.success("전송했습니다", {
+      description: `${units} ${asset.symbol} (${fmtUSD(units * asset.price)})`,
     });
   }
 
@@ -368,8 +367,8 @@ export default function CryptoPage() {
     const to = assetBySymbol[swapTo];
     const units = Math.max(0, Number(swapAmount) || 0);
     if (!from || !to || swapFrom === swapTo || units <= 0)
-      return toast.error("Choose two assets and an amount");
-    if (units > from.holdings) return toast.error("Amount exceeds your balance");
+      return toast.error("교환할 두 자산과 수량을 선택하세요");
+    if (units > from.holdings) return toast.error("잔액을 초과했습니다");
     const usd = units * from.price;
     const out = usd / to.price;
     const tx: CryptoTx = {
@@ -384,8 +383,8 @@ export default function CryptoPage() {
     };
     setTxs((prev) => [tx, ...prev]);
     setSwapOpen(false);
-    toast.success("Swap complete", {
-      description: `Swapped ${units} ${from.symbol} for ${tx.amount} ${to.symbol}.`,
+    toast.success("교환을 완료했습니다", {
+      description: `${units} ${from.symbol} → ${tx.amount} ${to.symbol}`,
     });
   }
 
@@ -403,14 +402,14 @@ export default function CryptoPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Crypto"
-        description="Track your Web3 portfolio, markets and on-chain activity."
+        title="암호화폐"
+        description="Web3 포트폴리오, 시장 및 온체인 활동을 확인하세요."
       >
         <Button variant="outline" size="sm" onClick={() => setReceiveOpen(true)}>
-          <IconQrcode className="size-4" /> Receive
+          <IconQrcode className="size-4" /> 받기
         </Button>
         <Button size="sm" onClick={() => openTrade("Buy")}>
-          <IconPlus className="size-4" /> Buy crypto
+          <IconPlus className="size-4" /> 암호화폐 구매
         </Button>
       </PageHeader>
 
@@ -420,7 +419,7 @@ export default function CryptoPage() {
           <IconWallet className="size-5" />
         </span>
         <div className="min-w-0">
-          <p className="font-medium">Main Wallet</p>
+          <p className="font-medium">기본 지갑</p>
           <p className="truncate font-mono text-xs text-muted-foreground">
             0x7A9f…D3e8
           </p>
@@ -429,17 +428,17 @@ export default function CryptoPage() {
           variant="secondary"
           className="gap-1 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
         >
-          <span className="size-1.5 rounded-full bg-emerald-500" /> Connected
+          <span className="size-1.5 rounded-full bg-emerald-500" /> 연결됨
         </Badge>
         <div className="ms-auto flex items-center gap-1">
           <Button variant="ghost" size="sm" onClick={() => openTrade("Sell")}>
-            <IconArrowUpRight className="size-4" /> Sell
+            <IconArrowUpRight className="size-4" /> 판매
           </Button>
           <Button variant="ghost" size="sm" onClick={() => openSend()}>
-            <IconSend className="size-4" /> Send
+            <IconSend className="size-4" /> 보내기
           </Button>
           <Button variant="ghost" size="sm" onClick={openSwap}>
-            <IconArrowsExchange2 className="size-4" /> Swap
+            <IconArrowsExchange2 className="size-4" /> 교환
           </Button>
         </div>
       </div>
@@ -453,7 +452,7 @@ export default function CryptoPage() {
       <div className="grid gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle>Portfolio Value</CardTitle>
+            <CardTitle>포트폴리오 가치</CardTitle>
             <CardDescription>
               <span className="text-2xl font-semibold tracking-tight text-foreground tabular-nums">
                 {fmtUSD(totalValue)}
@@ -479,8 +478,8 @@ export default function CryptoPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Allocation</CardTitle>
-            <CardDescription>Holdings by market value</CardDescription>
+            <CardTitle>자산 배분</CardTitle>
+            <CardDescription>시장 가치 기준 보유 자산</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <CryptoAllocationChart data={allocation} total={totalValue} />
@@ -508,19 +507,19 @@ export default function CryptoPage() {
       {/* Markets / watchlist */}
       <Card>
         <CardHeader>
-          <CardTitle>Markets</CardTitle>
-          <CardDescription>Live prices and your holdings</CardDescription>
+          <CardTitle>시장</CardTitle>
+          <CardDescription>실시간 시세와 보유 자산</CardDescription>
           <CardAction>
             <Button
               variant="ghost"
               size="sm"
               onClick={() =>
-                toast.success("Prices refreshed", {
-                  description: "Showing the latest market data.",
+                toast.success("시세를 새로고침했습니다", {
+                  description: "최신 시장 데이터를 표시했습니다.",
                 })
               }
             >
-              <IconRefresh className="size-4" /> Refresh
+              <IconRefresh className="size-4" /> 새로고침
             </Button>
           </CardAction>
         </CardHeader>
@@ -528,12 +527,12 @@ export default function CryptoPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="pl-6">Asset</TableHead>
-                <TableHead className="text-right">Price</TableHead>
-                <TableHead className="text-right">24h</TableHead>
-                <TableHead>Last 7 days</TableHead>
-                <TableHead className="text-right">Holdings</TableHead>
-                <TableHead className="text-right">Value</TableHead>
+                <TableHead className="pl-6">자산</TableHead>
+                <TableHead className="text-right">가격</TableHead>
+                <TableHead className="text-right">24시간</TableHead>
+                <TableHead>최근 7일</TableHead>
+                <TableHead className="text-right">보유량</TableHead>
+                <TableHead className="text-right">가치</TableHead>
                 <TableHead className="pr-6" />
               </TableRow>
             </TableHeader>
@@ -600,34 +599,34 @@ export default function CryptoPage() {
                           size="sm"
                           onClick={() => openTrade("Buy", a.symbol)}
                         >
-                          Trade
+                          거래
                         </Button>
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
                             <Button variant="ghost" size="icon">
                               <IconDotsVertical className="size-4" />
-                              <span className="sr-only">{a.symbol} actions</span>
+                              <span className="sr-only">{a.symbol} 작업 메뉴</span>
                             </Button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end">
                             <DropdownMenuItem onSelect={() => openTrade("Buy", a.symbol)}>
-                              <IconArrowDownLeft className="size-4" /> Buy
+                              <IconArrowDownLeft className="size-4" /> 구매
                             </DropdownMenuItem>
                             <DropdownMenuItem onSelect={() => openTrade("Sell", a.symbol)}>
-                              <IconArrowUpRight className="size-4" /> Sell
+                              <IconArrowUpRight className="size-4" /> 판매
                             </DropdownMenuItem>
                             <DropdownMenuItem onSelect={() => openSend(a.symbol)}>
-                              <IconSend className="size-4" /> Send
+                              <IconSend className="size-4" /> 보내기
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem
                               onSelect={() =>
-                                toast("Opening explorer", {
-                                  description: `Viewing ${a.name} on-chain.`,
+                                toast("탐색기 열기", {
+                                  description: `${a.name}의 온체인 정보를 확인합니다.`,
                                 })
                               }
                             >
-                              <IconShieldCheck className="size-4" /> View on explorer
+                              <IconShieldCheck className="size-4" /> 탐색기에서 보기
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
@@ -644,8 +643,8 @@ export default function CryptoPage() {
       <div className="grid gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle>Recent Transactions</CardTitle>
-            <CardDescription>Your latest on-chain activity</CardDescription>
+            <CardTitle>최근 거래</CardTitle>
+            <CardDescription>최근 온체인 활동</CardDescription>
           </CardHeader>
           <CardContent className="space-y-1">
             {txs.slice(0, 8).map((t) => {
@@ -664,7 +663,7 @@ export default function CryptoPage() {
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium">
-                      {t.type} {t.asset}
+                      {koreanLabel(t.type)} {t.asset}
                     </p>
                     <p className="truncate text-xs text-muted-foreground">
                       {t.detail ?? `${t.time}`}
@@ -689,8 +688,8 @@ export default function CryptoPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Top Movers</CardTitle>
-            <CardDescription>Biggest 24h moves</CardDescription>
+            <CardTitle>변동률 상위 자산</CardTitle>
+            <CardDescription>최근 24시간 변동률 상위</CardDescription>
           </CardHeader>
           <CardContent className="space-y-0.5">
             {movers.slice(0, 6).map((a) => {
@@ -726,22 +725,22 @@ export default function CryptoPage() {
                 {tradeSide} {tradeAsset?.name ?? "crypto"}
               </DialogTitle>
               <DialogDescription>
-                Orders are simulated. No real assets change hands.
+                모의 주문입니다. 실제 자산 이동은 발생하지 않습니다.
               </DialogDescription>
             </DialogHeader>
             <div className="grid gap-4 py-4">
               <Tabs value={tradeSide} onValueChange={(v) => setTradeSide(v as Side)}>
                 <TabsList className="w-full">
                   <TabsTrigger value="Buy" className="flex-1">
-                    Buy
+                    구매
                   </TabsTrigger>
                   <TabsTrigger value="Sell" className="flex-1">
-                    Sell
+                    판매
                   </TabsTrigger>
                 </TabsList>
               </Tabs>
               <div className="space-y-2">
-                <Label htmlFor="trade-asset">Asset</Label>
+                <Label htmlFor="trade-asset">자산</Label>
                 <Select value={tradeSymbol} onValueChange={setTradeSymbol}>
                   <SelectTrigger id="trade-asset" className="w-full">
                     <SelectValue />
@@ -758,7 +757,7 @@ export default function CryptoPage() {
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="trade-amount">Amount (USD)</Label>
+                <Label htmlFor="trade-amount">금액(USD)</Label>
                 <Input
                   id="trade-amount"
                   type="number"
@@ -777,7 +776,7 @@ export default function CryptoPage() {
             <DialogFooter>
               <DialogClose asChild>
                 <Button type="button" variant="outline">
-                  Cancel
+                  취소
                 </Button>
               </DialogClose>
               <Button type="submit">
@@ -797,9 +796,9 @@ export default function CryptoPage() {
       <Dialog open={receiveOpen} onOpenChange={setReceiveOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Receive crypto</DialogTitle>
+            <DialogTitle>암호화폐 받기</DialogTitle>
             <DialogDescription>
-              Send only compatible assets to this address.
+              이 주소와 호환되는 자산만 전송하세요.
             </DialogDescription>
           </DialogHeader>
           <div className="flex flex-col items-center gap-4 py-4">
@@ -807,7 +806,7 @@ export default function CryptoPage() {
               <IconQrcode className="size-24 text-muted-foreground" />
             </div>
             <div className="w-full space-y-2">
-              <Label>Wallet address</Label>
+              <Label>지갑 주소</Label>
               <div className="relative w-full rounded-md border bg-muted/40">
                 <code className="block break-all py-2.5 pr-11 pl-3 font-mono text-xs leading-relaxed">
                   {RECEIVE_ADDRESS}
@@ -819,14 +818,14 @@ export default function CryptoPage() {
                   onClick={copyAddress}
                 >
                   <IconCopy className="size-4" />
-                  <span className="sr-only">Copy address</span>
+                  <span className="sr-only">주소 복사</span>
                 </Button>
               </div>
             </div>
           </div>
           <DialogFooter>
             <Button className="w-full" onClick={shareAddress}>
-              <IconShare className="size-4" /> Share
+              <IconShare className="size-4" /> 공유
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -837,14 +836,14 @@ export default function CryptoPage() {
         <DialogContent>
           <form onSubmit={handleSend}>
             <DialogHeader>
-              <DialogTitle>Send {sendAsset?.symbol ?? "crypto"}</DialogTitle>
+              <DialogTitle>보내기 {sendAsset?.symbol ?? "crypto"}</DialogTitle>
               <DialogDescription>
-                Transfers are simulated. Always double-check the address.
+                모의 전송입니다. 전송 전 주소를 다시 확인하세요.
               </DialogDescription>
             </DialogHeader>
             <div className="grid gap-4 py-4">
               <div className="space-y-2">
-                <Label htmlFor="send-asset">Asset</Label>
+                <Label htmlFor="send-asset">자산</Label>
                 <Select value={sendSymbol} onValueChange={setSendSymbol}>
                   <SelectTrigger id="send-asset" className="w-full">
                     <SelectValue />
@@ -862,13 +861,13 @@ export default function CryptoPage() {
               </div>
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <Label htmlFor="send-amount">Amount</Label>
+                  <Label htmlFor="send-amount">금액</Label>
                   <button
                     type="button"
                     onClick={() => setSendAmount(String(sendAsset?.holdings ?? 0))}
                     className="text-xs font-medium text-primary hover:underline"
                   >
-                    Max: {sendAsset?.holdings.toLocaleString()} {sendSymbol}
+                    최대 {sendAsset?.holdings.toLocaleString()} {sendSymbol}
                   </button>
                 </div>
                 <div className="relative">
@@ -891,7 +890,7 @@ export default function CryptoPage() {
                 </p>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="send-to">Recipient address</Label>
+                <Label htmlFor="send-to">받는 사람 주소</Label>
                 <Input
                   id="send-to"
                   value={sendTo}
@@ -901,18 +900,18 @@ export default function CryptoPage() {
                 />
               </div>
               <div className="flex items-center justify-between rounded-lg border bg-muted/40 px-3 py-2 text-xs">
-                <span className="text-muted-foreground">Est. network fee</span>
+                <span className="text-muted-foreground">예상 네트워크 수수료</span>
                 <span className="font-medium tabular-nums">~$1.20</span>
               </div>
             </div>
             <DialogFooter>
               <DialogClose asChild>
                 <Button type="button" variant="outline">
-                  Cancel
+                  취소
                 </Button>
               </DialogClose>
               <Button type="submit">
-                <IconSend className="size-4" /> Send {sendSymbol}
+                <IconSend className="size-4" /> 보내기 {sendSymbol}
               </Button>
             </DialogFooter>
           </form>
@@ -924,21 +923,21 @@ export default function CryptoPage() {
         <DialogContent>
           <form onSubmit={handleSwap}>
             <DialogHeader>
-              <DialogTitle>Swap tokens</DialogTitle>
+              <DialogTitle>토큰 교환</DialogTitle>
               <DialogDescription>
-                Simulated swap at current market rates.
+                현재 시장 환율로 진행하는 모의 교환입니다.
               </DialogDescription>
             </DialogHeader>
             <div className="grid gap-1 py-4">
               <div className="space-y-2 rounded-lg border p-3">
                 <div className="flex items-center justify-between">
-                  <Label className="text-xs text-muted-foreground">You pay</Label>
+                  <Label className="text-xs text-muted-foreground">지불할 자산</Label>
                   <button
                     type="button"
                     onClick={() => setSwapAmount(String(swapFromAsset?.holdings ?? 0))}
                     className="text-xs text-muted-foreground hover:text-foreground"
                   >
-                    Balance: {swapFromAsset?.holdings.toLocaleString()} {swapFrom}
+                    잔액 {swapFromAsset?.holdings.toLocaleString()} {swapFrom}
                   </button>
                 </div>
                 <div className="flex items-center gap-2">
@@ -974,13 +973,13 @@ export default function CryptoPage() {
                     setSwapTo(swapFrom);
                   }}
                   className="flex size-8 items-center justify-center rounded-full border bg-background shadow-sm transition-colors hover:bg-muted"
-                  aria-label="Switch direction"
+                  aria-label="교환 방향 전환"
                 >
                   <IconArrowsExchange2 className="size-4 rotate-90" />
                 </button>
               </div>
               <div className="space-y-2 rounded-lg border p-3">
-                <Label className="text-xs text-muted-foreground">You receive</Label>
+                <Label className="text-xs text-muted-foreground">받을 자산</Label>
                 <div className="flex items-center gap-2">
                   <span className="min-w-0 flex-1 truncate text-lg font-semibold tabular-nums">
                     {swapOut
@@ -1018,11 +1017,11 @@ export default function CryptoPage() {
             <DialogFooter>
               <DialogClose asChild>
                 <Button type="button" variant="outline">
-                  Cancel
+                  취소
                 </Button>
               </DialogClose>
               <Button type="submit">
-                <IconArrowsExchange2 className="size-4" /> Swap
+                <IconArrowsExchange2 className="size-4" /> 교환
               </Button>
             </DialogFooter>
           </form>
@@ -1043,7 +1042,7 @@ function TxStatusBadge({ status }: { status: CryptoTx["status"] }) {
       variant="secondary"
       className={`hidden shrink-0 sm:inline-flex ${map[status]}`}
     >
-      {status}
+      {koreanLabel(status)}
     </Badge>
   );
 }

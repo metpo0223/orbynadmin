@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { projects, getProjectById, type Project } from "@/data";
 import { ProjectDetail } from "./project-detail";
 
-export const metadata = { title: "Project" };
+export const metadata = { title: "프로젝트" };
 
 export function generateStaticParams() {
   return projects.map((p) => ({ id: p.id }));

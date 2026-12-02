@@ -1,5 +1,6 @@
 "use client";
 
+import { koreanLabel } from "@/app/(app)/dashboard/labels";
 import { Fragment, useMemo, useState } from "react";
 import { toast } from "sonner";
 import {
@@ -93,13 +94,13 @@ type Role = {
 const ACTIONS: Action[] = ["read", "write", "delete"];
 
 const GROUPS = [
-  { id: "dashboard", label: "Dashboard", icon: IconLayoutDashboard },
-  { id: "customers", label: "Customers", icon: IconUsers },
-  { id: "orders", label: "Orders", icon: IconShoppingCart },
-  { id: "products", label: "Products", icon: IconPackage },
-  { id: "billing", label: "Billing", icon: IconCreditCard },
-  { id: "team", label: "Team", icon: IconUsersGroup },
-  { id: "settings", label: "Settings", icon: IconSettings },
+  { id: "dashboard", label: "대시보드", icon: IconLayoutDashboard },
+  { id: "customers", label: "고객", icon: IconUsers },
+  { id: "orders", label: "주문", icon: IconShoppingCart },
+  { id: "products", label: "상품", icon: IconPackage },
+  { id: "billing", label: "결제", icon: IconCreditCard },
+  { id: "team", label: "팀", icon: IconUsersGroup },
+  { id: "settings", label: "설정", icon: IconSettings },
 ] as const;
 
 // A believable member pool derived from the team + customer directories.
@@ -116,7 +117,7 @@ const initialRoles: Role[] = [
   {
     id: "owner",
     name: "Owner",
-    description: "Full, unrestricted access to every workspace resource and billing.",
+    description: "워크스페이스의 모든 리소스와 결제에 대한 전체 권한입니다.",
     icon: IconCrown,
     tone: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
     system: true,
@@ -125,7 +126,7 @@ const initialRoles: Role[] = [
   {
     id: "admin",
     name: "Administrator",
-    description: "Manage members, content and settings, but cannot delete the workspace.",
+    description: "구성원, 콘텐츠, 설정을 관리할 수 있습니다. 워크스페이스 삭제는 소유자 권한입니다.",
     icon: IconShieldLock,
     tone: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
     system: true,
@@ -134,7 +135,7 @@ const initialRoles: Role[] = [
   {
     id: "manager",
     name: "Manager",
-    description: "Create and edit operational records across customers, orders and products.",
+    description: "고객, 주문 및 상품의 운영 기록을 만들고 수정할 수 있습니다.",
     icon: IconUserCog,
     tone: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
     system: true,
@@ -143,7 +144,7 @@ const initialRoles: Role[] = [
   {
     id: "member",
     name: "Member",
-    description: "Day-to-day contributor with write access to their assigned areas.",
+    description: "일상 업무를 담당하며 배정된 영역에 쓰기 권한이 있습니다.",
     icon: IconUser,
     tone: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
     system: true,
@@ -152,7 +153,7 @@ const initialRoles: Role[] = [
   {
     id: "viewer",
     name: "Viewer",
-    description: "Read-only access to dashboards and records. Cannot make changes.",
+    description: "대시보드와 기록에 대한 조회 전용 권한입니다.",
     icon: IconEye,
     tone: "bg-slate-500/10 text-slate-600 dark:text-slate-400",
     system: true,
@@ -161,7 +162,7 @@ const initialRoles: Role[] = [
   {
     id: "billing",
     name: "Billing",
-    description: "Access to invoices, subscriptions and payment methods only.",
+    description: "청구서, 구독 및 결제 수단에 대한 권한입니다.",
     icon: IconCreditCard,
     tone: "bg-rose-500/10 text-rose-600 dark:text-rose-400",
     system: true,
@@ -299,8 +300,8 @@ export default function RolesPage() {
     const next = !perms[key];
     setPerms((prev) => ({ ...prev, [key]: next }));
     const group = GROUPS.find((g) => g.id === groupId);
-    toast.success(next ? "Permission granted" : "Permission revoked", {
-      description: `${roleName} · ${action} ${group?.label}`,
+    toast.success(next ? "권한을 부여했습니다" : "권한을 회수했습니다", {
+      description: `${roleName} · ${group?.label} ${koreanLabel(action)}`,
     });
   }
 
@@ -313,7 +314,7 @@ export default function RolesPage() {
       return copy;
     });
     const group = GROUPS.find((g) => g.id === groupId);
-    toast.success(next ? "Full access granted" : "Access revoked", {
+    toast.success(next ? "전체 권한을 부여했습니다" : "접근 권한을 회수했습니다", {
       description: `${roleName} · ${group?.label}`,
     });
   }
@@ -353,8 +354,8 @@ export default function RolesPage() {
     });
     setActiveRole(id);
     setCreateOpen(false);
-    toast.success("Role created", {
-      description: `“${name}” was added, based on the ${base} role.`,
+    toast.success("역할을 만들었습니다", {
+      description: `“${name}” 역할을 추가하고 기준 역할의 권한을 복사했습니다.`,
     });
   }
 
@@ -363,7 +364,7 @@ export default function RolesPage() {
     const copyRole: Role = {
       ...role,
       id,
-      name: `${role.name} (copy)`,
+      name: `${role.system ? koreanLabel(role.name) : role.name} (복제본)`,
       icon: IconKey,
       tone: "bg-sky-500/10 text-sky-600 dark:text-sky-400",
       system: false,
@@ -381,45 +382,45 @@ export default function RolesPage() {
       return copy;
     });
     setActiveRole(id);
-    toast.success("Role duplicated", {
-      description: `“${copyRole.name}” is ready to customize.`,
+    toast.success("역할을 복제했습니다", {
+      description: `“${copyRole.name}” 역할의 권한을 변경할 수 있습니다.`,
     });
   }
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Roles & Permissions"
-        description="Define what each role can see and do across the workspace."
+        title="역할 및 권한"
+        description="역할별로 워크스페이스에서 조회하고 수행할 수 있는 작업을 설정하세요."
       >
         <Button onClick={() => setCreateOpen(true)}>
-          <IconPlus className="size-4" /> Create role
+          <IconPlus className="size-4" /> 역할 만들기
         </Button>
       </PageHeader>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatTile
-          label="Roles"
+          label="역할"
           value={stats.total.toLocaleString()}
-          hint="Across the workspace"
+          hint="전체 워크스페이스"
           icon={IconShieldLock}
         />
         <StatTile
-          label="Members"
+          label="구성원"
           value={stats.members.toLocaleString()}
-          hint="Assigned to a role"
+          hint="역할이 할당된 구성원"
           icon={IconUsers}
         />
         <StatTile
-          label="Custom roles"
+          label="사용자 지정 역할"
           value={stats.custom.toLocaleString()}
-          hint="Created by your team"
+          hint="팀에서 만든 역할"
           icon={IconKey}
         />
         <StatTile
-          label="Pending invites"
+          label="대기 중인 초대"
           value="4"
-          hint="Awaiting acceptance"
+          hint="수락 대기"
           icon={IconUserPlus}
         />
       </div>
@@ -458,20 +459,20 @@ export default function RolesPage() {
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
-                        <p className="truncate font-medium">{role.name}</p>
+                        <p className="truncate font-medium">{role.system ? koreanLabel(role.name) : role.name}</p>
                         {role.system ? (
                           <Badge
                             variant="secondary"
                             className="bg-slate-500/10 text-slate-600 dark:text-slate-400"
                           >
-                            System
+                            시스템
                           </Badge>
                         ) : (
                           <Badge
                             variant="secondary"
                             className="bg-sky-500/10 text-sky-600 dark:text-sky-400"
                           >
-                            Custom
+                            사용자 지정
                           </Badge>
                         )}
                       </div>
@@ -488,7 +489,7 @@ export default function RolesPage() {
                           onClick={(e) => e.stopPropagation()}
                         >
                           <IconDotsVertical className="size-4" />
-                          <span className="sr-only">{role.name} options</span>
+                          <span className="sr-only">{role.system ? koreanLabel(role.name) : role.name} 옵션</span>
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent
@@ -497,13 +498,13 @@ export default function RolesPage() {
                       >
                         <DropdownMenuItem
                           onSelect={() =>
-                            toast("Editing role", { description: role.name })
+                            toast("역할 수정", { description: role.name })
                           }
                         >
-                          <IconPencil className="size-4" /> Edit
+                          <IconPencil className="size-4" /> 수정
                         </DropdownMenuItem>
                         <DropdownMenuItem onSelect={() => duplicateRole(role)}>
-                          <IconCopy className="size-4" /> Duplicate
+                          <IconCopy className="size-4" /> 복제
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
                         <DropdownMenuItem
@@ -511,7 +512,7 @@ export default function RolesPage() {
                           disabled={role.id === "owner"}
                           onSelect={() => setDeleteId(role.id)}
                         >
-                          <IconTrash className="size-4" /> Delete
+                          <IconTrash className="size-4" /> 삭제
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
@@ -521,12 +522,11 @@ export default function RolesPage() {
                       <AvatarStack members={role.members} />
                     ) : (
                       <span className="text-xs text-muted-foreground">
-                        No members yet
+                        배정된 구성원이 없습니다
                       </span>
                     )}
                     <span className="text-xs font-medium text-muted-foreground tabular-nums">
-                      {role.members.length} member
-                      {role.members.length === 1 ? "" : "s"}
+                      {role.members.length} 명
                     </span>
                   </div>
                 </CardContent>
@@ -539,11 +539,10 @@ export default function RolesPage() {
         <Card className="xl:col-span-2">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
-              <IconLock className="size-4" /> Permissions matrix
+              <IconLock className="size-4" /> 역할별 권한
             </CardTitle>
             <CardDescription>
-              Toggle access per role. Expand a group to control read, write and
-              delete individually.
+              역할별로 접근 권한을 설정하세요. 그룹을 펼치면 읽기, 쓰기, 삭제 권한을 각각 설정할 수 있습니다.
             </CardDescription>
           </CardHeader>
           <CardContent className="px-0">
@@ -551,7 +550,7 @@ export default function RolesPage() {
               <Table className="min-w-[760px]">
                 <TableHeader>
                   <TableRow className="bg-muted/40">
-                    <TableHead className="pl-6">Resource</TableHead>
+                    <TableHead className="pl-6">리소스</TableHead>
                     {roles.map((r) => (
                       <TableHead
                         key={r.id}
@@ -560,7 +559,7 @@ export default function RolesPage() {
                           r.id === activeRole && "bg-primary/5"
                         )}
                       >
-                        {r.name}
+                        {r.system ? koreanLabel(r.name) : r.name}
                       </TableHead>
                     ))}
                   </TableRow>
@@ -596,7 +595,7 @@ export default function RolesPage() {
                               onClick={(e) => e.stopPropagation()}
                             >
                               <Checkbox
-                                aria-label={`${group.label} access for ${r.name}`}
+                                aria-label={`${r.system ? koreanLabel(r.name) : r.name}의 ${group.label} 접근 권한`}
                                 checked={groupState(group.id, r.id)}
                                 onCheckedChange={() =>
                                   toggleGroup(group.id, r.id, r.name)
@@ -613,7 +612,7 @@ export default function RolesPage() {
                             >
                               <TableCell className="py-2 pl-6">
                                 <span className="ml-6 text-sm capitalize text-muted-foreground">
-                                  {action}
+                                  {koreanLabel(action)}
                                 </span>
                               </TableCell>
                               {roles.map((r) => (
@@ -625,7 +624,7 @@ export default function RolesPage() {
                                   )}
                                 >
                                   <Checkbox
-                                    aria-label={`${action} ${group.label} for ${r.name}`}
+                                    aria-label={`${r.system ? koreanLabel(r.name) : r.name}의 ${group.label} ${koreanLabel(action)} 권한`}
                                     checked={
                                       !!perms[permKey(group.id, action, r.id)]
                                     }
@@ -652,57 +651,57 @@ export default function RolesPage() {
         <DialogContent>
           <form onSubmit={handleCreate}>
             <DialogHeader>
-              <DialogTitle>Create a role</DialogTitle>
+              <DialogTitle>역할 만들기</DialogTitle>
               <DialogDescription>
-                Roles bundle a set of permissions you can assign to members.
+                여러 권한을 역할로 구성해 팀원에게 부여할 수 있습니다.
               </DialogDescription>
             </DialogHeader>
             <div className="grid gap-4 py-4">
               <div className="space-y-2">
-                <Label htmlFor="role-name">Name</Label>
+                <Label htmlFor="role-name">이름</Label>
                 <Input
                   id="role-name"
                   name="name"
-                  placeholder="e.g. Support Agent"
+                  placeholder="예시. 고객 지원 담당자"
                   required
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="role-description">Description</Label>
+                <Label htmlFor="role-description">설명</Label>
                 <Textarea
                   id="role-description"
                   name="description"
                   rows={3}
-                  placeholder="What can members with this role do?"
+                  placeholder="이 역할로 수행할 수 있는 작업을 입력하세요."
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="role-base">Base role</Label>
+                <Label htmlFor="role-base">기준 역할</Label>
                 <Select name="base" defaultValue="member">
                   <SelectTrigger id="role-base" className="w-full">
-                    <SelectValue placeholder="Copy permissions from…" />
+                    <SelectValue placeholder="권한을 복사할 역할 선택…" />
                   </SelectTrigger>
                   <SelectContent>
                     {initialRoles.map((r) => (
                       <SelectItem key={r.id} value={r.id}>
-                        {r.name}
+                        {r.system ? koreanLabel(r.name) : r.name}
                       </SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
                 <p className="text-xs text-muted-foreground">
-                  Permissions are copied from this role and can be edited after.
+                  선택한 역할의 권한을 복사한 후 수정할 수 있습니다.
                 </p>
               </div>
             </div>
             <DialogFooter>
               <DialogClose asChild>
                 <Button type="button" variant="outline">
-                  Cancel
+                  취소
                 </Button>
               </DialogClose>
               <Button type="submit">
-                <IconPlus className="size-4" /> Create role
+                <IconPlus className="size-4" /> 역할 만들기
               </Button>
             </DialogFooter>
           </form>
@@ -713,7 +712,7 @@ export default function RolesPage() {
         open={!!deleteId}
         onOpenChange={() => setDeleteId(null)}
         name={deleting?.name ?? "role"}
-        description={`This will permanently remove the ${deleting?.name ?? ""} role. Members will need to be reassigned. This action cannot be undone.`}
+        description={`${deleting ? (deleting.system ? koreanLabel(deleting.name) : deleting.name) : "선택한"} 역할을 영구적으로 삭제합니다. 구성원에게 다른 역할을 배정해야 합니다. 삭제는 되돌릴 수 없습니다.`}
         onConfirm={() => {
           setRoles((prev) => prev.filter((r) => r.id !== deleteId));
           if (activeRole === deleteId) setActiveRole("admin");

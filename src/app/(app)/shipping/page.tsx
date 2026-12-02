@@ -1,5 +1,7 @@
 "use client";
 
+import { commerceLabel } from "@/app/(app)/orders/commerce-labels";
+
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import {
@@ -117,14 +119,14 @@ const zones = [
     icon: IconTruck,
     color: "text-emerald-600 dark:text-emerald-400",
     tint: "bg-emerald-500/10",
-    description: "Contiguous US ground shipping",
-    estimate: "2–5 business days",
+    description: "미국 본토 육상 배송",
+    estimate: "영업일 기준 2~5일",
     carriers: "USPS · UPS Ground",
     range: "$4.99 – $12.99",
     rates: [
-      { label: "Standard", price: "$4.99" },
-      { label: "Priority", price: "$8.99" },
-      { label: "Free over $75", price: "$0.00" },
+      { label: "표준 배송", price: "$4.99" },
+      { label: "우선 배송", price: "$8.99" },
+      { label: "$75 이상 무료", price: "$0.00" },
     ],
   },
   {
@@ -132,14 +134,14 @@ const zones = [
     icon: IconWorld,
     color: "text-blue-600 dark:text-blue-400",
     tint: "bg-blue-500/10",
-    description: "Worldwide delivery with tracking",
-    estimate: "7–21 business days",
+    description: "배송 조회가 가능한 전 세계 배송",
+    estimate: "영업일 기준 7~21일",
     carriers: "DHL · FedEx International",
     range: "$18.00 – $60.00",
     rates: [
-      { label: "Economy", price: "$18.00" },
-      { label: "Tracked", price: "$34.00" },
-      { label: "Priority", price: "$60.00" },
+      { label: "일반 배송", price: "$18.00" },
+      { label: "배송 조회 가능", price: "$34.00" },
+      { label: "우선 배송", price: "$60.00" },
     ],
   },
   {
@@ -147,14 +149,14 @@ const zones = [
     icon: IconBolt,
     color: "text-violet-600 dark:text-violet-400",
     tint: "bg-violet-500/10",
-    description: "Overnight and 2-day guaranteed",
-    estimate: "1–2 business days",
+    description: "익일 또는 2일 이내 배송 보장",
+    estimate: "영업일 기준 1~2일",
     carriers: "FedEx · UPS Air",
     range: "$24.99 – $45.00",
     rates: [
-      { label: "2-Day", price: "$24.99" },
-      { label: "Overnight", price: "$39.00" },
-      { label: "Priority AM", price: "$45.00" },
+      { label: "2일 배송", price: "$24.99" },
+      { label: "익일 배송", price: "$39.00" },
+      { label: "오전 우선 배송", price: "$45.00" },
     ],
   },
 ];
@@ -189,7 +191,7 @@ function Tile({
 }
 
 function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-US", {
+  return new Date(iso).toLocaleDateString("ko-KR", {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -213,50 +215,50 @@ export default function ShippingPage() {
     setRows((prev) =>
       prev.map((s) => (s.id === id ? { ...s, status: "Delivered" } : s))
     );
-    toast.success("Marked as delivered", {
-      description: "The customer has been notified.",
+    toast.success("배송 완료로 처리했습니다", {
+      description: "고객에게 알림을 보냈습니다.",
     });
   }
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Shipping"
-        description="Track fulfilment, carriers and delivery across your orders."
+        title="배송"
+        description="주문별 출고 상태, 배송사 및 배송 현황을 확인하세요."
       />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Tile
-          label="To fulfil"
+          label="출고 대기"
           value={stats.toFulfil.toLocaleString()}
-          hint="Awaiting a shipment"
+          hint="아직 발송되지 않은 주문"
           icon={IconPackage}
         />
         <Tile
-          label="In transit"
+          label="배송 중"
           value={stats.inTransit.toLocaleString()}
-          hint="On the way to customers"
+          hint="고객에게 배송 중인 주문"
           icon={IconTruckDelivery}
         />
         <Tile
-          label="Delivered"
+          label="배송 완료"
           value={stats.delivered.toLocaleString()}
-          hint="Completed this week"
+          hint="이번 주 배송 완료"
           icon={IconMapPinCheck}
         />
         <Tile
-          label="Returns"
+          label="반품"
           value={stats.returns.toLocaleString()}
-          hint="Sent back by customers"
+          hint="고객이 반품한 주문"
           icon={IconTruckReturn}
         />
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>Shipments</CardTitle>
+          <CardTitle>배송 목록</CardTitle>
           <CardDescription>
-            Every parcel in flight, with carrier and tracking detail.
+            배송 중인 상품의 배송사와 운송장 정보를 확인하세요.
           </CardDescription>
         </CardHeader>
         <CardContent className="px-0">
@@ -264,12 +266,12 @@ export default function ShippingPage() {
             <Table className="min-w-[880px]">
               <TableHeader>
                 <TableRow>
-                  <TableHead className="pl-6">Order</TableHead>
-                  <TableHead>Customer</TableHead>
-                  <TableHead>Carrier</TableHead>
-                  <TableHead>Tracking</TableHead>
-                  <TableHead>Ship date</TableHead>
-                  <TableHead>Status</TableHead>
+                  <TableHead className="pl-6">주문</TableHead>
+                  <TableHead>고객</TableHead>
+                  <TableHead>배송사</TableHead>
+                  <TableHead>운송장 번호</TableHead>
+                  <TableHead>발송일</TableHead>
+                  <TableHead>상태</TableHead>
                   <TableHead className="w-10 pr-6" />
                 </TableRow>
               </TableHeader>
@@ -299,7 +301,7 @@ export default function ShippingPage() {
                     </TableCell>
                     <TableCell>
                       <Badge variant="secondary" className={statusStyles[s.status]}>
-                        {s.status}
+                        {commerceLabel(s.status)}
                       </Badge>
                     </TableCell>
                     <TableCell className="pr-6">
@@ -307,34 +309,34 @@ export default function ShippingPage() {
                         <DropdownMenuTrigger asChild>
                           <Button variant="ghost" size="icon" className="size-8">
                             <IconDotsVertical className="size-4" />
-                            <span className="sr-only">Actions</span>
+                            <span className="sr-only">작업</span>
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
                           <DropdownMenuItem
                             onSelect={() =>
-                              toast("Opening tracking", {
+                              toast("배송 조회를 엽니다", {
                                 description: `${s.carrier} · ${s.tracking}`,
                               })
                             }
                           >
-                            <IconTruckDelivery className="size-4" /> Track
+                            <IconTruckDelivery className="size-4" /> 조회
                           </DropdownMenuItem>
                           <DropdownMenuItem
                             onSelect={() =>
-                              toast.success("Label sent to printer", {
-                                description: `Shipping label for ${s.order}.`,
+                              toast.success("운송장을 프린터로 보냈습니다", {
+                                description: `${s.order} 주문의 운송장입니다.`,
                               })
                             }
                           >
-                            <IconPrinter className="size-4" /> Print label
+                            <IconPrinter className="size-4" /> 운송장 인쇄
                           </DropdownMenuItem>
                           <DropdownMenuSeparator />
                           <DropdownMenuItem
                             disabled={s.status === "Delivered"}
                             onSelect={() => markDelivered(s.id)}
                           >
-                            <IconMapPinCheck className="size-4" /> Mark delivered
+                            <IconMapPinCheck className="size-4" /> 배송 완료 처리
                           </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
@@ -350,10 +352,10 @@ export default function ShippingPage() {
       <div>
         <div className="mb-4 space-y-1">
           <h2 className="text-lg font-semibold tracking-tight">
-            Shipping zones &amp; rates
+            배송 지역 및 요금
           </h2>
           <p className="text-sm text-muted-foreground">
-            Delivery options and pricing offered at checkout.
+            결제 시 제공되는 배송 방법과 요금입니다.
           </p>
         </div>
         <div className="grid gap-4 lg:grid-cols-3">
@@ -367,7 +369,7 @@ export default function ShippingPage() {
                     <z.icon className="size-5" />
                   </span>
                   <div>
-                    <CardTitle className="text-base">{z.name}</CardTitle>
+                    <CardTitle className="text-base">{commerceLabel(z.name)}</CardTitle>
                     <CardDescription>{z.description}</CardDescription>
                   </div>
                 </div>

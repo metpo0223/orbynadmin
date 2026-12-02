@@ -1,5 +1,6 @@
 "use client";
 
+import { koreanLabel } from "@/app/(app)/dashboard/labels";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -82,15 +83,15 @@ const PROJECT_STATUSES: ProjectStatus[] = [
 ];
 
 const FILTERS: Array<{ value: string; label: string }> = [
-  { value: "all", label: "All" },
-  { value: "On Track", label: "On Track" },
-  { value: "At Risk", label: "At Risk" },
-  { value: "Delayed", label: "Delayed" },
-  { value: "Completed", label: "Completed" },
+  { value: "all", label: "전체" },
+  { value: "On Track", label: "순조로움" },
+  { value: "At Risk", label: "주의 필요" },
+  { value: "Delayed", label: "지연" },
+  { value: "Completed", label: "완료" },
 ];
 
 function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-US", {
+  return new Date(iso).toLocaleDateString("ko-KR", {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -132,7 +133,7 @@ function AvatarStack({
           </TooltipTrigger>
           <TooltipContent>
             {m.name}
-            {i === 0 ? " · Lead" : ` · ${m.role}`}
+            {i === 0 ? " · 책임자" : ` · ${m.role}`}
           </TooltipContent>
         </Tooltip>
       ))}
@@ -160,7 +161,7 @@ function StatusBadge({ status }: { status: ProjectStatus }) {
   return (
     <Badge variant="secondary" className="gap-1.5 font-medium">
       <span className={`size-1.5 rounded-full ${STATUS_DOT[status]}`} />
-      {status}
+      {koreanLabel(status)}
     </Badge>
   );
 }
@@ -194,17 +195,17 @@ function ProjectMenu({
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-40">
         <DropdownMenuItem onSelect={() => router.push(`/projects/${project.id}`)}>
-          <IconExternalLink className="size-4" /> Open
+          <IconExternalLink className="size-4" /> 열기
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={() => onDuplicate(project)}>
-          <IconCopy className="size-4" /> Duplicate
+          <IconCopy className="size-4" /> 복제
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
           variant="destructive"
           onSelect={() => onDelete(project)}
         >
-          <IconTrash className="size-4" /> Delete
+          <IconTrash className="size-4" /> 삭제
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -238,7 +239,7 @@ function ProjectCard({
                   <span className="rounded bg-muted px-1.5 py-0.5 font-mono">
                     {project.key}
                   </span>
-                  <span>{project.category}</span>
+                  <span>{koreanLabel(project.category)}</span>
                 </div>
               </div>
             </div>
@@ -258,7 +259,7 @@ function ProjectCard({
 
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-xs">
-              <span className="text-muted-foreground">Progress</span>
+              <span className="text-muted-foreground">진행률</span>
               <span className="font-medium tabular-nums">
                 {project.progress}%
               </span>
@@ -272,7 +273,7 @@ function ProjectCard({
               <span className="tabular-nums">
                 {project.taskCounts.done}/{project.taskCounts.total}
               </span>{" "}
-              tasks
+              개 작업
             </span>
             <span className="flex items-center gap-1.5">
               <IconCalendarDue className="size-4" />
@@ -283,7 +284,7 @@ function ProjectCard({
         <div className="flex items-center justify-between border-t px-5 py-3">
           <AvatarStack members={project.members} lead={project.lead} />
           <span className="flex items-center gap-1 text-xs font-medium text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100">
-            Open <IconArrowUpRight className="size-3.5" />
+            열기 <IconArrowUpRight className="size-3.5" />
           </span>
         </div>
       </Card>
@@ -314,13 +315,13 @@ function ProjectRow({
             {project.name}
           </p>
           <p className="truncate text-xs text-muted-foreground">
-            <span className="font-mono">{project.key}</span> · {project.category}
+            <span className="font-mono">{project.key}</span> · {koreanLabel(project.category)}
           </p>
         </div>
       </div>
       <div className="flex items-center gap-2 sm:w-28">
         <span className={`size-2 rounded-full ${STATUS_DOT[project.status]}`} />
-        <span className="text-sm text-muted-foreground">{project.status}</span>
+        <span className="text-sm text-muted-foreground">{koreanLabel(project.status)}</span>
       </div>
       <div className="flex items-center gap-2 sm:w-44">
         <NeutralProgress value={project.progress} />
@@ -394,7 +395,7 @@ function AddProjectDialog({
   function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!name.trim()) {
-      toast.error("Project name is required");
+      toast.error("프로젝트 이름을 입력하세요");
       return;
     }
     const derivedKey =
@@ -412,7 +413,7 @@ function AddProjectDialog({
       status,
       leadId,
       description:
-        description.trim() || "No description yet — add one from settings.",
+        description.trim() || "아직 설명이 없습니다. 설정에서 추가하세요.",
     });
     onOpenChange(false);
   }
@@ -422,26 +423,26 @@ function AddProjectDialog({
       <DialogContent className="sm:max-w-lg">
         <form onSubmit={submit}>
           <DialogHeader>
-            <DialogTitle>New project</DialogTitle>
+            <DialogTitle>새 프로젝트</DialogTitle>
             <DialogDescription>
-              Spin up a new initiative. You can refine the details later.
+              새 프로젝트를 만들고 세부 정보는 나중에 수정할 수 있습니다.
             </DialogDescription>
           </DialogHeader>
 
           <div className="grid gap-4 py-4">
             <div className="grid gap-4 sm:grid-cols-[1fr_140px]">
               <div className="grid gap-2">
-                <Label htmlFor="project-name">Name</Label>
+                <Label htmlFor="project-name">이름</Label>
                 <Input
                   id="project-name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="e.g. Mobile App Revamp"
+                  placeholder="예시. 모바일 앱 개편"
                   autoFocus
                 />
               </div>
               <div className="grid gap-2">
-                <Label htmlFor="project-key">Key</Label>
+                <Label htmlFor="project-key">프로젝트 키</Label>
                 <Input
                   id="project-key"
                   value={key}
@@ -454,7 +455,7 @@ function AddProjectDialog({
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="grid gap-2">
-                <Label htmlFor="project-category">Category</Label>
+                <Label htmlFor="project-category">카테고리</Label>
                 <Select value={category} onValueChange={setCategory}>
                   <SelectTrigger id="project-category">
                     <SelectValue />
@@ -462,14 +463,14 @@ function AddProjectDialog({
                   <SelectContent>
                     {CATEGORIES.map((c) => (
                       <SelectItem key={c} value={c}>
-                        {c}
+                        {koreanLabel(c)}
                       </SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
               </div>
               <div className="grid gap-2">
-                <Label htmlFor="project-status">Status</Label>
+                <Label htmlFor="project-status">상태</Label>
                 <Select
                   value={status}
                   onValueChange={(v) => setStatus(v as ProjectStatus)}
@@ -480,7 +481,7 @@ function AddProjectDialog({
                   <SelectContent>
                     {PROJECT_STATUSES.map((s) => (
                       <SelectItem key={s} value={s}>
-                        {s}
+                        {koreanLabel(s)}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -489,7 +490,7 @@ function AddProjectDialog({
             </div>
 
             <div className="grid gap-2">
-              <Label htmlFor="project-lead">Lead</Label>
+              <Label htmlFor="project-lead">담당자</Label>
               <Select value={leadId} onValueChange={setLeadId}>
                 <SelectTrigger id="project-lead">
                   <SelectValue />
@@ -505,12 +506,12 @@ function AddProjectDialog({
             </div>
 
             <div className="grid gap-2">
-              <Label htmlFor="project-description">Description</Label>
+              <Label htmlFor="project-description">설명</Label>
               <Textarea
                 id="project-description"
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder="What is this project about?"
+                placeholder="프로젝트의 목적을 입력하세요."
                 rows={3}
               />
             </div>
@@ -522,9 +523,9 @@ function AddProjectDialog({
               variant="outline"
               onClick={() => onOpenChange(false)}
             >
-              Cancel
+              취소
             </Button>
-            <Button type="submit">Create project</Button>
+            <Button type="submit">프로젝트 만들기</Button>
           </DialogFooter>
         </form>
       </DialogContent>
@@ -562,7 +563,7 @@ export default function ProjectsPage() {
       milestones: [],
     };
     setItems((prev) => [project, ...prev]);
-    toast.success("Project created", {
+    toast.success("프로젝트를 만들었습니다", {
       description: `${project.key} · ${project.name}`,
     });
   }
@@ -571,10 +572,10 @@ export default function ProjectsPage() {
     const copy: Project = {
       ...project,
       id: `PRJ-${idRef.current++}`,
-      name: `${project.name} (copy)`,
+      name: `${project.name} (복제본)`,
     };
     setItems((prev) => [copy, ...prev]);
-    toast.success("Project duplicated", { description: copy.name });
+    toast.success("프로젝트를 복제했습니다", { description: copy.name });
   }
 
   const counts = useMemo(() => {
@@ -601,32 +602,32 @@ export default function ProjectsPage() {
       items.length === 0 ? 0 : Math.round((healthy / items.length) * 100);
     return [
       {
-        label: "Active projects",
+        label: "진행 중인 프로젝트",
         value: String(active),
         change: 12.5,
         trend: "up",
-        hint: "2 launching this quarter",
+        hint: "이번 분기에 2개 시작 예정",
       },
       {
-        label: "Tasks completed",
+        label: "완료한 작업",
         value: String(tasksThisWeek),
         change: 8.4,
         trend: "up",
-        hint: "this week",
+        hint: "이번 주",
       },
       {
-        label: "Team members",
+        label: "팀원",
         value: String(memberIds.size),
         change: 4.2,
         trend: "up",
-        hint: "across all projects",
+        hint: "전체 프로젝트",
       },
       {
-        label: "On track",
+        label: "순조로움",
         value: `${onTrack}%`,
         change: 3.1,
         trend: "up",
-        hint: "of all projects",
+        hint: "전체 프로젝트 대비",
       },
     ];
   }, [items]);
@@ -640,22 +641,22 @@ export default function ProjectsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Projects"
-        description="Track delivery across every initiative your teams are shipping."
+        title="프로젝트"
+        description="팀에서 진행하는 모든 프로젝트의 현황을 확인하세요."
       >
         <Button
           variant="outline"
           size="sm"
           onClick={() =>
-            toast("Templates", {
-              description: "Browse starter templates for a new project.",
+            toast("템플릿", {
+              description: "새 프로젝트에 사용할 템플릿을 둘러보세요.",
             })
           }
         >
-          <IconFolders className="size-4" /> Templates
+          <IconFolders className="size-4" /> 템플릿
         </Button>
         <Button size="sm" onClick={() => setAddOpen(true)}>
-          <IconPlus className="size-4" /> New project
+          <IconPlus className="size-4" /> 새 프로젝트
         </Button>
       </PageHeader>
 
@@ -687,7 +688,7 @@ export default function ProjectsPage() {
             size="icon"
             className="size-7"
             onClick={() => setView("grid")}
-            aria-label="Grid view"
+            aria-label="카드 보기"
           >
             <IconLayoutGrid className="size-4" />
           </Button>
@@ -696,7 +697,7 @@ export default function ProjectsPage() {
             size="icon"
             className="size-7"
             onClick={() => setView("list")}
-            aria-label="List view"
+            aria-label="목록 보기"
           >
             <IconLayoutList className="size-4" />
           </Button>
@@ -707,7 +708,7 @@ export default function ProjectsPage() {
         <Card>
           <CardContent className="flex flex-col items-center gap-2 py-16 text-center text-muted-foreground">
             <IconFolders className="size-8 opacity-50" />
-            <p className="text-sm">No projects in this view.</p>
+            <p className="text-sm">표시할 프로젝트가 없습니다.</p>
           </CardContent>
         </Card>
       ) : view === "grid" ? (
@@ -724,12 +725,12 @@ export default function ProjectsPage() {
       ) : (
         <Card className="overflow-hidden py-0">
           <div className="hidden items-center gap-3 border-b bg-muted/40 px-5 py-2.5 text-xs font-medium text-muted-foreground sm:flex">
-            <span className="flex-1">Project</span>
-            <span className="w-28">Status</span>
-            <span className="w-44">Progress</span>
-            <span className="w-20">Tasks</span>
-            <span className="w-28">Due</span>
-            <span className="w-28 text-right">Team</span>
+            <span className="flex-1">프로젝트</span>
+            <span className="w-28">상태</span>
+            <span className="w-44">진행률</span>
+            <span className="w-20">작업</span>
+            <span className="w-28">마감일</span>
+            <span className="w-28 text-right">팀</span>
           </div>
           <div className="divide-y">
             {filtered.map((p) => (

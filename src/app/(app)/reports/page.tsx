@@ -1,5 +1,6 @@
 "use client";
 
+import { koreanLabel } from "@/app/(app)/dashboard/labels";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import {
@@ -78,8 +79,8 @@ const RANGES = [
 ];
 
 const barConfig = {
-  revenue: { label: "Revenue", color: "var(--chart-1)" },
-  profit: { label: "Profit", color: "var(--chart-2)" },
+  revenue: { label: "매출", color: "var(--chart-1)" },
+  profit: { label: "이익", color: "var(--chart-2)" },
 } satisfies ChartConfig;
 
 const totalRevenue = revenueByMonth.reduce((a, b) => a + b.revenue, 0);
@@ -92,72 +93,72 @@ const totalRefunds = revenueByMonth.reduce(
 
 const kpis: StatCardType[] = [
   {
-    label: "Total revenue",
+    label: "총매출",
     value: `$${totalRevenue.toLocaleString()}`,
     change: 14.2,
     trend: "up",
-    hint: "vs. previous period",
+    hint: "이전 기간 대비",
   },
   {
-    label: "Orders",
+    label: "주문",
     value: totalOrders.toLocaleString(),
     change: 9.4,
     trend: "up",
-    hint: "vs. previous period",
+    hint: "이전 기간 대비",
   },
   {
-    label: "Net profit",
+    label: "순이익",
     value: `$${totalProfit.toLocaleString()}`,
     change: 11.8,
     trend: "up",
-    hint: "vs. previous period",
+    hint: "이전 기간 대비",
   },
   {
-    label: "Refund rate",
+    label: "환불률",
     value: "2.8%",
     change: 0.5,
     trend: "down",
-    hint: "vs. previous period",
+    hint: "이전 기간 대비",
   },
 ];
 
 const savedReports = [
   {
     id: "R-01",
-    name: "Monthly revenue summary",
-    description: "Revenue, orders and profit broken down by month",
+    name: "월별 매출 요약",
+    description: "월별 매출, 주문 및 이익",
     icon: IconReportAnalytics,
     cadence: "Monthly",
     updated: "Jul 1, 2026",
   },
   {
     id: "R-02",
-    name: "Customer cohort retention",
-    description: "Retention curves by signup cohort",
+    name: "가입 시기별 고객 유지율",
+    description: "가입 시기별 유지율 추이",
     icon: IconUsers,
     cadence: "Weekly",
     updated: "Jul 14, 2026",
   },
   {
     id: "R-03",
-    name: "Refunds & disputes",
-    description: "Refund volume, reasons and chargebacks",
+    name: "환불 및 분쟁",
+    description: "환불 규모, 사유 및 지불 거절 내역",
     icon: IconReceipt2,
     cadence: "Weekly",
     updated: "Jul 12, 2026",
   },
   {
     id: "R-04",
-    name: "Top products by margin",
-    description: "Best sellers ranked by contribution profit",
+    name: "이익률 상위 상품",
+    description: "공헌이익 기준 판매 상위 상품",
     icon: IconPackage,
     cadence: "On demand",
     updated: "Jun 28, 2026",
   },
   {
     id: "R-05",
-    name: "Traffic & conversion",
-    description: "Sessions through the signup funnel",
+    name: "방문 및 전환",
+    description: "가입 단계별 세션 수",
     icon: IconChartBar,
     cadence: "Daily",
     updated: "Jul 16, 2026",
@@ -202,21 +203,21 @@ export default function ReportsPage() {
   );
 
   function handleExport(format: "CSV" | "PDF") {
-    toast.success(`Exported to ${format}`, {
-      description: `Report for “${range}” is downloading.`,
+    toast.success(`${format}로 내보냈습니다`, {
+      description: `“${koreanLabel(range)}” 보고서를 다운로드하고 있습니다.`,
     });
   }
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Reports"
-        description="Build, schedule and export reports across your business."
+        title="보고서"
+        description="비즈니스 보고서를 만들고, 실행을 예약하거나 내보내세요."
       >
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline" size="sm">
-              <IconCalendar className="size-4" /> {range}
+              <IconCalendar className="size-4" /> {koreanLabel(range)}
               <IconChevronDown className="size-4 opacity-60" />
             </Button>
           </DropdownMenuTrigger>
@@ -225,12 +226,12 @@ export default function ReportsPage() {
               value={range}
               onValueChange={(v) => {
                 setRange(v);
-                toast.success("Date range updated", { description: v });
+                toast.success("기간을 변경했습니다", { description: koreanLabel(v) });
               }}
             >
               {RANGES.map((r) => (
                 <DropdownMenuRadioItem key={r} value={r}>
-                  {r}
+                  {koreanLabel(r)}
                 </DropdownMenuRadioItem>
               ))}
             </DropdownMenuRadioGroup>
@@ -239,16 +240,16 @@ export default function ReportsPage() {
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button size="sm">
-              <IconDownload className="size-4" /> Export
+              <IconDownload className="size-4" /> 내보내기
               <IconChevronDown className="size-4 opacity-60" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuItem onSelect={() => handleExport("CSV")}>
-              <IconFileTypeCsv className="size-4" /> Export as CSV
+              <IconFileTypeCsv className="size-4" /> CSV로 내보내기
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={() => handleExport("PDF")}>
-              <IconFileTypePdf className="size-4" /> Export as PDF
+              <IconFileTypePdf className="size-4" /> PDF로 내보내기
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -263,9 +264,9 @@ export default function ReportsPage() {
       <div className="grid gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle>Revenue vs. profit</CardTitle>
+            <CardTitle>매출과 이익 비교</CardTitle>
             <CardDescription>
-              Monthly gross revenue and net profit for {range.toLowerCase()}
+              {koreanLabel(range)}의 월별 총매출과 순이익
             </CardDescription>
             <CardAction>
               <Badge
@@ -309,8 +310,8 @@ export default function ReportsPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Revenue by source</CardTitle>
-            <CardDescription>Attributed channel mix</CardDescription>
+            <CardTitle>유입 경로별 매출</CardTitle>
+            <CardDescription>채널별 매출 기여도</CardDescription>
           </CardHeader>
           <CardContent>
             <TrafficDonutChart />
@@ -336,21 +337,21 @@ export default function ReportsPage() {
         {/* Saved reports */}
         <Card className="lg:col-span-1">
           <CardHeader>
-            <CardTitle className="text-base">Saved reports</CardTitle>
-            <CardDescription>Pinned and scheduled reports</CardDescription>
+            <CardTitle className="text-base">저장된 보고서</CardTitle>
+            <CardDescription>고정되거나 예약된 보고서</CardDescription>
             <CardAction>
               <Button
                 variant="ghost"
                 size="icon"
                 className="size-8"
                 onClick={() =>
-                  toast.success("New report", {
-                    description: "Starting from a blank template.",
+                  toast.success("새 보고서", {
+                    description: "빈 템플릿으로 시작합니다.",
                   })
                 }
               >
                 <IconStar className="size-4" />
-                <span className="sr-only">Create report</span>
+                <span className="sr-only">보고서 만들기</span>
               </Button>
             </CardAction>
           </CardHeader>
@@ -374,43 +375,43 @@ export default function ReportsPage() {
                     variant="secondary"
                     className={cadenceStyles[r.cadence]}
                   >
-                    {r.cadence}
+                    {koreanLabel(r.cadence)}
                   </Badge>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <Button variant="ghost" size="icon" className="size-8">
                         <IconDotsVertical className="size-4" />
-                        <span className="sr-only">{r.name} options</span>
+                        <span className="sr-only">{r.name} 옵션</span>
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
                       <DropdownMenuItem
                         onSelect={() =>
-                          toast.success("Running report", {
-                            description: `${r.name} · ${range}`,
+                          toast.success("보고서를 실행하고 있습니다", {
+                            description: `${r.name} · ${koreanLabel(range)}`,
                           })
                         }
                       >
-                        <IconPlayerPlay className="size-4" /> Run now
+                        <IconPlayerPlay className="size-4" /> 지금 실행
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         onSelect={() =>
-                          toast.success("Exported to CSV", {
+                          toast.success("CSV로 내보냈습니다", {
                             description: r.name,
                           })
                         }
                       >
-                        <IconDownload className="size-4" /> Download
+                        <IconDownload className="size-4" /> 다운로드
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem
                         onSelect={() =>
-                          toast.success("Share link copied", {
+                          toast.success("공유 링크를 복사했습니다", {
                             description: r.name,
                           })
                         }
                       >
-                        <IconShare className="size-4" /> Share
+                        <IconShare className="size-4" /> 공유
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -423,9 +424,9 @@ export default function ReportsPage() {
         {/* Detailed monthly breakdown */}
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle className="text-base">Monthly breakdown</CardTitle>
+            <CardTitle className="text-base">월별 내역</CardTitle>
             <CardDescription>
-              Revenue, orders, refunds and profit per month
+              월별 매출, 주문, 환불 및 이익
             </CardDescription>
           </CardHeader>
           <CardContent className="px-0">
@@ -433,12 +434,12 @@ export default function ReportsPage() {
               <Table className="min-w-[640px]">
                 <TableHeader>
                   <TableRow>
-                    <TableHead className="pl-6">Month</TableHead>
-                    <TableHead className="text-right">Revenue</TableHead>
-                    <TableHead className="text-right">Orders</TableHead>
-                    <TableHead className="text-right">Refunds</TableHead>
-                    <TableHead className="text-right">Profit</TableHead>
-                    <TableHead className="pr-6 text-right">Margin</TableHead>
+                    <TableHead className="pl-6">월</TableHead>
+                    <TableHead className="text-right">매출</TableHead>
+                    <TableHead className="text-right">주문</TableHead>
+                    <TableHead className="text-right">환불</TableHead>
+                    <TableHead className="text-right">이익</TableHead>
+                    <TableHead className="pr-6 text-right">이익률</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -463,7 +464,7 @@ export default function ReportsPage() {
                     </TableRow>
                   ))}
                   <TableRow className="border-t-2 bg-muted/40 font-medium hover:bg-muted/40">
-                    <TableCell className="pl-6">Total</TableCell>
+                    <TableCell className="pl-6">합계</TableCell>
                     <TableCell className="text-right tabular-nums">
                       ${totals.revenue.toLocaleString()}
                     </TableCell>

@@ -34,55 +34,55 @@ const states: EmptyStateDef[] = [
   {
     icon: IconSearch,
     tint: "bg-slate-500/10 text-slate-600 dark:text-slate-400",
-    title: "No results found",
+    title: "검색 결과가 없습니다",
     description:
-      "We couldn't find anything matching “quarterly-forecast”. Try a different term or clear your filters.",
-    primary: { label: "Clear search", icon: IconRefresh },
-    secondary: { label: "Browse all" },
+      "‘quarterly-forecast’와 일치하는 결과를 찾지 못했습니다. 다른 검색어를 입력하거나 필터를 초기화하세요.",
+    primary: { label: "검색어 지우기", icon: IconRefresh },
+    secondary: { label: "전체 보기" },
   },
   {
     icon: IconFolderPlus,
     tint: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
-    title: "No projects yet",
+    title: "프로젝트가 없습니다",
     description:
-      "Projects keep your tasks, files and milestones together. Create your first one to get started.",
-    primary: { label: "New project", icon: IconPlus },
-    secondary: { label: "Import" },
+      "프로젝트에서 작업, 파일, 마일스톤을 함께 관리할 수 있습니다. 첫 프로젝트를 만들어 보세요.",
+    primary: { label: "새 프로젝트", icon: IconPlus },
+    secondary: { label: "가져오기" },
   },
   {
     icon: IconInbox,
     tint: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
-    title: "Inbox zero",
+    title: "받은편지함이 비어 있습니다",
     description:
-      "You're all caught up — there are no messages that need your attention right now. Nice work.",
-    primary: { label: "Compose", icon: IconMessageCircle },
-    secondary: { label: "View archive" },
+      "지금 확인할 새 메시지가 없습니다.",
+    primary: { label: "메시지 쓰기", icon: IconMessageCircle },
+    secondary: { label: "보관함 보기" },
   },
   {
     icon: IconBellOff,
     tint: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
-    title: "No notifications",
+    title: "알림이 없습니다",
     description:
-      "When something needs your attention — mentions, assignments or deploys — it'll show up here.",
-    primary: { label: "Notification settings", icon: IconSettings },
+      "멘션, 작업 배정, 배포 등 확인이 필요한 알림이 여기에 표시됩니다.",
+    primary: { label: "알림 설정", icon: IconSettings },
   },
   {
     icon: IconServerOff,
     tint: "bg-rose-500/10 text-rose-600 dark:text-rose-400",
-    title: "Something went wrong",
+    title: "문제가 발생했습니다",
     description:
-      "We couldn't load this data. This is usually temporary — try again in a moment.",
-    primary: { label: "Try again", icon: IconRefresh },
-    secondary: { label: "Contact support", icon: IconLifebuoy },
+      "데이터를 불러오지 못했습니다. 잠시 후 다시 시도하세요.",
+    primary: { label: "다시 시도", icon: IconRefresh },
+    secondary: { label: "지원팀에 문의", icon: IconLifebuoy },
   },
   {
     icon: IconPlugConnected,
     tint: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
-    title: "No integrations connected",
+    title: "연동된 도구가 없습니다",
     description:
-      "Connect your favorite tools to sync data automatically and keep everything in one place.",
-    primary: { label: "Browse integrations", icon: IconArrowRight },
-    secondary: { label: "Learn more" },
+      "사용 중인 도구를 연결해 데이터를 자동으로 동기화하고 한곳에서 관리하세요.",
+    primary: { label: "연동 둘러보기", icon: IconArrowRight },
+    secondary: { label: "자세히 보기" },
   },
 ];
 
@@ -105,7 +105,7 @@ function EmptyState({
   secondary,
 }: EmptyStateDef) {
   const fire = (label: string) => () =>
-    toast(label, { description: "Demo action — wired for preview." });
+    toast(label, { description: "데모에서 미리 볼 수 있는 동작입니다." });
 
   return (
     <Card className="h-full">

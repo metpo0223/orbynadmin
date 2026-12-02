@@ -34,8 +34,8 @@ function Command({
 }
 
 function CommandDialog({
-  title = "Command Palette",
-  description = "Search for a command to run...",
+  title = "메뉴 검색",
+  description = "이동할 메뉴를 검색하세요.",
   children,
   className,
   showCloseButton = false,
@@ -59,7 +59,7 @@ function CommandDialog({
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
-        <Command className="**:data-[slot=command-input-wrapper]:h-12">
+        <Command label={title} className="**:data-[slot=command-input-wrapper]:h-12">
           {children}
         </Command>
       </DialogContent>
@@ -96,6 +96,7 @@ function CommandList({
 }: React.ComponentProps<typeof CommandPrimitive.List>) {
   return (
     <CommandPrimitive.List
+      label="검색 결과"
       data-slot="command-list"
       className={cn(
         "no-scrollbar max-h-72 scroll-py-1 overflow-x-hidden overflow-y-auto outline-none",

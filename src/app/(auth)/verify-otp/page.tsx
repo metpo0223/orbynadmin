@@ -62,12 +62,11 @@ export default function VerifyOtpPage() {
           <IconShieldLock className="size-5" />
         </div>
         <h1 className="text-2xl font-semibold tracking-tight">
-          Two-factor verification
+          2단계 인증
         </h1>
         <p className="text-sm text-muted-foreground">
-          We sent a 6-digit code to{" "}
-          <span className="font-medium text-foreground">alex@orbynadmin.com</span>. Enter
-          it below to continue.
+          <span className="font-medium text-foreground">alex@orbynadmin.com</span>에 6자리 인증 코드를 보냈습니다.
+          계속하려면 아래에 코드를 입력하세요.
         </p>
       </div>
 
@@ -102,12 +101,12 @@ export default function VerifyOtpPage() {
         </div>
 
         <Button type="submit" className="w-full" disabled={!complete}>
-          Verify
+          인증하기
         </Button>
       </form>
 
       <p className="text-center text-sm text-muted-foreground">
-        Didn&apos;t get a code?{" "}
+        코드를 받지 못하셨나요?{" "}
         <button
           type="button"
           className="font-medium text-foreground hover:underline"
@@ -116,7 +115,7 @@ export default function VerifyOtpPage() {
             inputs.current[0]?.focus();
           }}
         >
-          Resend
+          다시 보내기
         </button>
       </p>
 
@@ -124,7 +123,7 @@ export default function VerifyOtpPage() {
         href="/login"
         className="flex items-center justify-center gap-2 text-sm text-muted-foreground hover:text-foreground"
       >
-        <IconArrowLeft className="size-4" /> Back to sign in
+        <IconArrowLeft className="size-4" /> 로그인으로 돌아가기
       </Link>
     </div>
   );

@@ -118,55 +118,55 @@ const kindMeta: Record<FileNode["kind"], KindMeta> = {
   folder: {
     icon: IconFolderFilled,
     tint: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
-    label: "Folder",
+    label: "폴더",
   },
   image: {
     icon: IconPhoto,
     tint: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
-    label: "Image",
+    label: "이미지",
   },
   document: {
     icon: IconFileText,
     tint: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
-    label: "Document",
+    label: "문서",
   },
   video: {
     icon: IconVideo,
     tint: "bg-rose-500/10 text-rose-600 dark:text-rose-400",
-    label: "Video",
+    label: "동영상",
   },
   audio: {
     icon: IconMusic,
     tint: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
-    label: "Audio",
+    label: "오디오",
   },
   archive: {
     icon: IconFileZip,
     tint: "bg-slate-500/10 text-slate-600 dark:text-slate-400",
-    label: "Archive",
+    label: "압축 파일",
   },
   code: {
     icon: IconCode,
     tint: "bg-sky-500/10 text-sky-600 dark:text-sky-400",
-    label: "Code",
+    label: "코드",
   },
 };
 
 const navItems = [
-  { id: "all", label: "All files", icon: IconFiles },
-  { id: "recent", label: "Recent", icon: IconClock },
-  { id: "starred", label: "Starred", icon: IconStar },
-  { id: "shared", label: "Shared", icon: IconUsers },
-  { id: "trash", label: "Trash", icon: IconTrash },
+  { id: "all", label: "모든 파일", icon: IconFiles },
+  { id: "recent", label: "최근 파일", icon: IconClock },
+  { id: "starred", label: "즐겨찾기", icon: IconStar },
+  { id: "shared", label: "공유됨", icon: IconUsers },
+  { id: "trash", label: "휴지통", icon: IconTrash },
 ] as const;
 
 type NavId = (typeof navItems)[number]["id"];
 
 const sortOptions = [
-  { id: "name", label: "Name" },
-  { id: "modified", label: "Last modified" },
-  { id: "size", label: "Size" },
-  { id: "kind", label: "Type" },
+  { id: "name", label: "이름" },
+  { id: "modified", label: "마지막 수정" },
+  { id: "size", label: "크기" },
+  { id: "kind", label: "유형" },
 ] as const;
 
 type SortId = (typeof sortOptions)[number]["id"];
@@ -181,7 +181,7 @@ function sizeToBytes(size: string): number {
 }
 
 function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-US", {
+  return new Date(iso).toLocaleDateString("ko-KR", {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -189,17 +189,17 @@ function formatDate(iso: string) {
 }
 
 function metaText(f: FileNode) {
-  return f.kind === "folder" ? `${f.items ?? 0} items` : f.size;
+  return f.kind === "folder" ? `${f.items ?? 0}개 항목` : f.size;
 }
 
 // Storage breakdown — deterministic, illustrative figures.
 const storageUsedGb = 68.4;
 const storageTotalGb = 100;
 const storageBreakdown = [
-  { label: "Documents", value: 24.2, color: "bg-blue-500" },
-  { label: "Media", value: 31.8, color: "bg-violet-500" },
-  { label: "Archives", value: 8.6, color: "bg-slate-500" },
-  { label: "Other", value: 3.8, color: "bg-emerald-500" },
+  { label: "문서", value: 24.2, color: "bg-blue-500" },
+  { label: "미디어", value: 31.8, color: "bg-violet-500" },
+  { label: "압축 파일", value: 8.6, color: "bg-slate-500" },
+  { label: "기타", value: 3.8, color: "bg-emerald-500" },
 ];
 
 export default function FileManagerPage() {
@@ -243,7 +243,7 @@ export default function FileManagerPage() {
     setFolderOpen(false);
     setFolderName("");
     setNav("all");
-    toast.success("Folder created", { description: name });
+    toast.success("폴더를 만들었습니다.", { description: name });
   }
 
   function uploadFile() {
@@ -262,39 +262,39 @@ export default function FileManagerPage() {
     setUploadName("");
     setUploadKind("document");
     setNav("all");
-    toast.success("File uploaded", { description: name });
+    toast.success("파일을 업로드했습니다.", { description: name });
   }
 
   function duplicateFile(f: FileNode) {
     const copy: FileNode = {
       ...f,
       id: `F-${Date.now()}`,
-      name: `${f.name} (copy)`,
+      name: `${f.name} (사본)`,
       starred: false,
     };
     setItems((prev) => [copy, ...prev]);
-    toast.success("Copy created", { description: copy.name });
+    toast.success("사본을 만들었습니다.", { description: copy.name });
   }
 
   function deleteFile(f: FileNode) {
     setItems((prev) => prev.filter((x) => x.id !== f.id));
-    toast.success("Moved to trash", { description: f.name });
+    toast.success("휴지통으로 이동했습니다.", { description: f.name });
   }
 
   function copyLink(f: FileNode) {
     const link = `https://orbynadmin.com/files/${f.id}`;
     navigator.clipboard
       ?.writeText(link)
-      .then(() => toast.success("Link copied", { description: link }))
-      .catch(() => toast.error("Couldn't copy link"));
+      .then(() => toast.success("링크를 복사했습니다.", { description: link }))
+      .catch(() => toast.error("링크를 복사하지 못했습니다."));
   }
 
   const actions: FileActions = {
     onToggleStar: toggleStar,
     onOpen: (f) =>
-      toast(f.kind === "folder" ? `Opening ${f.name}` : `Downloading ${f.name}`),
+      toast(f.kind === "folder" ? `${f.name} 열기` : `${f.name} 다운로드`),
     onCopyLink: copyLink,
-    onRename: (f) => toast("Rename", { description: `Renaming “${f.name}”.` }),
+    onRename: (f) => toast("이름 변경", { description: `‘${f.name}’ 이름 변경` }),
     onDuplicate: duplicateFile,
     onDelete: deleteFile,
   };
@@ -339,7 +339,7 @@ export default function FileManagerPage() {
     return list;
   }, [items, nav, query, sort]);
 
-  const activeLabel = navItems.find((n) => n.id === nav)?.label ?? "All files";
+  const activeLabel = navItems.find((n) => n.id === nav)?.label ?? "모든 파일";
 
   // Rail content is shared between the desktop aside and the mobile slide-over.
   const railContent = (onNavigate?: () => void) => (
@@ -372,14 +372,14 @@ export default function FileManagerPage() {
         <CardContent className="space-y-3">
           <div className="flex items-center gap-2 text-sm font-medium">
             <IconServer2 className="size-4 text-muted-foreground" />
-            Storage
+            저장 공간
           </div>
           <Progress
             value={(storageUsedGb / storageTotalGb) * 100}
             className="h-2"
           />
           <p className="text-xs text-muted-foreground tabular-nums">
-            {storageUsedGb} GB of {storageTotalGb} GB used
+            {storageUsedGb} GB 사용 / 전체 {storageTotalGb} GB
           </p>
           <Separator />
           <ul className="space-y-2">
@@ -398,12 +398,12 @@ export default function FileManagerPage() {
             size="sm"
             className="w-full"
             onClick={() =>
-              toast("Upgrade storage", {
-                description: "Head to Billing to add more space.",
+              toast("저장 공간 늘리기", {
+                description: "결제 설정에서 저장 공간을 늘릴 수 있습니다.",
               })
             }
           >
-            Upgrade storage
+            저장 공간 늘리기
           </Button>
         </CardContent>
       </Card>
@@ -413,25 +413,25 @@ export default function FileManagerPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Files"
-        description="Browse, organize and share everything in your workspace."
+        title="파일"
+        description="작업 공간의 파일을 찾아보고 정리하거나 공유하세요."
       >
         <Button variant="outline" size="sm" onClick={() => setFolderOpen(true)}>
-          <IconFolderPlus className="size-4" /> New folder
+          <IconFolderPlus className="size-4" /> 새 폴더
         </Button>
         <Button size="sm" onClick={() => setUploadOpen(true)}>
-          <IconCloudUpload className="size-4" /> Upload
+          <IconCloudUpload className="size-4" /> 업로드
         </Button>
       </PageHeader>
 
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
-            <BreadcrumbLink href="#">Home</BreadcrumbLink>
+            <BreadcrumbLink href="#">홈</BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbPage>Workspace</BreadcrumbPage>
+            <BreadcrumbPage>작업 공간</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
@@ -449,7 +449,7 @@ export default function FileManagerPage() {
               <Input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search files and folders"
+                placeholder="파일 및 폴더 검색"
                 className="pl-9"
               />
             </div>
@@ -460,16 +460,16 @@ export default function FileManagerPage() {
                     variant="outline"
                     size="icon"
                     className="size-8 shrink-0 md:hidden"
-                    aria-label="Views and storage"
+                    aria-label="보기 및 저장 공간"
                   >
                     <IconLayoutSidebar className="size-4" />
                   </Button>
                 </SheetTrigger>
                 <SheetContent side="left" className="gap-0">
                   <SheetHeader className="border-b">
-                    <SheetTitle>Files</SheetTitle>
+                    <SheetTitle>파일</SheetTitle>
                     <SheetDescription>
-                      Jump to a view or check your storage.
+                      파일 보기를 선택하거나 저장 공간을 확인하세요.
                     </SheetDescription>
                   </SheetHeader>
                   <div className="flex flex-col gap-4 overflow-y-auto px-4 pb-4">
@@ -495,7 +495,7 @@ export default function FileManagerPage() {
                   size="icon"
                   className="size-7"
                   onClick={() => setView("grid")}
-                  aria-label="Grid view"
+                  aria-label="격자로 보기"
                 >
                   <IconLayoutGrid className="size-4" />
                 </Button>
@@ -504,7 +504,7 @@ export default function FileManagerPage() {
                   size="icon"
                   className="size-7"
                   onClick={() => setView("list")}
-                  aria-label="List view"
+                  aria-label="목록으로 보기"
                 >
                   <IconLayoutList className="size-4" />
                 </Button>
@@ -515,7 +515,7 @@ export default function FileManagerPage() {
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-medium">{activeLabel}</h2>
             <span className="text-xs text-muted-foreground tabular-nums">
-              {visible.length} {visible.length === 1 ? "item" : "items"}
+              {visible.length}개 항목
             </span>
           </div>
 
@@ -533,10 +533,10 @@ export default function FileManagerPage() {
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead className="pl-4">Name</TableHead>
-                      <TableHead>Owner</TableHead>
-                      <TableHead>Size</TableHead>
-                      <TableHead>Modified</TableHead>
+                      <TableHead className="pl-4">이름</TableHead>
+                      <TableHead>소유자</TableHead>
+                      <TableHead>크기</TableHead>
+                      <TableHead>수정일</TableHead>
                       <TableHead className="w-10 pr-4" />
                     </TableRow>
                   </TableHeader>
@@ -603,18 +603,18 @@ export default function FileManagerPage() {
       <Dialog open={folderOpen} onOpenChange={setFolderOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>New folder</DialogTitle>
+            <DialogTitle>새 폴더</DialogTitle>
             <DialogDescription>
-              Create a folder to organize your files.
+              파일을 정리할 폴더를 만드세요.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-2">
-            <Label htmlFor="folder-name">Folder name</Label>
+            <Label htmlFor="folder-name">폴더 이름</Label>
             <Input
               id="folder-name"
               value={folderName}
               onChange={(e) => setFolderName(e.target.value)}
-              placeholder="Untitled folder"
+              placeholder="이름 없는 폴더"
               autoFocus
               onKeyDown={(e) => {
                 if (e.key === "Enter" && !e.nativeEvent.isComposing) createFolder();
@@ -623,10 +623,10 @@ export default function FileManagerPage() {
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setFolderOpen(false)}>
-              Cancel
+              취소
             </Button>
             <Button onClick={createFolder} disabled={!folderName.trim()}>
-              Create folder
+              폴더 만들기
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -636,14 +636,14 @@ export default function FileManagerPage() {
       <Dialog open={uploadOpen} onOpenChange={setUploadOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Upload file</DialogTitle>
+            <DialogTitle>파일 업로드</DialogTitle>
             <DialogDescription>
-              Add a file to your workspace.
+              작업 공간에 파일을 추가하세요.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="upload-name">File name</Label>
+              <Label htmlFor="upload-name">파일 이름</Label>
               <Input
                 id="upload-name"
                 value={uploadName}
@@ -656,7 +656,7 @@ export default function FileManagerPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label>Type</Label>
+              <Label>유형</Label>
               <Select
                 value={uploadKind}
                 onValueChange={(v) => setUploadKind(v as FileNode["kind"])}
@@ -676,10 +676,10 @@ export default function FileManagerPage() {
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setUploadOpen(false)}>
-              Cancel
+              취소
             </Button>
             <Button onClick={uploadFile} disabled={!uploadName.trim()}>
-              <IconCloudUpload className="size-4" /> Upload
+              <IconCloudUpload className="size-4" /> 업로드
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -714,7 +714,7 @@ function FileCard({
               size="icon"
               className="size-7"
               onClick={() => actions.onToggleStar(file.id)}
-              aria-label={file.starred ? "Unstar" : "Star"}
+              aria-label={file.starred ? "즐겨찾기 해제" : "즐겨찾기"}
             >
               {file.starred ? (
                 <IconStarFilled className="size-4 text-amber-500" />
@@ -765,7 +765,7 @@ function RowMenu({
           variant="ghost"
           size="icon"
           className="size-7 text-muted-foreground"
-          aria-label="File actions"
+          aria-label="파일 메뉴"
         >
           <IconDots className="size-4" />
         </Button>
@@ -777,7 +777,7 @@ function RowMenu({
           ) : (
             <IconDownload className="size-4" />
           )}
-          {file.kind === "folder" ? "Open" : "Download"}
+          {file.kind === "folder" ? "열기" : "다운로드"}
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => actions.onToggleStar(file.id)}>
           {file.starred ? (
@@ -785,23 +785,23 @@ function RowMenu({
           ) : (
             <IconStar className="size-4" />
           )}
-          {file.starred ? "Remove star" : "Add star"}
+          {file.starred ? "즐겨찾기 해제" : "즐겨찾기 추가"}
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => actions.onRename(file)}>
-          <IconPencil className="size-4" /> Rename
+          <IconPencil className="size-4" /> 이름 변경
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => actions.onCopyLink(file)}>
-          <IconLink className="size-4" /> Copy link
+          <IconLink className="size-4" /> 링크 복사
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => actions.onDuplicate(file)}>
-          <IconCopy className="size-4" /> Make a copy
+          <IconCopy className="size-4" /> 사본 만들기
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
           variant="destructive"
           onClick={() => actions.onDelete(file)}
         >
-          <IconTrash className="size-4" /> Move to trash
+          <IconTrash className="size-4" /> 휴지통으로 이동
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -811,24 +811,24 @@ function RowMenu({
 function EmptyState({ nav, onUpload }: { nav: NavId; onUpload: () => void }) {
   const copy: Record<NavId, { title: string; body: string }> = {
     all: {
-      title: "No files yet",
-      body: "Upload your first file to get started.",
+      title: "아직 파일이 없습니다",
+      body: "첫 파일을 업로드해 시작하세요.",
     },
     recent: {
-      title: "Nothing recent",
-      body: "Files you open will appear here.",
+      title: "최근 파일이 없습니다",
+      body: "열어 본 파일이 여기에 표시됩니다.",
     },
     starred: {
-      title: "No starred files",
-      body: "Star files to find them quickly later.",
+      title: "즐겨찾기에 파일이 없습니다",
+      body: "파일을 즐겨찾기에 추가하면 나중에 쉽게 찾을 수 있습니다.",
     },
     shared: {
-      title: "Nothing shared",
-      body: "Files shared with you will show up here.",
+      title: "공유된 파일이 없습니다",
+      body: "다른 사람이 공유한 파일이 여기에 표시됩니다.",
     },
     trash: {
-      title: "Trash is empty",
-      body: "Deleted files stay here for 30 days.",
+      title: "휴지통이 비어 있습니다",
+      body: "삭제한 파일은 30일 동안 여기에 보관됩니다.",
     },
   };
   const { title, body } = copy[nav];
@@ -841,7 +841,7 @@ function EmptyState({ nav, onUpload }: { nav: NavId; onUpload: () => void }) {
         <p className="font-medium">{title}</p>
         <p className="max-w-xs text-sm text-muted-foreground">{body}</p>
         <Button size="sm" className="mt-2" onClick={onUpload}>
-          <IconCloudUpload className="size-4" /> Upload
+          <IconCloudUpload className="size-4" /> 업로드
         </Button>
       </CardContent>
     </Card>

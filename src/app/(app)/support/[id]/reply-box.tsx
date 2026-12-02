@@ -26,13 +26,13 @@ export function ReplyBox({
 
   function send() {
     if (!value.trim()) {
-      toast.error("Your reply is empty", {
-        description: "Write a message before sending.",
+      toast.error("답변이 비어 있습니다", {
+        description: "보내기 전에 메시지를 입력하세요.",
       });
       return;
     }
-    toast.success("Reply sent", {
-      description: `Your message on ${ticketId} was delivered to the customer.`,
+    toast.success("답변을 보냈습니다", {
+      description: `${ticketId} 문의에 대한 답변을 고객에게 보냈습니다.`,
     });
     setValue("");
   }
@@ -44,13 +44,13 @@ export function ReplyBox({
           <AvatarImage src={agentAvatar} alt={agentName} />
           <AvatarFallback>{agentName.slice(0, 2)}</AvatarFallback>
         </Avatar>
-        <p className="text-sm font-medium">Reply as {agentName}</p>
+        <p className="text-sm font-medium">{agentName} 이름으로 답변</p>
       </div>
       <div className="p-4">
         <Textarea
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          placeholder="Write a reply to the customer…"
+          placeholder="고객에게 보낼 답변을 입력하세요…"
           rows={4}
           className="resize-none border-0 p-0 shadow-none focus-visible:ring-0 dark:bg-transparent"
         />
@@ -62,20 +62,20 @@ export function ReplyBox({
             variant="ghost"
             size="icon"
             className="size-8 text-muted-foreground"
-            onClick={() => toast("Attach a file", { description: "Drag a file here or browse." })}
+            onClick={() => toast("파일 첨부", { description: "파일을 이곳에 끌어오거나 찾아서 선택하세요." })}
           >
             <IconPaperclip className="size-4" />
-            <span className="sr-only">Attach file</span>
+            <span className="sr-only">파일 첨부</span>
           </Button>
           <Button
             type="button"
             variant="ghost"
             size="icon"
             className="size-8 text-muted-foreground"
-            onClick={() => toast("Insert emoji")}
+            onClick={() => toast("이모지 삽입")}
           >
             <IconMoodSmile className="size-4" />
-            <span className="sr-only">Insert emoji</span>
+            <span className="sr-only">이모지 삽입</span>
           </Button>
         </div>
         <div className="flex items-center gap-2">
@@ -83,15 +83,15 @@ export function ReplyBox({
             type="button"
             variant="outline"
             onClick={() =>
-              toast.success("Ticket resolved", {
-                description: `${ticketId} was marked as resolved.`,
+              toast.success("문의를 해결 완료로 표시했습니다", {
+                description: `${ticketId} 문의를 해결 완료로 변경했습니다.`,
               })
             }
           >
-            <IconCircleCheck className="size-4" /> Resolve
+            <IconCircleCheck className="size-4" /> 해결 완료
           </Button>
           <Button type="button" onClick={send}>
-            <IconSend className="size-4" /> Send reply
+            <IconSend className="size-4" /> 답변 보내기
           </Button>
         </div>
       </div>

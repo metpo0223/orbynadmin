@@ -119,17 +119,19 @@ const scopeStyles: Record<Scope, string> = {
   "Read only": "bg-slate-500/10 text-slate-600 dark:text-slate-400",
 };
 
+const scopeLabels: Record<Scope, string> = { "Full access": "전체 권한", Write: "쓰기", "Read only": "읽기 전용" };
+
 const initialKeys: ApiKey[] = [
-  { id: "key_1", name: "Production", token: makeSecretKey(1001), scope: "Full access", created: "Jan 12, 2026", lastUsed: "2 hours ago" },
-  { id: "key_2", name: "Server-side (backend)", token: makeSecretKey(2002), scope: "Write", created: "Feb 03, 2026", lastUsed: "5 minutes ago" },
-  { id: "key_3", name: "Analytics read", token: makeSecretKey(3003), scope: "Read only", created: "Mar 21, 2026", lastUsed: "Yesterday" },
-  { id: "key_4", name: "Mobile app", token: makeSecretKey(4004), scope: "Read only", created: "Apr 08, 2026", lastUsed: "3 weeks ago" },
+  { id: "key_1", name: "운영", token: makeSecretKey(1001), scope: "Full access", created: "2026년 1월 12일", lastUsed: "2시간 전" },
+  { id: "key_2", name: "서버 측 (백엔드)", token: makeSecretKey(2002), scope: "Write", created: "2026년 2월 3일", lastUsed: "5분 전" },
+  { id: "key_3", name: "분석 조회", token: makeSecretKey(3003), scope: "Read only", created: "2026년 3월 21일", lastUsed: "어제" },
+  { id: "key_4", name: "모바일 앱", token: makeSecretKey(4004), scope: "Read only", created: "2026년 4월 8일", lastUsed: "3주 전" },
 ];
 
 const initialHooks: Webhook[] = [
-  { id: "we_1", url: "https://api.orbynadmin.com/webhooks/stripe", events: ["invoice.paid", "customer.created", "charge.succeeded"], enabled: true, lastDelivery: "2 min ago" },
-  { id: "we_2", url: "https://hooks.orbynadmin.com/deploys", events: ["deploy.succeeded", "deploy.failed"], enabled: true, lastDelivery: "1 hour ago" },
-  { id: "we_3", url: "https://orbynadmin.dev/notify", events: ["user.invited"], enabled: false, lastDelivery: "Never" },
+  { id: "we_1", url: "https://api.orbynadmin.com/webhooks/stripe", events: ["invoice.paid", "customer.created", "charge.succeeded"], enabled: true, lastDelivery: "2분 전" },
+  { id: "we_2", url: "https://hooks.orbynadmin.com/deploys", events: ["deploy.succeeded", "deploy.failed"], enabled: true, lastDelivery: "1시간 전" },
+  { id: "we_3", url: "https://orbynadmin.dev/notify", events: ["user.invited"], enabled: false, lastDelivery: "기록 없음" },
 ];
 
 const eventOptions = [
@@ -142,9 +144,9 @@ const eventOptions = [
 ];
 
 const usageTiles = [
-  { label: "Requests today", value: "48,392", hint: "+8.1% vs. yesterday", icon: IconActivity },
-  { label: "Error rate", value: "0.12%", hint: "12 failed of 48,392", icon: IconAlertTriangle },
-  { label: "Avg. latency", value: "142 ms", hint: "p95 · 310 ms", icon: IconBolt },
+  { label: "오늘의 요청", value: "48,392", hint: "어제보다 8.1% 증가", icon: IconActivity },
+  { label: "오류율", value: "0.12%", hint: "48,392건 중 12건 실패", icon: IconAlertTriangle },
+  { label: "평균 지연 시간", value: "142 ms", hint: "p95 · 310 ms", icon: IconBolt },
 ];
 
 async function copyToClipboard(text: string, label: string) {
@@ -153,7 +155,7 @@ async function copyToClipboard(text: string, label: string) {
   } catch {
     /* clipboard may be unavailable — still confirm to the user */
   }
-  toast.success(`${label} copied`, { description: "Copied to your clipboard." });
+  toast.success(`${label} 복사 완료`, { description: "클립보드에 복사했습니다." });
 }
 
 export default function DevelopersPage() {
@@ -182,10 +184,10 @@ export default function DevelopersPage() {
 
   function handleCreateKey(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const name = newName.trim() || "Untitled key";
+    const name = newName.trim() || "이름 없는 키";
     const token = makeSecretKey(9000 + seq * 37 + name.length);
     setKeys((prev) => [
-      { id: `key_new_${seq}`, name, token, scope: newScope, created: "Just now", lastUsed: "Never" },
+      { id: `key_new_${seq}`, name, token, scope: newScope, created: "방금", lastUsed: "기록 없음" },
       ...prev,
     ]);
     setSeq((s) => s + 1);
@@ -217,7 +219,7 @@ export default function DevelopersPage() {
         url,
         events: newEvents.length ? newEvents : ["*"],
         enabled: true,
-        lastDelivery: "Never",
+        lastDelivery: "기록 없음",
       },
       ...prev,
     ]);
@@ -225,29 +227,29 @@ export default function DevelopersPage() {
     setAddOpen(false);
     setNewUrl("");
     setNewEvents([]);
-    toast.success("Endpoint added", { description: url });
+    toast.success("엔드포인트를 추가했습니다.", { description: url });
   }
 
   function toggleHook(id: string, enabled: boolean) {
     setHooks((prev) =>
       prev.map((h) => (h.id === id ? { ...h, enabled } : h))
     );
-    toast.success(enabled ? "Endpoint enabled" : "Endpoint disabled");
+    toast.success(enabled ? "엔드포인트를 활성화했습니다." : "엔드포인트를 비활성화했습니다.");
   }
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Developers"
-        description="Manage API keys, webhook endpoints and monitor your integration health."
+        title="개발자 도구"
+        description="API 키와 웹훅 엔드포인트를 관리하고 연동 상태를 확인하세요."
       >
         <Button variant="outline" asChild>
           <Link href="/help">
-            <IconExternalLink className="size-4" /> Documentation
+            <IconExternalLink className="size-4" /> 문서
           </Link>
         </Button>
         <Button onClick={() => setCreateOpen(true)}>
-          <IconPlus className="size-4" /> Create secret key
+          <IconPlus className="size-4" /> 비밀 키 생성
         </Button>
       </PageHeader>
 
@@ -275,15 +277,14 @@ export default function DevelopersPage() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <IconKey className="size-5" /> API keys
+            <IconKey className="size-5" /> API 키
           </CardTitle>
           <CardDescription>
-            Secret keys authenticate requests to the OrbynAdmin API. Never share them
-            publicly.
+            비밀 키는 OrbynAdmin API 요청을 인증하는 데 사용됩니다. 외부에 공개하지 마세요.
           </CardDescription>
           <CardAction>
             <Button size="sm" onClick={() => setCreateOpen(true)}>
-              <IconPlus className="size-4" /> Create secret key
+              <IconPlus className="size-4" /> 비밀 키 생성
             </Button>
           </CardAction>
         </CardHeader>
@@ -292,11 +293,11 @@ export default function DevelopersPage() {
             <Table className="min-w-[820px]">
               <TableHeader>
                 <TableRow>
-                  <TableHead className="pl-6">Name</TableHead>
-                  <TableHead>Secret key</TableHead>
-                  <TableHead>Scope</TableHead>
-                  <TableHead>Created</TableHead>
-                  <TableHead>Last used</TableHead>
+                  <TableHead className="pl-6">이름</TableHead>
+                  <TableHead>비밀 키</TableHead>
+                  <TableHead>권한 범위</TableHead>
+                  <TableHead>생성일</TableHead>
+                  <TableHead>마지막 사용</TableHead>
                   <TableHead className="w-10 pr-6" />
                 </TableRow>
               </TableHeader>
@@ -313,16 +314,16 @@ export default function DevelopersPage() {
                           variant="ghost"
                           size="icon"
                           className="size-7 text-muted-foreground"
-                          onClick={() => copyToClipboard(k.token, "Secret key")}
+                          onClick={() => copyToClipboard(k.token, "비밀 키")}
                         >
                           <IconCopy className="size-3.5" />
-                          <span className="sr-only">Copy secret key</span>
+                          <span className="sr-only">비밀 키 복사</span>
                         </Button>
                       </div>
                     </TableCell>
                     <TableCell>
                       <Badge variant="secondary" className={scopeStyles[k.scope]}>
-                        {k.scope}
+                        {scopeLabels[k.scope]}
                       </Badge>
                     </TableCell>
                     <TableCell className="text-muted-foreground tabular-nums">
@@ -336,30 +337,30 @@ export default function DevelopersPage() {
                         <DropdownMenuTrigger asChild>
                           <Button variant="ghost" size="icon" className="size-8">
                             <IconDotsVertical className="size-4" />
-                            <span className="sr-only">Key actions</span>
+                            <span className="sr-only">키 관리 메뉴</span>
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
                           <DropdownMenuItem
-                            onSelect={() => copyToClipboard(k.token, "Secret key")}
+                            onSelect={() => copyToClipboard(k.token, "비밀 키")}
                           >
-                            <IconCopy className="size-4" /> Copy secret key
+                            <IconCopy className="size-4" /> 비밀 키 복사
                           </DropdownMenuItem>
                           <DropdownMenuItem
                             onSelect={() =>
-                              toast.success("Key rolled", {
-                                description: `A new secret was generated for “${k.name}”.`,
+                              toast.success("키를 재발급했습니다.", {
+                                description: `‘${k.name}’의 새 비밀 키를 생성했습니다.`,
                               })
                             }
                           >
-                            <IconReload className="size-4" /> Roll key
+                            <IconReload className="size-4" /> 키 재발급
                           </DropdownMenuItem>
                           <DropdownMenuSeparator />
                           <DropdownMenuItem
                             variant="destructive"
                             onSelect={() => setRevokeId(k.id)}
                           >
-                            <IconTrash className="size-4" /> Revoke
+                            <IconTrash className="size-4" /> 폐기
                           </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
@@ -373,7 +374,7 @@ export default function DevelopersPage() {
                       className="py-12 text-center text-muted-foreground"
                     >
                       <IconKey className="mx-auto mb-2 size-6 opacity-50" />
-                      No API keys yet. Create one to get started.
+                      API 키가 없습니다. 새 키를 생성해 시작하세요.
                     </TableCell>
                   </TableRow>
                 )}
@@ -387,15 +388,14 @@ export default function DevelopersPage() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <IconWebhook className="size-5" /> Webhook endpoints
+            <IconWebhook className="size-5" /> 웹훅 엔드포인트
           </CardTitle>
           <CardDescription>
-            OrbynAdmin sends event payloads to these URLs as things happen in your
-            account.
+            계정에서 이벤트가 발생하면 OrbynAdmin이 지정된 URL로 이벤트 데이터를 전송합니다.
           </CardDescription>
           <CardAction>
             <Button size="sm" variant="outline" onClick={() => setAddOpen(true)}>
-              <IconPlus className="size-4" /> Add endpoint
+              <IconPlus className="size-4" /> 엔드포인트 추가
             </Button>
           </CardAction>
         </CardHeader>
@@ -404,10 +404,10 @@ export default function DevelopersPage() {
             <Table className="min-w-[820px]">
               <TableHeader>
                 <TableRow>
-                  <TableHead className="pl-6">Endpoint URL</TableHead>
-                  <TableHead>Events</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Last delivery</TableHead>
+                  <TableHead className="pl-6">엔드포인트 URL</TableHead>
+                  <TableHead>이벤트</TableHead>
+                  <TableHead>상태</TableHead>
+                  <TableHead>마지막 전송</TableHead>
                   <TableHead className="w-10 pr-6" />
                 </TableRow>
               </TableHeader>
@@ -438,10 +438,10 @@ export default function DevelopersPage() {
                         <Switch
                           checked={h.enabled}
                           onCheckedChange={(v) => toggleHook(h.id, v)}
-                          aria-label={`Toggle ${h.url}`}
+                          aria-label={`${h.url} 활성화 전환`}
                         />
                         <span className="text-sm text-muted-foreground">
-                          {h.enabled ? "Active" : "Disabled"}
+                          {h.enabled ? "활성" : "비활성"}
                         </span>
                       </div>
                     </TableCell>
@@ -453,25 +453,25 @@ export default function DevelopersPage() {
                         <DropdownMenuTrigger asChild>
                           <Button variant="ghost" size="icon" className="size-8">
                             <IconDotsVertical className="size-4" />
-                            <span className="sr-only">Endpoint actions</span>
+                            <span className="sr-only">엔드포인트 메뉴</span>
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
                           <DropdownMenuItem
                             onSelect={() =>
-                              toast.success("Test event sent", {
-                                description: `A ping was delivered to ${h.url}.`,
+                              toast.success("테스트 이벤트를 보냈습니다.", {
+                                description: `${h.url}에 테스트 요청을 보냈습니다.`,
                               })
                             }
                           >
-                            <IconTestPipe className="size-4" /> Send test event
+                            <IconTestPipe className="size-4" /> 테스트 이벤트 전송
                           </DropdownMenuItem>
                           <DropdownMenuSeparator />
                           <DropdownMenuItem
                             variant="destructive"
                             onSelect={() => setHookDeleteId(h.id)}
                           >
-                            <IconTrash className="size-4" /> Delete
+                            <IconTrash className="size-4" /> 삭제
                           </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
@@ -485,7 +485,7 @@ export default function DevelopersPage() {
                       className="py-12 text-center text-muted-foreground"
                     >
                       <IconWebhook className="mx-auto mb-2 size-6 opacity-50" />
-                      No endpoints configured yet.
+                      설정된 엔드포인트가 없습니다.
                     </TableCell>
                   </TableRow>
                 )}
@@ -503,11 +503,10 @@ export default function DevelopersPage() {
               <DialogHeader>
                 <DialogTitle className="flex items-center gap-2">
                   <IconCircleCheck className="size-5 text-emerald-500" />
-                  Secret key created
+                  비밀 키를 생성했습니다.
                 </DialogTitle>
                 <DialogDescription>
-                  Copy your key now. For security reasons you won&apos;t be able
-                  to view it again.
+                  지금 키를 복사하세요. 보안을 위해 이 화면을 닫으면 다시 볼 수 없습니다.
                 </DialogDescription>
               </DialogHeader>
               <div className="py-4">
@@ -520,44 +519,43 @@ export default function DevelopersPage() {
                   <InputGroupAddon align="inline-end">
                     <InputGroupButton
                       size="icon-sm"
-                      onClick={() => copyToClipboard(createdKey, "Secret key")}
+                      onClick={() => copyToClipboard(createdKey, "비밀 키")}
                     >
                       <IconCopy className="size-4" />
-                      <span className="sr-only">Copy secret key</span>
+                      <span className="sr-only">비밀 키 복사</span>
                     </InputGroupButton>
                   </InputGroupAddon>
                 </InputGroup>
                 <p className="mt-3 flex items-start gap-2 text-xs text-muted-foreground">
                   <IconAlertTriangle className="mt-0.5 size-3.5 shrink-0 text-amber-500" />
-                  Store this key in a secure location such as a password manager
-                  or your server&apos;s environment variables.
+                  비밀번호 관리자나 서버 환경 변수처럼 안전한 곳에 키를 보관하세요.
                 </p>
               </div>
               <DialogFooter>
-                <Button onClick={() => closeCreate(false)}>Done</Button>
+                <Button onClick={() => closeCreate(false)}>완료</Button>
               </DialogFooter>
             </>
           ) : (
             <form onSubmit={handleCreateKey}>
               <DialogHeader>
-                <DialogTitle>Create secret key</DialogTitle>
+                <DialogTitle>비밀 키 생성</DialogTitle>
                 <DialogDescription>
-                  Name your key so you can identify it later.
+                  나중에 알아볼 수 있도록 키 이름을 입력하세요.
                 </DialogDescription>
               </DialogHeader>
               <div className="grid gap-4 py-4">
                 <div className="space-y-2">
-                  <Label htmlFor="key-name">Key name</Label>
+                  <Label htmlFor="key-name">키 이름</Label>
                   <Input
                     id="key-name"
                     value={newName}
                     onChange={(e) => setNewName(e.target.value)}
-                    placeholder="e.g. Production server"
+                    placeholder="예: 운영 서버"
                     autoFocus
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="key-scope">Scope</Label>
+                  <Label htmlFor="key-scope">권한 범위</Label>
                   <Select
                     value={newScope}
                     onValueChange={(v) => setNewScope(v as Scope)}
@@ -566,9 +564,9 @@ export default function DevelopersPage() {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="Read only">Read only</SelectItem>
-                      <SelectItem value="Write">Write</SelectItem>
-                      <SelectItem value="Full access">Full access</SelectItem>
+                      <SelectItem value="Read only">읽기 전용</SelectItem>
+                      <SelectItem value="Write">쓰기</SelectItem>
+                      <SelectItem value="Full access">전체 권한</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -576,11 +574,11 @@ export default function DevelopersPage() {
               <DialogFooter>
                 <DialogClose asChild>
                   <Button type="button" variant="outline">
-                    Cancel
+                    취소
                   </Button>
                 </DialogClose>
                 <Button type="submit">
-                  <IconKey className="size-4" /> Create key
+                  <IconKey className="size-4" /> 키 생성
                 </Button>
               </DialogFooter>
             </form>
@@ -593,14 +591,14 @@ export default function DevelopersPage() {
         <DialogContent>
           <form onSubmit={handleAddHook}>
             <DialogHeader>
-              <DialogTitle>Add webhook endpoint</DialogTitle>
+              <DialogTitle>웹훅 엔드포인트 추가</DialogTitle>
               <DialogDescription>
-                We&apos;ll POST event payloads to this URL as they occur.
+                이벤트가 발생하면 이 URL로 데이터를 POST 요청으로 전송합니다.
               </DialogDescription>
             </DialogHeader>
             <div className="grid gap-4 py-4">
               <div className="space-y-2">
-                <Label htmlFor="hook-url">Endpoint URL</Label>
+                <Label htmlFor="hook-url">엔드포인트 URL</Label>
                 <Input
                   id="hook-url"
                   type="url"
@@ -613,7 +611,7 @@ export default function DevelopersPage() {
               </div>
               <Separator />
               <div className="space-y-3">
-                <Label>Events to send</Label>
+                <Label>전송할 이벤트</Label>
                 <div className="grid gap-2.5 sm:grid-cols-2">
                   {eventOptions.map((evt) => (
                     <label
@@ -633,11 +631,11 @@ export default function DevelopersPage() {
             <DialogFooter>
               <DialogClose asChild>
                 <Button type="button" variant="outline">
-                  Cancel
+                  취소
                 </Button>
               </DialogClose>
               <Button type="submit">
-                <IconPlus className="size-4" /> Add endpoint
+                <IconPlus className="size-4" /> 엔드포인트 추가
               </Button>
             </DialogFooter>
           </form>
@@ -647,16 +645,16 @@ export default function DevelopersPage() {
       <DeleteDialog
         open={!!revokeId}
         onOpenChange={() => setRevokeId(null)}
-        name={revoking ? `the “${revoking.name}” key` : "key"}
-        description="Any application using this key will immediately lose access. This action cannot be undone."
+        name={revoking ? `‘${revoking.name}’ 키` : "키"}
+        description="이 키를 사용하는 애플리케이션은 즉시 접근 권한을 잃습니다. 이 작업은 되돌릴 수 없습니다."
         onConfirm={() => setKeys((prev) => prev.filter((k) => k.id !== revokeId))}
       />
 
       <DeleteDialog
         open={!!hookDeleteId}
         onOpenChange={() => setHookDeleteId(null)}
-        name={hookDeleting ? "this endpoint" : "endpoint"}
-        description="OrbynAdmin will stop sending events to this URL. This action cannot be undone."
+        name={hookDeleting ? "이 엔드포인트" : "엔드포인트"}
+        description="OrbynAdmin이 이 URL로 이벤트를 보내지 않습니다. 이 작업은 되돌릴 수 없습니다."
         onConfirm={() => setHooks((prev) => prev.filter((h) => h.id !== hookDeleteId))}
       />
     </div>

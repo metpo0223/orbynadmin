@@ -48,6 +48,9 @@ const planStyles: Record<Customer["plan"], string> = {
   Enterprise: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
 };
 
+const statusLabels: Record<Customer["status"], string> = { Active: "활성", Inactive: "비활성", Pending: "대기 중" };
+const planLabels: Record<Customer["plan"], string> = { Free: "무료", Pro: "Pro", Enterprise: "엔터프라이즈" };
+
 function initials(name: string) {
   return name
     .split(" ")
@@ -69,14 +72,14 @@ function makeColumns(
           (table.getIsSomePageRowsSelected() && "indeterminate")
         }
         onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-        aria-label="Select all"
+        aria-label="모두 선택"
       />
     ),
     cell: ({ row }) => (
       <Checkbox
         checked={row.getIsSelected()}
         onCheckedChange={(value) => row.toggleSelected(!!value)}
-        aria-label={`Select ${row.original.name}`}
+        aria-label={`${row.original.name} 선택`}
       />
     ),
     enableSorting: false,
@@ -84,7 +87,7 @@ function makeColumns(
   },
   {
     accessorKey: "name",
-    header: ({ column }) => <SortableHeader column={column} title="Name" />,
+    header: ({ column }) => <SortableHeader column={column} title="이름" />,
     cell: ({ row }) => {
       const c = row.original;
       return (
@@ -108,26 +111,26 @@ function makeColumns(
   },
   {
     accessorKey: "company",
-    header: "Company",
+    header: "회사",
     cell: ({ row }) => (
       <span className="text-muted-foreground">{row.original.company}</span>
     ),
   },
   {
     accessorKey: "plan",
-    header: "Plan",
+    header: "요금제",
     cell: ({ row }) => (
       <Badge variant="secondary" className={planStyles[row.original.plan]}>
-        {row.original.plan}
+        {planLabels[row.original.plan]}
       </Badge>
     ),
   },
   {
     accessorKey: "status",
-    header: "Status",
+    header: "상태",
     cell: ({ row }) => (
       <Badge variant="secondary" className={statusStyles[row.original.status]}>
-        {row.original.status}
+        {statusLabels[row.original.status]}
       </Badge>
     ),
   },
@@ -135,7 +138,7 @@ function makeColumns(
     accessorKey: "spent",
     header: ({ column }) => (
       <div className="flex justify-end">
-        <SortableHeader column={column} title="Spent" />
+        <SortableHeader column={column} title="구매 금액" />
       </div>
     ),
     cell: ({ row }) => (
@@ -146,14 +149,14 @@ function makeColumns(
   },
   {
     accessorKey: "location",
-    header: "Location",
+    header: "지역",
     cell: ({ row }) => (
       <span className="text-muted-foreground">{row.original.location}</span>
     ),
   },
   {
     accessorKey: "joined",
-    header: ({ column }) => <SortableHeader column={column} title="Joined" />,
+    header: ({ column }) => <SortableHeader column={column} title="가입일" />,
     cell: ({ row }) => (
       <span className="text-muted-foreground tabular-nums">
         {row.original.joined}
@@ -171,41 +174,41 @@ function makeColumns(
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="icon" className="size-8">
                 <IconDotsVertical className="size-4" />
-                <span className="sr-only">Open menu</span>
+                <span className="sr-only">메뉴 열기</span>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-40">
-              <DropdownMenuLabel>Actions</DropdownMenuLabel>
+              <DropdownMenuLabel>관리</DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuItem asChild>
                 <Link href={`/customers/${c.id}`}>
-                  <IconEye className="size-4" /> View
+                  <IconEye className="size-4" /> 보기
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
                 <Link href={`/customers/${c.id}/edit`}>
-                  <IconPencil className="size-4" /> Edit
+                  <IconPencil className="size-4" /> 편집
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem
                 onSelect={() => {
                   navigator.clipboard?.writeText(c.id);
-                  toast.success("Customer ID copied", { description: c.id });
+                  toast.success("고객 ID를 복사했습니다.", { description: c.id });
                 }}
               >
-                <IconCopy className="size-4" /> Copy id
+                <IconCopy className="size-4" /> ID 복사
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem
                 variant="destructive"
                 onSelect={() => {
                   onDelete(c);
-                  toast.success("Customer deleted", {
-                    description: `${c.name} was removed.`,
+                  toast.success("고객을 삭제했습니다.", {
+                    description: `${c.name} 고객을 삭제했습니다.`,
                   });
                 }}
               >
-                <IconTrash className="size-4" /> Delete
+                <IconTrash className="size-4" /> 삭제
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -229,20 +232,19 @@ export default function DataTableExamplePage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Data Table"
-        description="A reusable table with sorting, column visibility, row selection, search and pagination — built on TanStack Table."
+        title="데이터 테이블"
+        description="정렬, 열 표시 전환, 행 선택, 검색, 페이지 나누기를 지원하는 TanStack Table 기반 테이블입니다."
       />
 
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <IconTable className="size-4" /> Customers
+            <IconTable className="size-4" /> 고객
           </CardTitle>
           <CardDescription>
-            Click a column header to sort, use the View menu to toggle columns,
-            select rows with the checkboxes, and search by name. The same
+            열 제목으로 정렬하고, 보기 메뉴에서 열을 표시하거나 숨길 수 있습니다. 체크박스로 행을 선택하거나 이름으로 검색할 수도 있습니다. 이 템플릿의 모든 목록은
             <span className="font-medium text-foreground"> DataTable </span>
-            component powers every list in this template.
+            컴포넌트를 사용합니다.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -250,6 +252,7 @@ export default function DataTableExamplePage() {
             columns={columns}
             data={data}
             searchKey="name"
+            columnLabels={{ name: "이름", spent: "구매 금액", joined: "가입일" }}
             searchPlaceholder="Search customers…"
           />
         </CardContent>

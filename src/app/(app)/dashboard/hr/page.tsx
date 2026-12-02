@@ -1,5 +1,6 @@
 "use client";
 
+import { koreanLabel } from "@/app/(app)/dashboard/labels";
 import { useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import {
@@ -174,18 +175,18 @@ const INITIAL_TIMEOFF: TimeOff[] = [
 ];
 
 const STATS: StatCardType[] = [
-  { label: "Headcount", value: "294", change: 3.5, trend: "up", hint: "12 new hires this quarter" },
-  { label: "Open Positions", value: "18", change: 5.0, trend: "up", hint: "6 roles in final stage" },
-  { label: "Attrition Rate", value: "4.2%", change: 0.6, trend: "down", hint: "trailing 12 months" },
-  { label: "Avg. Tenure", value: "3.4 yrs", change: 2.1, trend: "up", hint: "up from 3.2 yrs" },
+  { label: "직원 수", value: "294", change: 3.5, trend: "up", hint: "이번 분기 신규 채용 12명" },
+  { label: "채용 중인 직무", value: "18", change: 5.0, trend: "up", hint: "최종 단계에 있는 직무 6개" },
+  { label: "퇴사율", value: "4.2%", change: 0.6, trend: "down", hint: "최근 12개월" },
+  { label: "평균 근속 기간", value: "3.4 yrs", change: 2.1, trend: "up", hint: "3.2년에서 증가" },
 ];
 
 const growthConfig = {
-  headcount: { label: "Headcount", color: "var(--chart-1)" },
+  headcount: { label: "직원 수", color: "var(--chart-1)" },
 } satisfies ChartConfig;
 
 const deptConfig = {
-  value: { label: "Employees", color: "var(--chart-1)" },
+  value: { label: "직원", color: "var(--chart-1)" },
 } satisfies ChartConfig;
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -232,8 +233,8 @@ export default function HRPage() {
   );
 
   function handleExport() {
-    toast.success("Export started", {
-      description: "Your people report (CSV) is being prepared for download.",
+    toast.success("내보내기를 시작했습니다", {
+      description: "인사 보고서(CSV) 다운로드를 준비하고 있습니다.",
     });
   }
 
@@ -249,8 +250,8 @@ export default function HRPage() {
     e.preventDefault();
     const cleanName = name.trim();
     const cleanRole = role.trim();
-    if (!cleanName) return toast.error("Enter the employee's name");
-    if (!cleanRole) return toast.error("Enter a role or job title");
+    if (!cleanName) return toast.error("직원 이름을 입력하세요");
+    if (!cleanRole) return toast.error("역할이나 직책을 입력하세요");
 
     const seed = nextSeed.current++;
     const hire: Hire = {
@@ -265,8 +266,8 @@ export default function HRPage() {
     setHires((prev) => [hire, ...prev]);
     setAddOpen(false);
     resetForm();
-    toast.success("Employee added", {
-      description: `${cleanName} joins ${dept} as ${cleanRole}.`,
+    toast.success("직원을 추가했습니다", {
+      description: `${cleanName} · ${koreanLabel(dept)} · ${cleanRole}`,
     });
   }
 
@@ -274,8 +275,8 @@ export default function HRPage() {
     setTimeOff((prev) =>
       prev.map((t) => (t.id === item.id ? { ...t, approved: true } : t))
     );
-    toast.success("Time-off approved", {
-      description: `${item.name} · ${item.type} (${item.dates}).`,
+    toast.success("휴가 신청을 승인했습니다", {
+      description: `${item.name} · ${koreanLabel(item.type)} (${item.dates})`,
     });
   }
 
@@ -284,14 +285,14 @@ export default function HRPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Human Resources"
-        description="Headcount, hiring and people operations."
+        title="인사"
+        description="인력 현황, 채용 및 인사 운영을 확인하세요."
       >
         <Button variant="outline" size="sm" onClick={handleExport}>
-          <IconDownload className="size-4" /> Export
+          <IconDownload className="size-4" /> 내보내기
         </Button>
         <Button size="sm" onClick={() => setAddOpen(true)}>
-          <IconPlus className="size-4" /> Add employee
+          <IconPlus className="size-4" /> 직원 추가
         </Button>
       </PageHeader>
 
@@ -304,14 +305,14 @@ export default function HRPage() {
       <div className="grid gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle>Headcount Growth</CardTitle>
-            <CardDescription>Total employees over 2026</CardDescription>
+            <CardTitle>인력 증가 추이</CardTitle>
+            <CardDescription>2026년 전체 직원 수 추이</CardDescription>
             <CardAction>
               <Badge
                 variant="secondary"
                 className="gap-1 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
               >
-                <IconUsers className="size-3.5" /> +18.5% YTD
+                <IconUsers className="size-3.5" /> 올해 누적 +18.5%
               </Badge>
             </CardAction>
           </CardHeader>
@@ -367,8 +368,8 @@ export default function HRPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Headcount by Department</CardTitle>
-            <CardDescription>{deptTotal} employees across 6 teams</CardDescription>
+            <CardTitle>부서별 직원 수</CardTitle>
+            <CardDescription>6개 팀의 전체 직원 {deptTotal}명</CardDescription>
           </CardHeader>
           <CardContent>
             <ChartContainer
@@ -413,11 +414,11 @@ export default function HRPage() {
       <div className="grid gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle>Recent Hires</CardTitle>
-            <CardDescription>People who joined most recently</CardDescription>
+            <CardTitle>최근 입사자</CardTitle>
+            <CardDescription>가장 최근에 입사한 직원</CardDescription>
             <CardAction>
               <Badge variant="secondary" className="tabular-nums">
-                {hires.length} total
+                {hires.length} 명
               </Badge>
             </CardAction>
           </CardHeader>
@@ -425,10 +426,10 @@ export default function HRPage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="pl-6">Employee</TableHead>
-                  <TableHead>Department</TableHead>
-                  <TableHead>Start date</TableHead>
-                  <TableHead>Type</TableHead>
+                  <TableHead className="pl-6">직원</TableHead>
+                  <TableHead>부서</TableHead>
+                  <TableHead>입사일</TableHead>
+                  <TableHead>유형</TableHead>
                   <TableHead className="pr-6" />
                 </TableRow>
               </TableHeader>
@@ -450,7 +451,7 @@ export default function HRPage() {
                       </div>
                     </TableCell>
                     <TableCell className="text-muted-foreground whitespace-nowrap">
-                      {h.dept}
+                      {koreanLabel(h.dept)}
                     </TableCell>
                     <TableCell className="text-muted-foreground tabular-nums whitespace-nowrap">
                       {h.start}
@@ -460,7 +461,7 @@ export default function HRPage() {
                         variant="secondary"
                         className={EMPLOYMENT_BADGE[h.type]}
                       >
-                        {h.type}
+                        {koreanLabel(h.type)}
                       </Badge>
                     </TableCell>
                     <TableCell className="pr-6 text-right">
@@ -468,37 +469,37 @@ export default function HRPage() {
                         <DropdownMenuTrigger asChild>
                           <Button variant="ghost" size="icon">
                             <IconDotsVertical className="size-4" />
-                            <span className="sr-only">{h.name} actions</span>
+                            <span className="sr-only">{h.name} 작업 메뉴</span>
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
                           <DropdownMenuItem
                             onSelect={() =>
-                              toast(`Opening ${h.name}'s profile`, {
-                                description: `${h.role} · ${h.dept}`,
+                              toast(`${h.name}님의 프로필 열기`, {
+                                description: `${h.role} · ${koreanLabel(h.dept)}`,
                               })
                             }
                           >
-                            <IconUserCircle className="size-4" /> View profile
+                            <IconUserCircle className="size-4" /> 프로필 보기
                           </DropdownMenuItem>
                           <DropdownMenuItem
                             onSelect={() =>
-                              toast.success("Message started", {
-                                description: `Draft to ${h.name} is ready.`,
+                              toast.success("메시지 작성을 시작했습니다", {
+                                description: `${h.name}님에게 보낼 메시지 초안을 준비했습니다.`,
                               })
                             }
                           >
-                            <IconMessage className="size-4" /> Message
+                            <IconMessage className="size-4" /> 메시지 보내기
                           </DropdownMenuItem>
                           <DropdownMenuSeparator />
                           <DropdownMenuItem
                             onSelect={() =>
-                              toast("Assigned to onboarding", {
-                                description: `${h.name} added to the day-one checklist.`,
+                              toast("온보딩을 시작했습니다", {
+                                description: `${h.name}님을 입사 첫날 체크리스트에 추가했습니다.`,
                               })
                             }
                           >
-                            <IconBriefcase className="size-4" /> Start onboarding
+                            <IconBriefcase className="size-4" /> 온보딩 시작
                           </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
@@ -513,8 +514,8 @@ export default function HRPage() {
         <div className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle>Hiring Pipeline</CardTitle>
-              <CardDescription>Candidates by stage this quarter</CardDescription>
+              <CardTitle>채용 진행 현황</CardTitle>
+              <CardDescription>이번 분기 단계별 지원자 수</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               {PIPELINE.map((s) => {
@@ -526,7 +527,7 @@ export default function HRPage() {
                         className="size-2.5 shrink-0 rounded-full"
                         style={{ backgroundColor: s.color }}
                       />
-                      <span className="font-medium">{s.stage}</span>
+                      <span className="font-medium">{koreanLabel(s.stage)}</span>
                       <span className="ms-auto tabular-nums text-muted-foreground">
                         {s.count.toLocaleString()}
                       </span>
@@ -540,7 +541,7 @@ export default function HRPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Time-off Requests</CardTitle>
+              <CardTitle>휴가 신청</CardTitle>
               <CardDescription>
                 {pendingTimeOff > 0
                   ? `${pendingTimeOff} awaiting your approval`
@@ -566,7 +567,7 @@ export default function HRPage() {
                           variant="secondary"
                           className={TIMEOFF_BADGE[t.type]}
                         >
-                          {t.type}
+                          {koreanLabel(t.type)}
                         </Badge>
                       </div>
                       <p className="truncate text-xs text-muted-foreground tabular-nums">
@@ -578,7 +579,7 @@ export default function HRPage() {
                         variant="secondary"
                         className="shrink-0 gap-1 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
                       >
-                        <IconCheck className="size-3.5" /> Approved
+                        <IconCheck className="size-3.5" /> 승인됨
                       </Badge>
                     ) : (
                       <Button
@@ -587,7 +588,7 @@ export default function HRPage() {
                         className="shrink-0"
                         onClick={() => approveTimeOff(t)}
                       >
-                        Approve
+                        승인
                       </Button>
                     )}
                   </div>
@@ -609,15 +610,14 @@ export default function HRPage() {
         <DialogContent>
           <form onSubmit={handleAdd}>
             <DialogHeader>
-              <DialogTitle>Add employee</DialogTitle>
+              <DialogTitle>직원 추가</DialogTitle>
               <DialogDescription>
-                Create a record for a new team member. They will appear at the
-                top of Recent Hires.
+                새 팀원을 등록하면 최근 입사자 목록 상단에 표시됩니다.
               </DialogDescription>
             </DialogHeader>
             <div className="grid gap-4 py-4">
               <div className="space-y-2">
-                <Label htmlFor="emp-name">Full name</Label>
+                <Label htmlFor="emp-name">이름</Label>
                 <Input
                   id="emp-name"
                   value={name}
@@ -627,18 +627,18 @@ export default function HRPage() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="emp-role">Role</Label>
+                <Label htmlFor="emp-role">역할</Label>
                 <Input
                   id="emp-role"
                   value={role}
                   onChange={(e) => setRole(e.target.value)}
-                  placeholder="Product Manager"
+                  placeholder="제품 관리자"
                   autoComplete="off"
                 />
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <Label htmlFor="emp-dept">Department</Label>
+                  <Label htmlFor="emp-dept">부서</Label>
                   <Select
                     value={dept}
                     onValueChange={(v) => setDept(v as Department)}
@@ -649,14 +649,14 @@ export default function HRPage() {
                     <SelectContent>
                       {DEPARTMENTS.map((d) => (
                         <SelectItem key={d} value={d}>
-                          {d}
+                          {koreanLabel(d)}
                         </SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="emp-type">Employment type</Label>
+                  <Label htmlFor="emp-type">고용 형태</Label>
                   <Select
                     value={type}
                     onValueChange={(v) => setType(v as EmploymentType)}
@@ -665,15 +665,15 @@ export default function HRPage() {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="Full-time">Full-time</SelectItem>
-                      <SelectItem value="Contract">Contract</SelectItem>
-                      <SelectItem value="Intern">Intern</SelectItem>
+                      <SelectItem value="Full-time">정규직</SelectItem>
+                      <SelectItem value="Contract">계약직</SelectItem>
+                      <SelectItem value="Intern">인턴</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="emp-start">Start date</Label>
+                <Label htmlFor="emp-start">입사일</Label>
                 <Input
                   id="emp-start"
                   type="date"
@@ -687,11 +687,11 @@ export default function HRPage() {
             <DialogFooter>
               <DialogClose asChild>
                 <Button type="button" variant="outline">
-                  Cancel
+                  취소
                 </Button>
               </DialogClose>
               <Button type="submit">
-                <IconUserPlus className="size-4" /> Add employee
+                <IconUserPlus className="size-4" /> 직원 추가
               </Button>
             </DialogFooter>
           </form>

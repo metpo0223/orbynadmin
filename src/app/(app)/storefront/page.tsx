@@ -1,5 +1,7 @@
 "use client";
 
+import { commerceLabel } from "@/app/(app)/orders/commerce-labels";
+
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
@@ -70,17 +72,17 @@ export default function StorefrontPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Storefront"
-        description="Browse the catalog the way your customers see it."
+        title="스토어"
+        description="고객에게 표시되는 상품 목록을 둘러보세요."
       >
         <Button variant="outline" asChild>
           <Link href="/products">
-            <IconListDetails className="size-4" /> List view
+            <IconListDetails className="size-4" /> 목록 보기
           </Link>
         </Button>
         <Button asChild>
           <Link href="/products/new">
-            <IconPlus className="size-4" /> Add product
+            <IconPlus className="size-4" /> 상품 추가
           </Link>
         </Button>
       </PageHeader>
@@ -91,26 +93,26 @@ export default function StorefrontPage() {
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search products…"
+            placeholder="상품 검색…"
             className="pl-9"
           />
         </div>
         <div className="flex items-center gap-3">
           <Select value={category} onValueChange={setCategory}>
             <SelectTrigger className="w-full sm:w-44">
-              <SelectValue placeholder="Category" />
+              <SelectValue placeholder="카테고리" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All categories</SelectItem>
+              <SelectItem value="all">전체 카테고리</SelectItem>
               {categories.map((c) => (
                 <SelectItem key={c} value={c}>
-                  {c}
+                  {commerceLabel(c)}
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
           <p className="hidden text-sm text-muted-foreground sm:block">
-            {filtered.length} item{filtered.length === 1 ? "" : "s"}
+            {filtered.length}개
           </p>
         </div>
       </div>
@@ -119,7 +121,7 @@ export default function StorefrontPage() {
         <Card>
           <CardContent className="py-16 text-center text-muted-foreground">
             <IconPackage className="mx-auto mb-2 size-6 opacity-50" />
-            No products match your filters.
+            조건에 맞는 상품이 없습니다.
           </CardContent>
         </Card>
       ) : (
@@ -145,18 +147,18 @@ export default function StorefrontPage() {
                       className="absolute top-2 right-2 size-8 bg-background/80 backdrop-blur-sm hover:bg-background"
                     >
                       <IconDotsVertical className="size-4" />
-                      <span className="sr-only">Product actions</span>
+                      <span className="sr-only">상품 작업</span>
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
                     <DropdownMenuItem asChild>
                       <Link href={`/products/${p.id}`}>
-                        <IconEye className="size-4" /> View
+                        <IconEye className="size-4" /> 보기
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
                       <Link href={`/products/${p.id}/edit`}>
-                        <IconPencil className="size-4" /> Edit
+                        <IconPencil className="size-4" /> 수정
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
@@ -164,7 +166,7 @@ export default function StorefrontPage() {
                       variant="destructive"
                       onSelect={() => setDeleteTarget(p)}
                     >
-                      <IconTrash className="size-4" /> Delete
+                      <IconTrash className="size-4" /> 삭제
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -175,10 +177,10 @@ export default function StorefrontPage() {
                     variant="secondary"
                     className="bg-blue-500/10 text-blue-600 dark:text-blue-400"
                   >
-                    {p.category}
+                    {commerceLabel(p.category)}
                   </Badge>
                   <Badge variant="secondary" className={statusStyles[p.status]}>
-                    {p.status}
+                    {commerceLabel(p.status)}
                   </Badge>
                 </div>
                 <CardTitle className="pt-1 text-base">
@@ -195,7 +197,7 @@ export default function StorefrontPage() {
                   ${p.price.toLocaleString()}
                 </span>
                 <span className="text-xs text-muted-foreground tabular-nums">
-                  {p.sold.toLocaleString()} sold
+                  {p.sold.toLocaleString()}개 판매
                 </span>
               </CardFooter>
             </Card>
@@ -211,7 +213,7 @@ export default function StorefrontPage() {
         name={deleteTarget?.name ?? "product"}
         description={
           deleteTarget
-            ? `This will permanently remove ${deleteTarget.name} (${deleteTarget.id}) from your catalog. This action cannot be undone.`
+            ? `${deleteTarget.name} (${deleteTarget.id}) 상품이 카탈로그에서 영구 삭제됩니다. 이 작업은 되돌릴 수 없습니다.`
             : undefined
         }
         onConfirm={() => {

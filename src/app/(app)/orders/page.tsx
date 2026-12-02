@@ -1,5 +1,7 @@
 "use client";
 
+import { commerceLabel } from "@/app/(app)/orders/commerce-labels";
+
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
@@ -103,24 +105,24 @@ export default function OrdersPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Orders"
-        description="Track and manage every transaction in your store."
+        title="주문"
+        description="스토어의 주문과 결제 내역을 확인하고 관리하세요."
       >
         <Button size="sm" asChild>
           <Link href="/orders/new">
-            <IconPlus className="size-4" /> Create order
+            <IconPlus className="size-4" /> 주문 등록
           </Link>
         </Button>
       </PageHeader>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <SummaryTile label="Total orders" value={stats.total.toLocaleString()} />
+        <SummaryTile label="전체 주문" value={stats.total.toLocaleString()} />
         <SummaryTile
-          label="Revenue"
+          label="매출"
           value={`$${stats.revenue.toLocaleString()}`}
         />
-        <SummaryTile label="Pending" value={stats.pending.toLocaleString()} />
-        <SummaryTile label="Refunded" value={stats.refunded.toLocaleString()} />
+        <SummaryTile label="대기 중" value={stats.pending.toLocaleString()} />
+        <SummaryTile label="환불 완료" value={stats.refunded.toLocaleString()} />
       </div>
 
       <Card>
@@ -137,7 +139,7 @@ export default function OrdersPage() {
                 <TabsList>
                   {tabs.map((t) => (
                     <TabsTrigger key={t} value={t}>
-                      {t}
+                      {commerceLabel(t)}
                     </TabsTrigger>
                   ))}
                 </TabsList>
@@ -151,7 +153,7 @@ export default function OrdersPage() {
                   setSearch(e.target.value);
                   setPage(1);
                 }}
-                placeholder="Search orders…"
+                placeholder="주문 검색…"
                 className="pl-9"
               />
             </div>
@@ -161,13 +163,13 @@ export default function OrdersPage() {
             <Table className="min-w-[860px]">
               <TableHeader>
                 <TableRow>
-                  <TableHead className="pl-6">Order</TableHead>
-                  <TableHead>Customer</TableHead>
-                  <TableHead>Product</TableHead>
-                  <TableHead>Date</TableHead>
-                  <TableHead>Method</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead className="text-right">Amount</TableHead>
+                  <TableHead className="pl-6">주문</TableHead>
+                  <TableHead>고객</TableHead>
+                  <TableHead>상품</TableHead>
+                  <TableHead>날짜</TableHead>
+                  <TableHead>결제 수단</TableHead>
+                  <TableHead>상태</TableHead>
+                  <TableHead className="text-right">금액</TableHead>
                   <TableHead className="w-10 pr-6" />
                 </TableRow>
               </TableHeader>
@@ -207,7 +209,7 @@ export default function OrdersPage() {
                         variant="secondary"
                         className={statusStyles[o.status]}
                       >
-                        {o.status}
+                        {commerceLabel(o.status)}
                       </Badge>
                     </TableCell>
                     <TableCell className="text-right font-medium tabular-nums">
@@ -218,18 +220,18 @@ export default function OrdersPage() {
                         <DropdownMenuTrigger asChild>
                           <Button variant="ghost" size="icon" className="size-8">
                             <IconDotsVertical className="size-4" />
-                            <span className="sr-only">Order actions</span>
+                            <span className="sr-only">주문 작업</span>
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
                           <DropdownMenuItem asChild>
                             <Link href={`/orders/${o.id.replace("#", "")}`}>
-                              <IconEye className="size-4" /> View
+                              <IconEye className="size-4" /> 보기
                             </Link>
                           </DropdownMenuItem>
                           <DropdownMenuItem asChild>
                             <Link href={`/orders/${o.id.replace("#", "")}`}>
-                              <IconPencil className="size-4" /> Edit
+                              <IconPencil className="size-4" /> 수정
                             </Link>
                           </DropdownMenuItem>
                           <DropdownMenuSeparator />
@@ -237,7 +239,7 @@ export default function OrdersPage() {
                             variant="destructive"
                             onClick={() => setDeleteId(o.id)}
                           >
-                            <IconTrash className="size-4" /> Delete
+                            <IconTrash className="size-4" /> 삭제
                           </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
@@ -251,7 +253,7 @@ export default function OrdersPage() {
                       className="py-12 text-center text-muted-foreground"
                     >
                       <IconReceipt className="mx-auto mb-2 size-6 opacity-50" />
-                      No orders match your filters.
+                      조건에 맞는 주문이 없습니다.
                     </TableCell>
                   </TableRow>
                 )}
@@ -261,7 +263,7 @@ export default function OrdersPage() {
 
           <div className="flex flex-col gap-3 px-6 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-muted-foreground">
-              Showing {showingFrom}–{showingTo} of {filtered.length}
+              전체 {filtered.length}건 중 {showingFrom}~{showingTo}건
             </p>
             <div className="flex items-center gap-2">
               <Button
@@ -270,10 +272,10 @@ export default function OrdersPage() {
                 disabled={currentPage <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
               >
-                <IconChevronLeft className="size-4" /> Prev
+                <IconChevronLeft className="size-4" /> 이전
               </Button>
               <span className="text-sm text-muted-foreground">
-                Page {currentPage} of {totalPages}
+                페이지 {currentPage} / {totalPages}
               </span>
               <Button
                 variant="outline"
@@ -281,7 +283,7 @@ export default function OrdersPage() {
                 disabled={currentPage >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               >
-                Next <IconChevronRight className="size-4" />
+                다음 <IconChevronRight className="size-4" />
               </Button>
             </div>
           </div>
@@ -292,7 +294,7 @@ export default function OrdersPage() {
         open={deleteId !== null}
         onOpenChange={(o) => !o && setDeleteId(null)}
         name={deleteId ?? "order"}
-        description={`This will permanently remove order ${deleteId ?? ""} and its line items. This action cannot be undone.`}
+        description={`${deleteId ?? ""} 주문과 모든 항목이 영구 삭제됩니다. 이 작업은 되돌릴 수 없습니다.`}
         onConfirm={() => {
           setRows((prev) => prev.filter((o) => o.id !== deleteId));
           setDeleteId(null);

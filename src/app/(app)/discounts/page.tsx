@@ -1,5 +1,7 @@
 "use client";
 
+import { commerceLabel } from "@/app/(app)/orders/commerce-labels";
+
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import {
@@ -87,11 +89,11 @@ const statusStyles: Record<Coupon["status"], string> = {
 };
 
 function formatValue(c: Coupon) {
-  return c.type === "percentage" ? `${c.value}% off` : `$${c.value} off`;
+  return c.type === "percentage" ? `${c.value}% 할인` : `$${c.value} 할인`;
 }
 
 function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-US", {
+  return new Date(iso).toLocaleDateString("ko-KR", {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -158,7 +160,7 @@ export default function DiscountsPage() {
 
   function copyCode(code: string) {
     navigator.clipboard?.writeText(code).catch(() => {});
-    toast.success("Code copied", { description: `“${code}” is on your clipboard.` });
+    toast.success("코드를 복사했습니다", { description: `‘${code}’ 코드를 클립보드에 복사했습니다.` });
   }
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -180,7 +182,7 @@ export default function DiscountsPage() {
             : c
         )
       );
-      toast.success("Discount updated", { description: `“${code}” was saved.` });
+      toast.success("할인을 수정했습니다", { description: `‘${code}’ 코드를 저장했습니다.` });
     } else {
       const newCoupon: Coupon = {
         id: `DSC-${Date.now()}`,
@@ -194,7 +196,7 @@ export default function DiscountsPage() {
         status,
       };
       setRows((prev) => [newCoupon, ...prev]);
-      toast.success("Discount created", { description: `“${code}” is now live.` });
+      toast.success("할인을 만들었습니다", { description: `‘${code}’ 코드를 사용할 수 있습니다.` });
     }
     setFormOpen(false);
     setEditing(null);
@@ -203,37 +205,37 @@ export default function DiscountsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Discounts"
-        description="Create and manage coupon codes and promotional offers."
+        title="할인"
+        description="쿠폰 코드와 할인 혜택을 만들고 관리하세요."
       >
         <Button onClick={openCreate}>
-          <IconPlus className="size-4" /> Create discount
+          <IconPlus className="size-4" /> 할인 만들기
         </Button>
       </PageHeader>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Tile
-          label="Active"
+          label="활성"
           value={stats.active.toLocaleString()}
-          hint="Currently redeemable"
+          hint="현재 사용 가능"
           icon={IconDiscount2}
         />
         <Tile
-          label="Scheduled"
+          label="예정"
           value={stats.scheduled.toLocaleString()}
-          hint="Launching soon"
+          hint="곧 시작"
           icon={IconCalendarEvent}
         />
         <Tile
-          label="Redemptions"
+          label="사용 횟수"
           value={stats.redemptions.toLocaleString()}
-          hint="All-time uses"
+          hint="전체 기간 사용 횟수"
           icon={IconReceipt}
         />
         <Tile
-          label="Revenue impact"
+          label="할인 적용 매출"
           value={`$${Math.round(stats.revenueImpact).toLocaleString()}`}
-          hint="Estimated discount given"
+          hint="예상 할인 제공 금액"
           icon={IconCurrencyDollar}
         />
       </div>
@@ -241,9 +243,9 @@ export default function DiscountsPage() {
       <Card>
         <CardContent className="space-y-4 px-0">
           <div className="flex items-center justify-between px-6">
-            <p className="text-sm font-medium">All discounts</p>
+            <p className="text-sm font-medium">전체 할인</p>
             <p className="text-sm text-muted-foreground">
-              {rows.length} code{rows.length === 1 ? "" : "s"}
+              코드 {rows.length}개
             </p>
           </div>
 
@@ -251,12 +253,12 @@ export default function DiscountsPage() {
             <Table className="min-w-[820px]">
               <TableHeader>
                 <TableRow>
-                  <TableHead className="pl-6">Code</TableHead>
-                  <TableHead>Type</TableHead>
-                  <TableHead>Value</TableHead>
-                  <TableHead className="w-48">Usage</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Duration</TableHead>
+                  <TableHead className="pl-6">코드</TableHead>
+                  <TableHead>유형</TableHead>
+                  <TableHead>할인 값</TableHead>
+                  <TableHead className="w-48">사용 횟수</TableHead>
+                  <TableHead>상태</TableHead>
+                  <TableHead>기간</TableHead>
                   <TableHead className="w-10 pr-6" />
                 </TableRow>
               </TableHeader>
@@ -279,7 +281,7 @@ export default function DiscountsPage() {
                         </div>
                       </TableCell>
                       <TableCell className="text-muted-foreground capitalize">
-                        {c.type}
+                        {commerceLabel(c.type)}
                       </TableCell>
                       <TableCell className="font-medium tabular-nums">
                         {formatValue(c)}
@@ -299,7 +301,7 @@ export default function DiscountsPage() {
                       </TableCell>
                       <TableCell>
                         <Badge variant="secondary" className={statusStyles[c.status]}>
-                          {c.status}
+                          {commerceLabel(c.status)}
                         </Badge>
                       </TableCell>
                       <TableCell className="text-muted-foreground tabular-nums">
@@ -312,22 +314,22 @@ export default function DiscountsPage() {
                           <DropdownMenuTrigger asChild>
                             <Button variant="ghost" size="icon" className="size-8">
                               <IconDotsVertical className="size-4" />
-                              <span className="sr-only">Actions</span>
+                              <span className="sr-only">작업</span>
                             </Button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end">
                             <DropdownMenuItem onSelect={() => openEdit(c)}>
-                              <IconPencil className="size-4" /> Edit
+                              <IconPencil className="size-4" /> 수정
                             </DropdownMenuItem>
                             <DropdownMenuItem onSelect={() => copyCode(c.code)}>
-                              <IconCopy className="size-4" /> Copy code
+                              <IconCopy className="size-4" /> 코드 복사
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem
                               variant="destructive"
                               onSelect={() => setDeleteId(c.id)}
                             >
-                              <IconTrash className="size-4" /> Delete
+                              <IconTrash className="size-4" /> 삭제
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
@@ -342,7 +344,7 @@ export default function DiscountsPage() {
                       className="py-12 text-center text-muted-foreground"
                     >
                       <IconTicket className="mx-auto mb-2 size-6 opacity-50" />
-                      No discounts yet. Create your first code.
+                      등록된 할인이 없습니다. 첫 할인 코드를 만들어 보세요.
                     </TableCell>
                   </TableRow>
                 )}
@@ -363,21 +365,21 @@ export default function DiscountsPage() {
           <form onSubmit={handleSubmit} key={editing?.id ?? "new"}>
             <DialogHeader>
               <DialogTitle>
-                {editing ? "Edit discount" : "Create discount"}
+                {editing ? "할인 수정" : "할인 만들기"}
               </DialogTitle>
               <DialogDescription>
                 {editing
-                  ? "Update the details of this coupon code."
-                  : "Set up a new coupon code and its redemption rules."}
+                  ? "쿠폰 코드 정보를 수정하세요."
+                  : "새 쿠폰 코드와 사용 조건을 설정하세요."}
               </DialogDescription>
             </DialogHeader>
             <div className="grid gap-4 py-4">
               <div className="space-y-2">
-                <Label htmlFor="code">Code</Label>
+                <Label htmlFor="code">코드</Label>
                 <Input
                   id="code"
                   name="code"
-                  placeholder="e.g. SUMMER25"
+                  placeholder="예: SUMMER25"
                   defaultValue={editing?.code}
                   className="font-mono uppercase"
                   required
@@ -385,19 +387,19 @@ export default function DiscountsPage() {
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <Label htmlFor="type">Type</Label>
+                  <Label htmlFor="type">유형</Label>
                   <Select name="type" defaultValue={editing?.type ?? "percentage"}>
                     <SelectTrigger id="type" className="w-full">
-                      <SelectValue placeholder="Select type" />
+                      <SelectValue placeholder="유형 선택" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="percentage">Percentage</SelectItem>
-                      <SelectItem value="fixed">Fixed amount</SelectItem>
+                      <SelectItem value="percentage">정률 할인</SelectItem>
+                      <SelectItem value="fixed">정액 할인</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="value">Value</Label>
+                  <Label htmlFor="value">할인 값</Label>
                   <Input
                     id="value"
                     name="value"
@@ -410,7 +412,7 @@ export default function DiscountsPage() {
                 </div>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="limit">Usage limit</Label>
+                <Label htmlFor="limit">사용 한도</Label>
                 <Input
                   id="limit"
                   name="limit"
@@ -423,7 +425,7 @@ export default function DiscountsPage() {
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <Label htmlFor="start">Start date</Label>
+                  <Label htmlFor="start">시작일</Label>
                   <Input
                     id="start"
                     name="start"
@@ -433,7 +435,7 @@ export default function DiscountsPage() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="end">End date</Label>
+                  <Label htmlFor="end">종료일</Label>
                   <Input
                     id="end"
                     name="end"
@@ -444,15 +446,15 @@ export default function DiscountsPage() {
                 </div>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="status">Status</Label>
+                <Label htmlFor="status">상태</Label>
                 <Select name="status" defaultValue={editing?.status ?? "Active"}>
                   <SelectTrigger id="status" className="w-full">
-                    <SelectValue placeholder="Select status" />
+                    <SelectValue placeholder="상태 선택" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="Active">Active</SelectItem>
-                    <SelectItem value="Scheduled">Scheduled</SelectItem>
-                    <SelectItem value="Expired">Expired</SelectItem>
+                    <SelectItem value="Active">활성</SelectItem>
+                    <SelectItem value="Scheduled">예정</SelectItem>
+                    <SelectItem value="Expired">만료</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -460,11 +462,11 @@ export default function DiscountsPage() {
             <DialogFooter>
               <DialogClose asChild>
                 <Button type="button" variant="outline">
-                  Cancel
+                  취소
                 </Button>
               </DialogClose>
               <Button type="submit">
-                {editing ? "Save changes" : "Create discount"}
+                {editing ? "변경 사항 저장" : "할인 만들기"}
               </Button>
             </DialogFooter>
           </form>

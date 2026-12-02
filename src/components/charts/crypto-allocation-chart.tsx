@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/chart";
 
 const config = {
-  value: { label: "Value" },
+  value: { label: "평가 금액" },
 } satisfies ChartConfig;
 
 export function CryptoAllocationChart({
@@ -27,7 +27,7 @@ export function CryptoAllocationChart({
           content={
             <ChartTooltipContent
               hideLabel
-              formatter={(v, name) => `${name}  $${Number(v).toLocaleString()}`}
+              formatter={(v, name) => `${name}  $${Number(v).toLocaleString("ko-KR")}`}
             />
           }
         />
@@ -56,7 +56,7 @@ export function CryptoAllocationChart({
                       y={(viewBox.cy || 0) + 20}
                       className="fill-muted-foreground text-xs"
                     >
-                      Total value
+                      총 평가 금액
                     </tspan>
                   </text>
                 );

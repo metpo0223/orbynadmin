@@ -1,5 +1,6 @@
 "use client";
 
+import { koreanLabel } from "@/app/(app)/dashboard/labels";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
@@ -76,7 +77,7 @@ function initials(name: string) {
 }
 
 function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-US", {
+  return new Date(iso).toLocaleDateString("ko-KR", {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -128,7 +129,7 @@ function AddTaskDialog({
   function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!title.trim()) {
-      toast.error("Task title is required");
+      toast.error("작업 제목을 입력하세요");
       return;
     }
     onCreate({ title: title.trim(), status, priority, assigneeId, points });
@@ -140,27 +141,27 @@ function AddTaskDialog({
       <DialogContent className="sm:max-w-lg">
         <form onSubmit={submit}>
           <DialogHeader>
-            <DialogTitle>New task</DialogTitle>
+            <DialogTitle>새 작업</DialogTitle>
             <DialogDescription>
-              Add a task to this project&apos;s board.
+              이 프로젝트 보드에 작업을 추가하세요.
             </DialogDescription>
           </DialogHeader>
 
           <div className="grid gap-4 py-4">
             <div className="grid gap-2">
-              <Label htmlFor="task-title">Title</Label>
+              <Label htmlFor="task-title">제목</Label>
               <Input
                 id="task-title"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="e.g. Wire up empty states"
+                placeholder="예시. 빈 화면 연결"
                 autoFocus
               />
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="grid gap-2">
-                <Label htmlFor="task-status">Status</Label>
+                <Label htmlFor="task-status">상태</Label>
                 <Select
                   value={status}
                   onValueChange={(v) => setStatus(v as TaskStatus)}
@@ -171,7 +172,7 @@ function AddTaskDialog({
                   <SelectContent>
                     {TASK_STATUSES.map((s) => (
                       <SelectItem key={s} value={s}>
-                        {s}
+                        {koreanLabel(s)}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -179,7 +180,7 @@ function AddTaskDialog({
               </div>
 
               <div className="grid gap-2">
-                <Label htmlFor="task-priority">Priority</Label>
+                <Label htmlFor="task-priority">우선순위</Label>
                 <Select
                   value={priority}
                   onValueChange={(v) => setPriority(v as TaskPriority)}
@@ -190,7 +191,7 @@ function AddTaskDialog({
                   <SelectContent>
                     {TASK_PRIORITIES.map((p) => (
                       <SelectItem key={p} value={p}>
-                        {p}
+                        {koreanLabel(p)}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -198,7 +199,7 @@ function AddTaskDialog({
               </div>
 
               <div className="grid gap-2">
-                <Label htmlFor="task-assignee">Assignee</Label>
+                <Label htmlFor="task-assignee">담당자</Label>
                 <Select value={assigneeId} onValueChange={setAssigneeId}>
                   <SelectTrigger id="task-assignee">
                     <SelectValue />
@@ -214,7 +215,7 @@ function AddTaskDialog({
               </div>
 
               <div className="grid gap-2">
-                <Label htmlFor="task-points">Story points</Label>
+                <Label htmlFor="task-points">스토리 포인트</Label>
                 <Select
                   value={String(points)}
                   onValueChange={(v) => setPoints(Number(v))}
@@ -240,9 +241,9 @@ function AddTaskDialog({
               variant="outline"
               onClick={() => onOpenChange(false)}
             >
-              Cancel
+              취소
             </Button>
-            <Button type="submit">Create task</Button>
+            <Button type="submit">작업 만들기</Button>
           </DialogFooter>
         </form>
       </DialogContent>
@@ -293,21 +294,21 @@ export function ProjectDetail({ project }: { project: Project }) {
       subtasks: { total: 0, done: 0 },
     };
     setTasks((prev) => [task, ...prev]);
-    toast.success("Task created", {
-      description: `${id} · ${input.title} → ${input.status}`,
+    toast.success("작업을 만들었습니다", {
+      description: `${id} · ${input.title} → ${koreanLabel(input.status)}`,
     });
   }
 
   const actions: TaskActions = {
     onOpen: (task) =>
-      toast(`Opening ${task.id}`, { description: task.title }),
+      toast(`${task.id} 작업 열기`, { description: task.title }),
     onDuplicate: (task) => {
       const id = `${project.key}-${idRef.current++}`;
       setTasks((prev) => [
         { ...task, id, title: `${task.title} (copy)` },
         ...prev,
       ]);
-      toast.success("Task duplicated", { description: id });
+      toast.success("작업을 복제했습니다", { description: id });
     },
     onDelete: (task) => setPendingDelete(task),
   };
@@ -329,7 +330,7 @@ export function ProjectDetail({ project }: { project: Project }) {
             >
               <Link href="/projects">
                 <IconArrowLeft className="size-4" />
-                <span className="sr-only">Back to projects</span>
+                <span className="sr-only">프로젝트로 돌아가기</span>
               </Link>
             </Button>
             <div className="space-y-2">
@@ -345,7 +346,7 @@ export function ProjectDetail({ project }: { project: Project }) {
                   <span
                     className={`size-1.5 rounded-full ${STATUS_DOT[project.status]}`}
                   />
-                  {project.status}
+                  {koreanLabel(project.status)}
                 </Badge>
               </div>
               <p className="max-w-2xl text-sm text-muted-foreground">
@@ -357,10 +358,10 @@ export function ProjectDetail({ project }: { project: Project }) {
                   {formatDate(project.start)} – {formatDate(project.due)}
                 </span>
                 <span>·</span>
-                <span>{project.category}</span>
+                <span>{koreanLabel(project.category)}</span>
                 <span>·</span>
                 <span className="tabular-nums">
-                  {project.taskCounts.done}/{project.taskCounts.total} tasks done
+                  {project.taskCounts.done}/{project.taskCounts.total} 개 작업 완료
                 </span>
               </div>
             </div>
@@ -390,7 +391,7 @@ export function ProjectDetail({ project }: { project: Project }) {
                 setStarred((s) => {
                   const next = !s;
                   toast.success(
-                    next ? "Added to starred" : "Removed from starred",
+                    next ? "즐겨찾기에 추가했습니다" : "즐겨찾기에서 제거했습니다",
                     { description: project.name }
                   );
                   return next;
@@ -410,28 +411,28 @@ export function ProjectDetail({ project }: { project: Project }) {
             <Button
               variant="outline"
               onClick={() =>
-                toast.success("Share link copied", {
-                  description: `${project.key} is ready to share with your team.`,
+                toast.success("공유 링크를 복사했습니다", {
+                  description: `${project.key} 프로젝트 링크를 팀과 공유할 수 있습니다.`,
                 })
               }
             >
-              <IconShare3 className="size-4" /> Share
+              <IconShare3 className="size-4" /> 공유
             </Button>
             <Button
               variant="outline"
               size="icon"
               className="size-9"
               onClick={() =>
-                toast("Project settings", {
-                  description: `Configure ${project.name}.`,
+                toast("프로젝트 설정", {
+                  description: `${project.name} 프로젝트의 설정을 변경합니다.`,
                 })
               }
             >
               <IconSettings className="size-4" />
-              <span className="sr-only">Project settings</span>
+              <span className="sr-only">프로젝트 설정</span>
             </Button>
             <Button onClick={() => openAddTask("Todo")}>
-              <IconPlus className="size-4" /> New task
+              <IconPlus className="size-4" /> 새 작업
             </Button>
           </div>
         </div>
@@ -440,7 +441,7 @@ export function ProjectDetail({ project }: { project: Project }) {
         <div className="flex items-center gap-4 rounded-xl border bg-card px-4 py-3">
           <div className="flex items-center gap-2 text-sm font-medium">
             <span className="tabular-nums">{project.progress}%</span>
-            <span className="text-muted-foreground">complete</span>
+            <span className="text-muted-foreground">완료</span>
           </div>
           <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted">
             <div
@@ -452,7 +453,7 @@ export function ProjectDetail({ project }: { project: Project }) {
             className={`hidden size-2.5 rounded-full sm:block ${STATUS_DOT[project.status]}`}
           />
           <span className="hidden text-sm text-muted-foreground sm:block">
-            {project.status}
+            {koreanLabel(project.status)}
           </span>
         </div>
       </div>

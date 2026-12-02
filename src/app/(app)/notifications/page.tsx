@@ -132,7 +132,7 @@ export default function NotificationsPage() {
   const markAll = () => {
     if (counts.unread === 0) return;
     setItems((prev) => prev.map((n) => ({ ...n, read: true })));
-    toast.success("All notifications marked as read");
+    toast.success("모든 알림을 읽음으로 표시했습니다");
   };
 
   const setRead = (id: string, read: boolean) =>
@@ -140,21 +140,21 @@ export default function NotificationsPage() {
 
   const remove = (id: string) => {
     setItems((prev) => prev.filter((n) => n.id !== id));
-    toast.success("Notification removed");
+    toast.success("알림을 제거했습니다");
   };
 
   const tabs: { value: TabValue; label: string; count: number }[] = [
-    { value: "all", label: "All", count: counts.all },
-    { value: "unread", label: "Unread", count: counts.unread },
-    { value: "mentions", label: "Mentions", count: counts.mentions },
-    { value: "system", label: "System", count: counts.system },
+    { value: "all", label: "전체", count: counts.all },
+    { value: "unread", label: "읽지 않음", count: counts.unread },
+    { value: "mentions", label: "멘션", count: counts.mentions },
+    { value: "system", label: "시스템", count: counts.system },
   ];
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Notifications"
-        description="Mentions, comments and system activity across your workspace."
+        title="알림"
+        description="워크스페이스의 멘션, 댓글 및 시스템 활동을 확인하세요."
       >
         <Button
           variant="outline"
@@ -162,12 +162,12 @@ export default function NotificationsPage() {
           onClick={markAll}
           disabled={counts.unread === 0}
         >
-          <IconChecks className="size-4" /> Mark all as read
+          <IconChecks className="size-4" /> 모두 읽음으로 표시
         </Button>
         <Button
           variant="ghost"
           size="icon"
-          aria-label="Notification settings"
+          aria-label="알림 설정"
           asChild
         >
           <Link href="/settings">
@@ -179,19 +179,19 @@ export default function NotificationsPage() {
       <div className="grid gap-4 sm:grid-cols-3">
         <StatTile
           icon={IconBellRinging}
-          label="Unread"
+          label="읽지 않음"
           value={counts.unread}
           tint="bg-amber-500/10 text-amber-600 dark:text-amber-400"
         />
         <StatTile
           icon={IconAt}
-          label="Mentions"
+          label="멘션"
           value={counts.mentions}
           tint="bg-violet-500/10 text-violet-600 dark:text-violet-400"
         />
         <StatTile
           icon={IconShieldCheck}
-          label="System"
+          label="시스템"
           value={counts.system}
           tint="bg-slate-500/10 text-slate-600 dark:text-slate-400"
         />
@@ -219,7 +219,7 @@ export default function NotificationsPage() {
           {visible.length === 0 ? (
             <div className="flex flex-col items-center gap-2 py-16 text-center text-muted-foreground">
               <IconBellOff className="size-7 opacity-50" />
-              <p className="text-sm">You&apos;re all caught up.</p>
+              <p className="text-sm">확인할 알림이 없습니다.</p>
             </div>
           ) : (
             <div className="space-y-1">
@@ -294,17 +294,17 @@ export default function NotificationsPage() {
                           className="size-8 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100"
                         >
                           <IconDots className="size-4" />
-                          <span className="sr-only">Notification actions</span>
+                          <span className="sr-only">알림 작업 메뉴</span>
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
                         {n.read ? (
                           <DropdownMenuItem onSelect={() => setRead(n.id, false)}>
-                            <IconCircleDot className="size-4" /> Mark as unread
+                            <IconCircleDot className="size-4" /> 읽지 않음으로 표시
                           </DropdownMenuItem>
                         ) : (
                           <DropdownMenuItem onSelect={() => setRead(n.id, true)}>
-                            <IconCircleCheck className="size-4" /> Mark as read
+                            <IconCircleCheck className="size-4" /> 읽음으로 표시
                           </DropdownMenuItem>
                         )}
                         <DropdownMenuSeparator />
@@ -312,7 +312,7 @@ export default function NotificationsPage() {
                           variant="destructive"
                           onSelect={() => remove(n.id)}
                         >
-                          <IconTrash className="size-4" /> Remove
+                          <IconTrash className="size-4" /> 제거
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>

@@ -1,5 +1,6 @@
 "use client";
 
+import { koreanLabel } from "@/app/(app)/dashboard/labels";
 import Link from "next/link";
 import { toast } from "sonner";
 import {
@@ -50,36 +51,36 @@ function ChartMenu({ title }: { title: string }) {
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon">
           <IconDotsVertical className="size-4" />
-          <span className="sr-only">{title} options</span>
+          <span className="sr-only">{title} 옵션</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem
           onSelect={() =>
-            toast.success(`${title} refreshed`, {
-              description: "Showing the latest available data.",
+            toast.success(`${title} 새로고침 완료`, {
+              description: "최신 데이터를 표시했습니다.",
             })
           }
         >
-          <IconRefresh className="size-4" /> Refresh
+          <IconRefresh className="size-4" /> 새로고침
         </DropdownMenuItem>
         <DropdownMenuItem
           onSelect={() =>
-            toast.success("Chart exported", {
-              description: `${title} was saved as a PNG image.`,
+            toast.success("차트를 내보냈습니다", {
+              description: `${title} 차트를 PNG 이미지로 저장했습니다.`,
             })
           }
         >
-          <IconPhoto className="size-4" /> Download PNG
+          <IconPhoto className="size-4" /> PNG 다운로드
         </DropdownMenuItem>
         <DropdownMenuItem
           onSelect={() =>
-            toast("Opening full report", {
-              description: `Preparing a detailed ${title.toLowerCase()} report.`,
+            toast("전체 보고서 열기", {
+              description: `${title} 상세 보고서를 준비하고 있습니다.`,
             })
           }
         >
-          <IconReportAnalytics className="size-4" /> View full report
+          <IconReportAnalytics className="size-4" /> 전체 보고서 보기
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -87,34 +88,34 @@ function ChartMenu({ title }: { title: string }) {
 }
 
 const funnel = [
-  { label: "Visits", value: 94271, pct: 100 },
-  { label: "Product Views", value: 41800, pct: 44 },
-  { label: "Add to Cart", value: 12640, pct: 13 },
-  { label: "Checkout", value: 4820, pct: 5 },
-  { label: "Purchase", value: 3210, pct: 3 },
+  { label: "방문", value: 94271, pct: 100 },
+  { label: "상품 조회", value: 41800, pct: 44 },
+  { label: "장바구니 담기", value: 12640, pct: 13 },
+  { label: "결제 진행", value: 4820, pct: 5 },
+  { label: "구매 완료", value: 3210, pct: 3 },
 ];
 
 export default function EcommercePage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="E-Commerce"
-        description="Store performance, sales and fulfilment at a glance."
+        title="전자상거래"
+        description="스토어 성과, 판매 및 주문 처리 현황을 확인하세요."
       >
         <Button
           variant="outline"
           size="sm"
           onClick={() =>
-            toast.success("Exported to CSV", {
-              description: "Your store report is downloading.",
+            toast.success("CSV로 내보냈습니다", {
+              description: "스토어 보고서를 다운로드하고 있습니다.",
             })
           }
         >
-          <IconDownload className="size-4" /> Export
+          <IconDownload className="size-4" /> 내보내기
         </Button>
         <Button size="sm" asChild>
           <Link href="/products/new">
-            <IconPlus className="size-4" /> Add product
+            <IconPlus className="size-4" /> 상품 추가
           </Link>
         </Button>
       </PageHeader>
@@ -128,10 +129,10 @@ export default function EcommercePage() {
       <div className="grid gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle>Revenue &amp; Profit</CardTitle>
-            <CardDescription>Monthly performance for the past year</CardDescription>
+            <CardTitle>매출과 이익</CardTitle>
+            <CardDescription>최근 1년의 월별 실적</CardDescription>
             <CardAction>
-              <ChartMenu title="Revenue & Profit" />
+              <ChartMenu title="매출과 이익" />
             </CardAction>
           </CardHeader>
           <CardContent>
@@ -141,8 +142,8 @@ export default function EcommercePage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Sales by Category</CardTitle>
-            <CardDescription>Share of revenue this month</CardDescription>
+            <CardTitle>카테고리별 매출</CardTitle>
+            <CardDescription>이번 달 매출 비중</CardDescription>
           </CardHeader>
           <CardContent>
             <CategoryBarChart />
@@ -153,12 +154,12 @@ export default function EcommercePage() {
       <div className="grid gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle>Recent Orders</CardTitle>
-            <CardDescription>Latest transactions from your store</CardDescription>
+            <CardTitle>최근 주문</CardTitle>
+            <CardDescription>스토어의 최근 거래 내역</CardDescription>
             <CardAction>
               <Button variant="ghost" size="sm" asChild>
                 <Link href="/orders">
-                  View all <IconArrowUpRight className="size-4" />
+                  전체 보기 <IconArrowUpRight className="size-4" />
                 </Link>
               </Button>
             </CardAction>
@@ -167,10 +168,10 @@ export default function EcommercePage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="pl-6">Order</TableHead>
-                  <TableHead>Customer</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead className="pr-6 text-right">Amount</TableHead>
+                  <TableHead className="pl-6">주문</TableHead>
+                  <TableHead>고객</TableHead>
+                  <TableHead>상태</TableHead>
+                  <TableHead className="pr-6 text-right">금액</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -203,8 +204,8 @@ export default function EcommercePage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Top Products</CardTitle>
-            <CardDescription>Best sellers by revenue this month</CardDescription>
+            <CardTitle>인기 상품</CardTitle>
+            <CardDescription>이번 달 매출 상위 상품</CardDescription>
           </CardHeader>
           <CardContent className="space-y-0.5">
             {topProducts
@@ -231,7 +232,7 @@ export default function EcommercePage() {
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium">{p.name}</p>
                     <p className="truncate text-xs text-muted-foreground">
-                      {p.category} · {p.sold.toLocaleString()} sold
+                      {p.category} · {p.sold.toLocaleString()} 개 판매
                     </p>
                   </div>
                   <div className="shrink-0 text-right">
@@ -251,9 +252,9 @@ export default function EcommercePage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Conversion Funnel</CardTitle>
+          <CardTitle>구매 전환 단계</CardTitle>
           <CardDescription>
-            From first visit to completed purchase this month
+            이번 달 첫 방문부터 구매 완료까지의 전환 현황
           </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4 sm:grid-cols-3 lg:grid-cols-5">
@@ -289,7 +290,7 @@ function StatusBadge({ status }: { status: string }) {
   };
   return (
     <Badge variant="secondary" className={map[status]}>
-      {status}
+      {koreanLabel(status)}
     </Badge>
   );
 }

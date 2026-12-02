@@ -64,11 +64,11 @@ type Task = {
 type Column = { id: string; name: string; accent: string; tasks: Task[] };
 
 const labels = {
-  design: { text: "Design", className: "bg-violet-500/10 text-violet-600 dark:text-violet-400" },
-  feature: { text: "Feature", className: "bg-blue-500/10 text-blue-600 dark:text-blue-400" },
-  bug: { text: "Bug", className: "bg-rose-500/10 text-rose-600 dark:text-rose-400" },
-  research: { text: "Research", className: "bg-amber-500/10 text-amber-600 dark:text-amber-400" },
-  infra: { text: "Infra", className: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" },
+  design: { text: "디자인", className: "bg-violet-500/10 text-violet-600 dark:text-violet-400" },
+  feature: { text: "기능", className: "bg-blue-500/10 text-blue-600 dark:text-blue-400" },
+  bug: { text: "버그", className: "bg-rose-500/10 text-rose-600 dark:text-rose-400" },
+  research: { text: "조사", className: "bg-amber-500/10 text-amber-600 dark:text-amber-400" },
+  infra: { text: "인프라", className: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" },
 };
 
 type LabelKey = keyof typeof labels;
@@ -78,6 +78,8 @@ const priorityStyles: Record<Priority, string> = {
   Medium: "text-amber-600 dark:text-amber-400",
   Low: "text-slate-500 dark:text-slate-400",
 };
+
+const priorityLabels: Record<Priority, string> = { Low: "낮음", Medium: "보통", High: "높음" };
 
 const priorities: Priority[] = ["Low", "Medium", "High"];
 
@@ -106,41 +108,41 @@ function task(
 const initialColumns: Column[] = [
   {
     id: "backlog",
-    name: "Backlog",
+    name: "대기",
     accent: "bg-slate-400",
     tasks: [
-      task("t1", "Audit onboarding funnel", "Identify drop-off points in the signup flow and document friction.", labels.research, "Medium", 3, 4, 0),
-      task("t2", "Dark mode contrast pass", "Fix low-contrast tokens on settings and billing pages.", labels.bug, "Low", 7, 2, 1),
-      task("t3", "SSO for Enterprise plan", "Scope SAML + SCIM provisioning requirements.", labels.feature, "High", 11, 5, 3),
+      task("t1", "온보딩 퍼널 점검", "가입 과정의 이탈 지점을 파악하고 불편 사항을 기록합니다.", labels.research, "Medium", 3, 4, 0),
+      task("t2", "다크 모드 대비 검토", "설정과 결제 페이지의 대비가 낮은 토큰을 수정합니다.", labels.bug, "Low", 7, 2, 1),
+      task("t3", "엔터프라이즈 요금제의 SSO", "SAML 및 SCIM 프로비저닝 요구사항을 정리합니다.", labels.feature, "High", 11, 5, 3),
     ],
   },
   {
     id: "progress",
-    name: "In Progress",
+    name: "진행 중",
     accent: "bg-blue-500",
     tasks: [
-      task("t4", "Redesign analytics dashboard", "New layout with saved views and comparison mode.", labels.design, "High", 1, 8, 6),
-      task("t5", "Rate limit public API", "Add token-bucket limiting with per-key quotas.", labels.infra, "Medium", 9, 3, 1),
-      task("t6", "Bulk CSV import", "Allow customers to import contacts from a CSV file.", labels.feature, "Medium", 4, 2, 0),
+      task("t4", "분석 대시보드 개편", "저장한 보기와 비교 모드를 지원하는 새 레이아웃입니다.", labels.design, "High", 1, 8, 6),
+      task("t5", "공개 API 요청 제한", "키별 할당량과 토큰 버킷 방식의 요청 제한을 적용합니다.", labels.infra, "Medium", 9, 3, 1),
+      task("t6", "CSV 일괄 가져오기", "고객이 CSV 파일에서 연락처를 가져올 수 있게 합니다.", labels.feature, "Medium", 4, 2, 0),
     ],
   },
   {
     id: "review",
-    name: "In Review",
+    name: "검토 중",
     accent: "bg-amber-500",
     tasks: [
-      task("t7", "Billing webhook refactor", "Consolidate Stripe event handlers and add retries.", labels.infra, "High", 6, 4, 2),
-      task("t8", "Notification center UI", "Grouped notifications with read/unread states.", labels.design, "Medium", 13, 6, 4),
+      task("t7", "결제 웹훅 리팩터링", "Stripe 이벤트 처리기를 통합하고 재시도를 추가합니다.", labels.infra, "High", 6, 4, 2),
+      task("t8", "알림 센터 UI", "알림을 그룹으로 묶고 읽음 상태를 표시합니다.", labels.design, "Medium", 13, 6, 4),
     ],
   },
   {
     id: "done",
-    name: "Done",
+    name: "완료",
     accent: "bg-emerald-500",
     tasks: [
-      task("t9", "Fix auth redirect loop", "Resolve infinite redirect after session expiry.", labels.bug, "High", 2, 9, 0),
-      task("t10", "Faster global search", "Index migration cut query latency by 3x.", labels.feature, "Medium", 8, 1, 2),
-      task("t11", "Update pricing page", "Refresh copy and add the annual toggle.", labels.design, "Low", 5, 3, 1),
+      task("t9", "인증 리디렉션 반복 수정", "세션 만료 후 리디렉션이 반복되는 문제를 해결합니다.", labels.bug, "High", 2, 9, 0),
+      task("t10", "통합 검색 속도 개선", "인덱스 마이그레이션으로 쿼리 지연 시간을 3분의 1로 줄였습니다.", labels.feature, "Medium", 8, 1, 2),
+      task("t11", "요금 페이지 업데이트", "문구를 수정하고 연간 결제 전환 옵션을 추가합니다.", labels.design, "Low", 5, 3, 1),
     ],
   },
 ];
@@ -171,7 +173,7 @@ export default function KanbanPage() {
     const newTask: Task = {
       id: `t-${Date.now()}`,
       title: t,
-      description: description.trim() || "No description yet.",
+      description: description.trim() || "아직 설명이 없습니다.",
       label: labels[labelKey],
       priority,
       assignee: customers[0],
@@ -185,17 +187,17 @@ export default function KanbanPage() {
     );
     setAddOpen(false);
     const columnName = columns.find((c) => c.id === addColumn)?.name ?? "board";
-    toast.success("Task added", { description: `“${t}” added to ${columnName}.` });
+    toast.success("작업을 추가했습니다.", { description: `‘${t}’ 작업을 ${columnName}에 추가했습니다.` });
   }
 
   function duplicateTask(columnId: string, source: Task) {
-    const copy: Task = { ...source, id: `t-${Date.now()}`, title: `${source.title} (copy)` };
+    const copy: Task = { ...source, id: `t-${Date.now()}`, title: `${source.title} (사본)` };
     setColumns((prev) =>
       prev.map((c) =>
         c.id === columnId ? { ...c, tasks: [copy, ...c.tasks] } : c,
       ),
     );
-    toast.success("Task duplicated");
+    toast.success("작업을 복제했습니다.");
   }
 
   function deleteTask(columnId: string, taskId: string) {
@@ -204,23 +206,23 @@ export default function KanbanPage() {
         c.id === columnId ? { ...c, tasks: c.tasks.filter((t) => t.id !== taskId) } : c,
       ),
     );
-    toast.success("Task deleted");
+    toast.success("작업을 삭제했습니다.");
   }
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Board" description="Track work across your team's pipeline.">
+      <PageHeader title="보드" description="팀의 작업 진행 상태를 단계별로 확인하세요.">
         <Button
           variant="outline"
           size="sm"
           onClick={() =>
-            toast("Filters", { description: "Filter presets aren't available in the demo." })
+            toast("필터", { description: "데모에서는 필터 프리셋을 사용할 수 없습니다." })
           }
         >
-          <IconFilter className="size-4" /> Filter
+          <IconFilter className="size-4" /> 필터
         </Button>
         <Button size="sm" onClick={() => openAdd(columns[0].id)}>
-          <IconPlus className="size-4" /> New task
+          <IconPlus className="size-4" /> 새 작업
         </Button>
       </PageHeader>
 
@@ -238,29 +240,29 @@ export default function KanbanPage() {
                 size="icon"
                 className="ml-auto size-7"
                 onClick={() => openAdd(col.id)}
-                aria-label={`Add task to ${col.name}`}
+                aria-label={`${col.name}에 작업 추가`}
               >
                 <IconPlus className="size-4" />
               </Button>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" size="icon" className="size-7" aria-label={`${col.name} list actions`}>
+                  <Button variant="ghost" size="icon" className="size-7" aria-label={`${col.name} 목록 메뉴`}>
                     <IconDotsVertical className="size-4" />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-44">
                   <DropdownMenuItem onClick={() => openAdd(col.id)}>
-                    <IconPlus className="size-4" /> Add task
+                    <IconPlus className="size-4" /> 작업 추가
                   </DropdownMenuItem>
                   <DropdownMenuItem
-                    onClick={() => toast("Rename list", { description: `Renaming “${col.name}”.` })}
+                    onClick={() => toast("목록 이름 변경", { description: `‘${col.name}’ 목록 이름 변경` })}
                   >
-                    <IconPencil className="size-4" /> Rename list
+                    <IconPencil className="size-4" /> 목록 이름 변경
                   </DropdownMenuItem>
                   <DropdownMenuItem
-                    onClick={() => toast.success(`“${col.name}” archived`)}
+                    onClick={() => toast.success(`‘${col.name}’ 목록을 보관했습니다.`)}
                   >
-                    <IconArchive className="size-4" /> Archive list
+                    <IconArchive className="size-4" /> 목록 보관
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -275,25 +277,25 @@ export default function KanbanPage() {
                     </Badge>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon" className="size-6 -mr-1" aria-label="Task actions">
+                        <Button variant="ghost" size="icon" className="size-6 -mr-1" aria-label="작업 메뉴">
                           <IconDotsVertical className="size-3.5" />
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end" className="w-40">
                         <DropdownMenuItem
-                          onClick={() => toast("Edit task", { description: t.title })}
+                          onClick={() => toast("작업 편집", { description: t.title })}
                         >
-                          <IconPencil className="size-4" /> Edit
+                          <IconPencil className="size-4" /> 편집
                         </DropdownMenuItem>
                         <DropdownMenuItem onClick={() => duplicateTask(col.id, t)}>
-                          <IconCopy className="size-4" /> Duplicate
+                          <IconCopy className="size-4" /> 복제
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
                         <DropdownMenuItem
                           variant="destructive"
                           onClick={() => deleteTask(col.id, t.id)}
                         >
-                          <IconTrash className="size-4" /> Delete
+                          <IconTrash className="size-4" /> 삭제
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
@@ -308,7 +310,7 @@ export default function KanbanPage() {
                     <div className="flex items-center gap-3 text-xs text-muted-foreground">
                       <span className={cn("flex items-center gap-1 font-medium", priorityStyles[t.priority])}>
                         <IconFlag className="size-3.5" />
-                        {t.priority}
+                        {priorityLabels[t.priority]}
                       </span>
                       <span className="flex items-center gap-1">
                         <IconMessageCircle className="size-3.5" />
@@ -334,7 +336,7 @@ export default function KanbanPage() {
                 className="w-full justify-start gap-2 text-muted-foreground"
                 onClick={() => openAdd(col.id)}
               >
-                <IconPlus className="size-4" /> Add task
+                <IconPlus className="size-4" /> 작업 추가
               </Button>
             </div>
           </div>
@@ -344,17 +346,17 @@ export default function KanbanPage() {
       <Dialog open={addOpen} onOpenChange={setAddOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>New task</DialogTitle>
-            <DialogDescription>Add a card to your board.</DialogDescription>
+            <DialogTitle>새 작업</DialogTitle>
+            <DialogDescription>보드에 작업 카드를 추가하세요.</DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="task-title">Title</Label>
+              <Label htmlFor="task-title">제목</Label>
               <Input
                 id="task-title"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="What needs to be done?"
+                placeholder="할 일을 입력하세요."
                 autoFocus
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && !e.nativeEvent.isComposing) submitTask();
@@ -362,18 +364,18 @@ export default function KanbanPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="task-desc">Description</Label>
+              <Label htmlFor="task-desc">설명</Label>
               <Textarea
                 id="task-desc"
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder="Add more detail…"
+                placeholder="세부 내용 입력…"
                 rows={3}
               />
             </div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div className="space-y-2">
-                <Label>Column</Label>
+                <Label>열</Label>
                 <Select value={addColumn} onValueChange={setAddColumn}>
                   <SelectTrigger className="w-full">
                     <SelectValue />
@@ -388,7 +390,7 @@ export default function KanbanPage() {
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label>Label</Label>
+                <Label>라벨</Label>
                 <Select value={labelKey} onValueChange={(v) => setLabelKey(v as LabelKey)}>
                   <SelectTrigger className="w-full">
                     <SelectValue />
@@ -403,7 +405,7 @@ export default function KanbanPage() {
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label>Priority</Label>
+                <Label>우선순위</Label>
                 <Select value={priority} onValueChange={(v) => setPriority(v as Priority)}>
                   <SelectTrigger className="w-full">
                     <SelectValue />
@@ -411,7 +413,7 @@ export default function KanbanPage() {
                   <SelectContent>
                     {priorities.map((p) => (
                       <SelectItem key={p} value={p}>
-                        {p}
+                        {priorityLabels[p]}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -421,10 +423,10 @@ export default function KanbanPage() {
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setAddOpen(false)}>
-              Cancel
+              취소
             </Button>
             <Button onClick={submitTask} disabled={!title.trim()}>
-              Add task
+              작업 추가
             </Button>
           </DialogFooter>
         </DialogContent>

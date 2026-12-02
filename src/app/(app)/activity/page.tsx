@@ -64,28 +64,28 @@ const categoryMeta: Record<
   { label: string; dot: string; icon: string; badge: string; text: string }
 > = {
   comment: {
-    label: "Comments",
+    label: "댓글",
     dot: "bg-violet-500",
     icon: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
     badge: "bg-violet-500 text-white",
     text: "text-violet-600 dark:text-violet-400",
   },
   task: {
-    label: "Tasks",
+    label: "작업",
     dot: "bg-blue-500",
     icon: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
     badge: "bg-blue-500 text-white",
     text: "text-blue-600 dark:text-blue-400",
   },
   billing: {
-    label: "Billing",
+    label: "결제",
     dot: "bg-emerald-500",
     icon: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
     badge: "bg-emerald-500 text-white",
     text: "text-emerald-600 dark:text-emerald-400",
   },
   system: {
-    label: "System",
+    label: "시스템",
     dot: "bg-slate-400 dark:bg-slate-500",
     icon: "bg-slate-500/10 text-slate-600 dark:text-slate-400",
     badge: "bg-slate-500 text-white",
@@ -106,10 +106,10 @@ const events: Event[] = [
     category: "comment",
     actor: tm(3),
     icon: IconAt,
-    message: "mentioned you in",
+    message: "에서 회원님을 멘션했습니다",
     target: "Mobile App Revamp",
     href: "/apps",
-    time: "12 min ago",
+    time: "12분 전",
   },
   {
     id: "e2",
@@ -117,22 +117,22 @@ const events: Event[] = [
     category: "task",
     actor: tm(2),
     icon: IconArrowRight,
-    message: "moved to In Review —",
+    message: " 작업을 검토 중으로 변경했습니다",
     target: "Implement metered usage events",
     href: "/apps",
-    time: "40 min ago",
+    time: "40분 전",
   },
   {
     id: "e3",
     group: "today",
     category: "billing",
-    lead: "Payment received",
+    lead: "결제 수신",
     icon: IconCreditCard,
-    message: "for",
+    message: " 결제 건",
     target: "INV-2043",
     href: "/invoices",
-    meta: "from Northwind · $1,296.00",
-    time: "1 hour ago",
+    meta: "Northwind · $1,296.00",
+    time: "1시간 전",
   },
   {
     id: "e4",
@@ -140,22 +140,22 @@ const events: Event[] = [
     category: "task",
     actor: tm(0),
     icon: IconUserPlus,
-    message: "assigned Emma Novak to",
+    message: " 작업을 Emma Novak님에게 배정했습니다",
     target: "Add SSO / SAML provisioning",
     href: "/apps",
-    time: "2 hours ago",
+    time: "2시간 전",
   },
   {
     id: "e5",
     group: "today",
     category: "system",
-    lead: "Deployment succeeded",
+    lead: "배포 성공",
     icon: IconRocket,
     message: "",
     target: "web-app v2.14.0",
     href: "#",
-    meta: "deployed to production · 3m 12s",
-    time: "2 hours ago",
+    meta: "운영 환경 배포 · 3분 12초",
+    time: "2시간 전",
   },
   {
     id: "e6",
@@ -163,10 +163,10 @@ const events: Event[] = [
     category: "comment",
     actor: tm(1),
     icon: IconMessage2,
-    message: "commented on",
+    message: "에 댓글을 남겼습니다",
     target: "Website Redesign",
     href: "/apps",
-    time: "3 hours ago",
+    time: "3시간 전",
   },
   {
     id: "e7",
@@ -174,10 +174,10 @@ const events: Event[] = [
     category: "task",
     actor: tm(5),
     icon: IconCircleCheck,
-    message: "completed",
+    message: " 작업을 완료했습니다",
     target: "Audit accessibility (WCAG AA)",
     href: "/apps",
-    time: "4 hours ago",
+    time: "4시간 전",
   },
   // ---- Yesterday ----
   {
@@ -186,7 +186,7 @@ const events: Event[] = [
     category: "comment",
     actor: olivia,
     icon: IconStar,
-    message: "left a 5-star review on",
+    message: "에 별점 5점을 남겼습니다",
     target: "Pulse Watch",
     href: "/products",
     time: "4:20 PM",
@@ -197,31 +197,31 @@ const events: Event[] = [
     category: "task",
     actor: tm(6),
     icon: IconPlus,
-    message: "created",
+    message: " 작업을 만들었습니다",
     target: "Set up dbt staging models",
     href: "/apps",
-    meta: "in Data Warehouse",
+    meta: "Data Warehouse",
     time: "2:10 PM",
   },
   {
     id: "e10",
     group: "yesterday",
     category: "billing",
-    lead: "Invoice sent",
+    lead: "청구서 발송",
     icon: IconReceipt,
     message: "",
     target: "INV-2048",
     href: "/invoices",
-    meta: "to Aperture · due Aug 12",
+    meta: "Aperture · 마감 8월 12일",
     time: "11:05 AM",
   },
   {
     id: "e11",
     group: "yesterday",
     category: "system",
-    lead: "New sign-in detected",
+    lead: "새 로그인 감지",
     icon: IconLogin,
-    message: "from Chrome on macOS in San Francisco",
+    message: "샌프란시스코의 macOS용 Chrome에서 로그인했습니다",
     time: "9:30 AM",
   },
   {
@@ -230,10 +230,10 @@ const events: Event[] = [
     category: "task",
     actor: tm(4),
     icon: IconFlag,
-    message: "closed milestone",
+    message: " 마일스톤을 완료했습니다",
     target: "Design sign-off",
     href: "/apps",
-    meta: "in Billing Platform v2",
+    meta: "Billing Platform v2",
     time: "8:15 AM",
   },
   // ---- This week ----
@@ -243,7 +243,7 @@ const events: Event[] = [
     category: "comment",
     actor: tm(2),
     icon: IconMessage2,
-    message: "commented on",
+    message: "에 댓글을 남겼습니다",
     target: "Add SSO / SAML provisioning",
     href: "/apps",
     time: "Mon 5:42 PM",
@@ -254,7 +254,7 @@ const events: Event[] = [
     category: "task",
     actor: tm(8),
     icon: IconArrowRight,
-    message: "moved to In Progress —",
+    message: " 작업을 진행 중으로 변경했습니다",
     target: "Write API rate-limit middleware",
     href: "/apps",
     time: "Mon 1:18 PM",
@@ -263,21 +263,21 @@ const events: Event[] = [
     id: "e15",
     group: "week",
     category: "billing",
-    lead: "Payment received",
+    lead: "결제 수신",
     icon: IconCreditCard,
-    message: "for",
+    message: " 결제 건",
     target: "INV-2045",
     href: "/invoices",
-    meta: "from Vertex Labs · $2,430.00",
+    meta: "Vertex Labs · $2,430.00",
     time: "Sun 6:02 PM",
   },
   {
     id: "e16",
     group: "week",
     category: "system",
-    lead: "Storage at 82%",
+    lead: "저장 공간 82% 사용 중",
     icon: IconAlertTriangle,
-    message: "your workspace is approaching its storage limit",
+    message: "워크스페이스 저장 공간 한도에 근접했습니다",
     time: "Sun 10:11 AM",
   },
   {
@@ -286,7 +286,7 @@ const events: Event[] = [
     category: "comment",
     actor: tm(5),
     icon: IconAt,
-    message: "mentioned you about the",
+    message: "에서 회원님을 멘션했습니다",
     target: "Q3 roadmap",
     href: "/apps",
     time: "Sat 3:26 PM",
@@ -297,7 +297,7 @@ const events: Event[] = [
     category: "task",
     actor: ava,
     icon: IconUserPlus,
-    message: "invited a teammate to",
+    message: "에 팀원을 초대했습니다",
     target: "Vertex Labs",
     href: "/team",
     time: "Sat 9:04 AM",
@@ -305,18 +305,18 @@ const events: Event[] = [
 ];
 
 const groupLabels: Record<Group, string> = {
-  today: "Today",
-  yesterday: "Yesterday",
-  week: "This week",
+  today: "오늘",
+  yesterday: "어제",
+  week: "이번 주",
 };
 const groupOrder: Group[] = ["today", "yesterday", "week"];
 
 const filters: { value: "all" | Category; label: string; icon?: TablerIcon }[] = [
-  { value: "all", label: "All" },
-  { value: "comment", label: "Comments", icon: IconMessage2 },
-  { value: "task", label: "Tasks", icon: IconCircleCheck },
-  { value: "billing", label: "Billing", icon: IconCreditCard },
-  { value: "system", label: "System", icon: IconAlertTriangle },
+  { value: "all", label: "전체" },
+  { value: "comment", label: "댓글", icon: IconMessage2 },
+  { value: "task", label: "작업", icon: IconCircleCheck },
+  { value: "billing", label: "결제", icon: IconCreditCard },
+  { value: "system", label: "시스템", icon: IconAlertTriangle },
 ];
 
 function initials(name: string) {
@@ -334,8 +334,8 @@ export default function ActivityPage() {
 
   const markAllRead = () => {
     setAllRead(true);
-    toast.success("You're all caught up", {
-      description: "All activity has been marked as read.",
+    toast.success("모든 활동을 확인했습니다", {
+      description: "모든 활동을 읽음으로 표시했습니다.",
     });
   };
 
@@ -391,8 +391,8 @@ export default function ActivityPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Activity"
-        description="Everything happening across your workspace, in one feed."
+        title="활동"
+        description="워크스페이스의 모든 활동을 한곳에서 확인하세요."
       >
         <Button
           variant="outline"
@@ -414,7 +414,7 @@ export default function ActivityPage() {
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search activity…"
+                placeholder="활동 검색…"
                 className="pl-9"
               />
             </div>
@@ -450,9 +450,9 @@ export default function ActivityPage() {
               {grouped.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-16 text-center">
                   <IconActivity className="mb-3 size-8 text-muted-foreground opacity-50" />
-                  <p className="text-sm font-medium">No activity found</p>
+                  <p className="text-sm font-medium">활동을 찾을 수 없습니다</p>
                   <p className="text-sm text-muted-foreground">
-                    Try a different filter or search term.
+                    다른 필터나 검색어를 사용해 보세요.
                   </p>
                 </div>
               ) : (
@@ -516,7 +516,7 @@ export default function ActivityPage() {
                                 </span>{" "}
                                 {e.message && (
                                   <span className="text-muted-foreground">
-                                    {e.message}{" "}
+                                    {e.message}
                                   </span>
                                 )}
                                 {e.target &&
@@ -559,9 +559,9 @@ export default function ActivityPage() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <IconActivity className="size-4" /> Activity summary
+                <IconActivity className="size-4" /> 활동 요약
               </CardTitle>
-              <CardDescription>Last 7 days across your workspace</CardDescription>
+              <CardDescription>최근 7일간 워크스페이스 활동</CardDescription>
             </CardHeader>
             <CardContent className="space-y-5">
               <div className="flex items-end justify-between">
@@ -569,7 +569,7 @@ export default function ActivityPage() {
                   <p className="text-3xl font-semibold tracking-tight tabular-nums">
                     {events.length}
                   </p>
-                  <p className="text-xs text-muted-foreground">Total events</p>
+                  <p className="text-xs text-muted-foreground">전체 활동</p>
                 </div>
                 <span className="flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
                   <IconTrendingUp className="size-3.5" />
@@ -608,8 +608,8 @@ export default function ActivityPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Top contributors</CardTitle>
-              <CardDescription>Most active teammates this week</CardDescription>
+              <CardTitle className="text-base">주요 기여자</CardTitle>
+              <CardDescription>이번 주 가장 활발하게 활동한 팀원</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               {contributors.map(({ actor, count }) => (

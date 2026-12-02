@@ -236,25 +236,25 @@ export default function ContactsPage() {
     ]);
     setSeq((s) => s + 1);
     setAddOpen(false);
-    toast.success("Contact added", { description: `${name} was added to your address book.` });
+    toast.success("연락처를 추가했습니다", { description: `주소록에 ${name}님을 추가했습니다.` });
   }
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Contacts"
-        description="Your unified address book across teammates and customers."
+        title="연락처"
+        description="팀원과 고객의 연락처를 한곳에서 관리하세요."
       >
         <Button onClick={() => setAddOpen(true)}>
-          <IconUserPlus className="size-4" /> Add contact
+          <IconUserPlus className="size-4" /> 연락처 추가
         </Button>
       </PageHeader>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatTile label="Total contacts" value={stats.total.toLocaleString()} icon={IconAddressBook} />
-        <StatTile label="Companies" value={stats.companyCount.toLocaleString()} icon={IconBuilding} />
-        <StatTile label="Favourites" value={stats.favourites.toLocaleString()} icon={IconStarFilled} />
-        <StatTile label="New this week" value={stats.newThisWeek.toLocaleString()} icon={IconUsers} />
+        <StatTile label="전체 연락처" value={stats.total.toLocaleString()} icon={IconAddressBook} />
+        <StatTile label="회사" value={stats.companyCount.toLocaleString()} icon={IconBuilding} />
+        <StatTile label="즐겨찾기" value={stats.favourites.toLocaleString()} icon={IconStarFilled} />
+        <StatTile label="이번 주 추가" value={stats.newThisWeek.toLocaleString()} icon={IconUsers} />
       </div>
 
       {/* Toolbar */}
@@ -264,28 +264,28 @@ export default function ContactsPage() {
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search by name, email or company…"
+            placeholder="이름, 이메일 또는 회사 검색…"
             className="pl-9"
           />
         </div>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <Select value={source} onValueChange={setSource}>
             <SelectTrigger className="w-full sm:w-40">
-              <SelectValue placeholder="Everyone" />
+              <SelectValue placeholder="전체" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">Everyone</SelectItem>
-              <SelectItem value="Team">Team</SelectItem>
-              <SelectItem value="Customer">Customers</SelectItem>
-              <SelectItem value="favourites">Favourites</SelectItem>
+              <SelectItem value="all">전체</SelectItem>
+              <SelectItem value="Team">팀</SelectItem>
+              <SelectItem value="Customer">고객</SelectItem>
+              <SelectItem value="favourites">즐겨찾기</SelectItem>
             </SelectContent>
           </Select>
           <Select value={company} onValueChange={setCompany}>
             <SelectTrigger className="w-full sm:w-48">
-              <SelectValue placeholder="All companies" />
+              <SelectValue placeholder="전체 회사" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All companies</SelectItem>
+              <SelectItem value="all">전체 회사</SelectItem>
               {companies.map((c) => (
                 <SelectItem key={c} value={c}>
                   {c}
@@ -297,7 +297,7 @@ export default function ContactsPage() {
       </div>
 
       <p className="text-sm text-muted-foreground">
-        {filtered.length} contact{filtered.length === 1 ? "" : "s"}
+        {filtered.length} 개 연락처{filtered.length === 1 ? "" : "s"}
       </p>
 
       {/* Contact grid */}
@@ -305,7 +305,7 @@ export default function ContactsPage() {
         <Card>
           <CardContent className="flex flex-col items-center justify-center gap-2 py-16 text-center text-muted-foreground">
             <IconAddressBook className="size-8 opacity-50" />
-            <p>No contacts match your filters.</p>
+            <p>필터 조건에 맞는 연락처가 없습니다.</p>
           </CardContent>
         </Card>
       ) : (
@@ -346,34 +346,34 @@ export default function ContactsPage() {
                       <DropdownMenuTrigger asChild>
                         <Button variant="ghost" size="icon" className="size-8">
                           <IconDotsVertical className="size-4" />
-                          <span className="sr-only">Contact actions</span>
+                          <span className="sr-only">연락처 작업 메뉴</span>
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
                         <DropdownMenuItem
                           onSelect={() =>
-                            toast.success("Compose email", {
-                              description: `Drafting a message to ${c.email}.`,
+                            toast.success("이메일 작성", {
+                              description: `${c.email}에 보낼 이메일을 작성합니다.`,
                             })
                           }
                         >
-                          <IconMail className="size-4" /> Email
+                          <IconMail className="size-4" /> 이메일
                         </DropdownMenuItem>
                         <DropdownMenuItem
                           onSelect={() =>
-                            toast("Edit contact", {
-                              description: `Editing ${c.name}.`,
+                            toast("연락처 수정", {
+                              description: `${c.name}님의 연락처를 수정합니다.`,
                             })
                           }
                         >
-                          <IconPencil className="size-4" /> Edit
+                          <IconPencil className="size-4" /> 수정
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
                         <DropdownMenuItem
                           variant="destructive"
                           onSelect={() => setDeleteId(c.id)}
                         >
-                          <IconTrash className="size-4" /> Delete
+                          <IconTrash className="size-4" /> 삭제
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
@@ -416,14 +416,14 @@ export default function ContactsPage() {
         <DialogContent>
           <form onSubmit={handleAddContact}>
             <DialogHeader>
-              <DialogTitle>Add contact</DialogTitle>
+              <DialogTitle>연락처 추가</DialogTitle>
               <DialogDescription>
-                Add someone to your shared address book.
+                공유 주소록에 연락처를 추가하세요.
               </DialogDescription>
             </DialogHeader>
             <div className="grid gap-4 py-4">
               <div className="space-y-2">
-                <Label htmlFor="contact-name">Full name</Label>
+                <Label htmlFor="contact-name">이름</Label>
                 <Input
                   id="contact-name"
                   name="name"
@@ -432,7 +432,7 @@ export default function ContactsPage() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="contact-email">Email</Label>
+                <Label htmlFor="contact-email">이메일</Label>
                 <Input
                   id="contact-email"
                   name="email"
@@ -443,7 +443,7 @@ export default function ContactsPage() {
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <Label htmlFor="contact-company">Company</Label>
+                  <Label htmlFor="contact-company">회사</Label>
                   <Input
                     id="contact-company"
                     name="company"
@@ -451,19 +451,19 @@ export default function ContactsPage() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="contact-role">Role</Label>
-                  <Input id="contact-role" name="role" placeholder="Founder" />
+                  <Label htmlFor="contact-role">역할</Label>
+                  <Input id="contact-role" name="role" placeholder="창업자" />
                 </div>
               </div>
             </div>
             <DialogFooter>
               <DialogClose asChild>
                 <Button type="button" variant="outline">
-                  Cancel
+                  취소
                 </Button>
               </DialogClose>
               <Button type="submit">
-                <IconUserPlus className="size-4" /> Add contact
+                <IconUserPlus className="size-4" /> 연락처 추가
               </Button>
             </DialogFooter>
           </form>

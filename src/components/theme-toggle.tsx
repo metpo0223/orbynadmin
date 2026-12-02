@@ -16,7 +16,7 @@ export function ThemeToggle() {
       size="icon"
       className="rounded-full"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      aria-label="Toggle theme"
+      aria-label="테마 전환"
     >
       {mounted && resolvedTheme === "dark" ? (
         <IconSun className="size-5" />

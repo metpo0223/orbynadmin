@@ -1,5 +1,7 @@
 "use client";
 
+import { commerceLabel } from "@/app/(app)/orders/commerce-labels";
+
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
@@ -146,22 +148,22 @@ export default function CustomersPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Customers"
-        description="Manage your customer directory, plans and activity."
+        title="고객"
+        description="고객 목록, 요금제 및 활동 내역을 관리하세요."
       >
         <Button size="sm" asChild>
           <Link href="/customers/new">
-            <IconPlus className="size-4" /> Add customer
+            <IconPlus className="size-4" /> 고객 추가
           </Link>
         </Button>
       </PageHeader>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <SummaryTile label="Total customers" value={stats.total.toLocaleString()} />
-        <SummaryTile label="Active" value={stats.active.toLocaleString()} />
-        <SummaryTile label="New this month" value={stats.newThisMonth.toLocaleString()} />
+        <SummaryTile label="전체 고객" value={stats.total.toLocaleString()} />
+        <SummaryTile label="활성" value={stats.active.toLocaleString()} />
+        <SummaryTile label="이달 신규" value={stats.newThisMonth.toLocaleString()} />
         <SummaryTile
-          label="Avg. spend"
+          label="평균 구매액"
           value={`$${Math.round(stats.avgSpend).toLocaleString()}`}
         />
       </div>
@@ -178,7 +180,7 @@ export default function CustomersPage() {
                     setSearch(e.target.value);
                     setPage(1);
                   }}
-                  placeholder="Search by name or email…"
+                  placeholder="이름 또는 이메일 검색…"
                   className="pl-9"
                 />
               </div>
@@ -190,18 +192,18 @@ export default function CustomersPage() {
                 }}
               >
                 <SelectTrigger className="w-full sm:w-40">
-                  <SelectValue placeholder="Status" />
+                  <SelectValue placeholder="상태" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All statuses</SelectItem>
-                  <SelectItem value="Active">Active</SelectItem>
-                  <SelectItem value="Inactive">Inactive</SelectItem>
-                  <SelectItem value="Pending">Pending</SelectItem>
+                  <SelectItem value="all">전체 상태</SelectItem>
+                  <SelectItem value="Active">활성</SelectItem>
+                  <SelectItem value="Inactive">비활성</SelectItem>
+                  <SelectItem value="Pending">대기 중</SelectItem>
                 </SelectContent>
               </Select>
             </div>
             <p className="text-sm text-muted-foreground">
-              {filtered.length} customer{filtered.length === 1 ? "" : "s"}
+              고객 {filtered.length}명
             </p>
           </div>
 
@@ -215,9 +217,9 @@ export default function CustomersPage() {
                   onClick={() => setSelected([])}
                 >
                   <IconX className="size-4" />
-                  <span className="sr-only">Clear selection</span>
+                  <span className="sr-only">선택 해제</span>
                 </Button>
-                {selected.length} selected
+                {selected.length}명 선택됨
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <Button
@@ -225,22 +227,22 @@ export default function CustomersPage() {
                   size="sm"
                   onClick={() =>
                     toast.success(
-                      `Exported ${selected.length} customer${selected.length === 1 ? "" : "s"} to CSV`
+                      `고객 ${selected.length}명의 정보를 CSV로 내보냈습니다.`
                     )
                   }
                 >
-                  <IconDownload className="size-4" /> Export
+                  <IconDownload className="size-4" /> 내보내기
                 </Button>
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={() =>
-                    toast.success("Email queued", {
-                      description: `A message will be sent to ${selected.length} customer${selected.length === 1 ? "" : "s"}.`,
+                    toast.success("이메일 발송을 예약했습니다", {
+                      description: `고객 ${selected.length}명에게 메시지를 보냅니다.`,
                     })
                   }
                 >
-                  <IconMail className="size-4" /> Email
+                  <IconMail className="size-4" /> 이메일
                 </Button>
                 <Button
                   variant="outline"
@@ -248,7 +250,7 @@ export default function CustomersPage() {
                   className="text-destructive hover:text-destructive"
                   onClick={() => setBulkDeleteOpen(true)}
                 >
-                  <IconTrash className="size-4" /> Delete
+                  <IconTrash className="size-4" /> 삭제
                 </Button>
               </div>
             </div>
@@ -260,18 +262,18 @@ export default function CustomersPage() {
                 <TableRow>
                   <TableHead className="w-10 pl-6">
                     <Checkbox
-                      aria-label="Select all"
+                      aria-label="모두 선택"
                       checked={headerChecked}
                       onCheckedChange={(v) => toggleAllOnPage(v === true)}
                     />
                   </TableHead>
-                  <TableHead>Customer</TableHead>
-                  <TableHead>Company</TableHead>
-                  <TableHead>Plan</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead className="text-right">Spent</TableHead>
-                  <TableHead>Location</TableHead>
-                  <TableHead>Joined</TableHead>
+                  <TableHead>고객</TableHead>
+                  <TableHead>회사</TableHead>
+                  <TableHead>요금제</TableHead>
+                  <TableHead>상태</TableHead>
+                  <TableHead className="text-right">구매액</TableHead>
+                  <TableHead>지역</TableHead>
+                  <TableHead>가입일</TableHead>
                   <TableHead className="w-10 pr-6" />
                 </TableRow>
               </TableHeader>
@@ -280,7 +282,7 @@ export default function CustomersPage() {
                   <TableRow key={c.id}>
                     <TableCell className="pl-6">
                       <Checkbox
-                        aria-label={`Select ${c.name}`}
+                        aria-label={`${c.name} 선택`}
                         checked={selected.includes(c.id)}
                         onCheckedChange={() => toggleRow(c.id)}
                       />
@@ -309,7 +311,7 @@ export default function CustomersPage() {
                     </TableCell>
                     <TableCell>
                       <Badge variant="secondary" className={planStyles[c.plan]}>
-                        {c.plan}
+                        {commerceLabel(c.plan)}
                       </Badge>
                     </TableCell>
                     <TableCell>
@@ -317,14 +319,14 @@ export default function CustomersPage() {
                         variant="secondary"
                         className={statusStyles[c.status]}
                       >
-                        {c.status}
+                        {commerceLabel(c.status)}
                       </Badge>
                     </TableCell>
                     <TableCell className="text-right font-medium tabular-nums">
                       ${c.spent.toLocaleString()}
                     </TableCell>
                     <TableCell className="text-muted-foreground">
-                      {c.location}
+                      {commerceLabel(c.location)}
                     </TableCell>
                     <TableCell className="text-muted-foreground tabular-nums">
                       {c.joined}
@@ -339,12 +341,12 @@ export default function CustomersPage() {
                         <DropdownMenuContent align="end">
                           <DropdownMenuItem asChild>
                             <Link href={`/customers/${c.id}`}>
-                              <IconEye className="size-4" /> View
+                              <IconEye className="size-4" /> 보기
                             </Link>
                           </DropdownMenuItem>
                           <DropdownMenuItem asChild>
                             <Link href={`/customers/${c.id}/edit`}>
-                              <IconPencil className="size-4" /> Edit
+                              <IconPencil className="size-4" /> 수정
                             </Link>
                           </DropdownMenuItem>
                           <DropdownMenuSeparator />
@@ -352,7 +354,7 @@ export default function CustomersPage() {
                             variant="destructive"
                             onSelect={() => setDeleteId(c.id)}
                           >
-                            <IconTrash className="size-4" /> Delete
+                            <IconTrash className="size-4" /> 삭제
                           </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
@@ -366,7 +368,7 @@ export default function CustomersPage() {
                       className="py-12 text-center text-muted-foreground"
                     >
                       <IconUsers className="mx-auto mb-2 size-6 opacity-50" />
-                      No customers match your filters.
+                      조건에 맞는 고객이 없습니다.
                     </TableCell>
                   </TableRow>
                 )}
@@ -376,7 +378,7 @@ export default function CustomersPage() {
 
           <div className="flex flex-col gap-3 px-6 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-muted-foreground">
-              Showing {showingFrom}–{showingTo} of {filtered.length}
+              전체 {filtered.length}건 중 {showingFrom}~{showingTo}건
             </p>
             <div className="flex items-center gap-2">
               <Button
@@ -385,10 +387,10 @@ export default function CustomersPage() {
                 disabled={currentPage <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
               >
-                <IconChevronLeft className="size-4" /> Prev
+                <IconChevronLeft className="size-4" /> 이전
               </Button>
               <span className="text-sm text-muted-foreground">
-                Page {currentPage} of {totalPages}
+                페이지 {currentPage} / {totalPages}
               </span>
               <Button
                 variant="outline"
@@ -396,7 +398,7 @@ export default function CustomersPage() {
                 disabled={currentPage >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               >
-                Next <IconChevronRight className="size-4" />
+                다음 <IconChevronRight className="size-4" />
               </Button>
             </div>
           </div>
@@ -416,8 +418,8 @@ export default function CustomersPage() {
       <DeleteDialog
         open={bulkDeleteOpen}
         onOpenChange={setBulkDeleteOpen}
-        name={`${selected.length} customer${selected.length === 1 ? "" : "s"}`}
-        description={`This will permanently remove ${selected.length} selected customer${selected.length === 1 ? "" : "s"}. This action cannot be undone.`}
+        name={`고객 ${selected.length}명`}
+        description={`선택한 고객 ${selected.length}명의 정보가 영구 삭제됩니다. 이 작업은 되돌릴 수 없습니다.`}
         onConfirm={() => {
           setRows((prev) => prev.filter((c) => !selected.includes(c.id)));
           setSelected([]);

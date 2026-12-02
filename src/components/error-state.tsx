@@ -32,7 +32,7 @@ export function ErrorState({
   description,
   icon: Icon,
   primaryHref = "/dashboard",
-  primaryLabel = "Back to dashboard",
+  primaryLabel = "대시보드로 돌아가기",
   secondaryHref,
   secondaryLabel,
   secondaryIcon: SecondaryIcon,
@@ -110,7 +110,7 @@ export function ErrorState({
 
       {/* Footer */}
       <footer className="px-6 py-6 text-center text-sm text-muted-foreground">
-        © {new Date().getFullYear()} OrbynAdmin. All rights reserved.
+        © {new Date().getFullYear()} OrbynAdmin. 모든 권리 보유.
       </footer>
     </div>
   );

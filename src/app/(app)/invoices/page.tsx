@@ -1,5 +1,7 @@
 "use client";
 
+import { commerceLabel } from "@/app/(app)/orders/commerce-labels";
+
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
@@ -96,24 +98,24 @@ export default function InvoicesPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Invoices"
-        description="Create, send and track your invoices."
+        title="청구서"
+        description="청구서를 작성하고 발송 및 결제 상태를 확인하세요."
       >
         <Button size="sm" asChild>
           <Link href="/invoices/new">
-            <IconPlus className="size-4" /> New invoice
+            <IconPlus className="size-4" /> 새 청구서
           </Link>
         </Button>
       </PageHeader>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <SummaryTile
-          label="Outstanding"
+          label="미결제"
           value={`$${stats.outstanding.toLocaleString()}`}
         />
-        <SummaryTile label="Paid" value={`$${stats.paid.toLocaleString()}`} />
-        <SummaryTile label="Overdue" value={stats.overdue.toLocaleString()} />
-        <SummaryTile label="Drafts" value={stats.drafts.toLocaleString()} />
+        <SummaryTile label="결제 완료" value={`$${stats.paid.toLocaleString()}`} />
+        <SummaryTile label="기한 초과" value={stats.overdue.toLocaleString()} />
+        <SummaryTile label="초안" value={stats.drafts.toLocaleString()} />
       </div>
 
       <Card>
@@ -124,7 +126,7 @@ export default function InvoicesPage() {
                 <TabsList>
                   {tabs.map((t) => (
                     <TabsTrigger key={t} value={t}>
-                      {t}
+                      {commerceLabel(t)}
                     </TabsTrigger>
                   ))}
                 </TabsList>
@@ -135,7 +137,7 @@ export default function InvoicesPage() {
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search invoices…"
+                placeholder="청구서 검색…"
                 className="pl-9"
               />
             </div>
@@ -145,12 +147,12 @@ export default function InvoicesPage() {
             <Table className="min-w-[760px]">
               <TableHeader>
                 <TableRow>
-                  <TableHead className="pl-6">Invoice</TableHead>
-                  <TableHead>Client</TableHead>
-                  <TableHead>Issued</TableHead>
-                  <TableHead>Due</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead className="text-right">Amount</TableHead>
+                  <TableHead className="pl-6">청구서</TableHead>
+                  <TableHead>고객</TableHead>
+                  <TableHead>발행 완료</TableHead>
+                  <TableHead>납부 기한</TableHead>
+                  <TableHead>상태</TableHead>
+                  <TableHead className="text-right">금액</TableHead>
                   <TableHead className="w-10 pr-6" />
                 </TableRow>
               </TableHeader>
@@ -193,7 +195,7 @@ export default function InvoicesPage() {
                         variant="secondary"
                         className={statusStyles[v.status]}
                       >
-                        {v.status}
+                        {commerceLabel(v.status)}
                       </Badge>
                     </TableCell>
                     <TableCell className="text-right font-medium tabular-nums">
@@ -209,24 +211,24 @@ export default function InvoicesPage() {
                         <DropdownMenuContent align="end">
                           <DropdownMenuItem asChild>
                             <Link href={`/invoices/${v.id}`}>
-                              <IconEye className="size-4" /> View
+                              <IconEye className="size-4" /> 보기
                             </Link>
                           </DropdownMenuItem>
                           <DropdownMenuItem
                             onSelect={() =>
-                              toast.success(`Invoice ${v.number} sent`, {
-                                description: `Emailed to ${v.clientEmail}.`,
+                              toast.success(`청구서 ${v.number} 발송 완료`, {
+                                description: `${v.clientEmail}로 이메일을 보냈습니다.`,
                               })
                             }
                           >
-                            <IconSend className="size-4" /> Send
+                            <IconSend className="size-4" /> 보내기
                           </DropdownMenuItem>
                           <DropdownMenuSeparator />
                           <DropdownMenuItem
                             variant="destructive"
                             onSelect={() => setDeleteId(v.id)}
                           >
-                            <IconTrash className="size-4" /> Delete
+                            <IconTrash className="size-4" /> 삭제
                           </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
@@ -240,7 +242,7 @@ export default function InvoicesPage() {
                       className="py-12 text-center text-muted-foreground"
                     >
                       <IconFileInvoice className="mx-auto mb-2 size-6 opacity-50" />
-                      No invoices match your filters.
+                      조건에 맞는 청구서가 없습니다.
                     </TableCell>
                   </TableRow>
                 )}
@@ -255,10 +257,10 @@ export default function InvoicesPage() {
         onOpenChange={(o) => {
           if (!o) setDeleteId(null);
         }}
-        name={pendingDelete ? `invoice ${pendingDelete.number}` : "invoice"}
+        name={pendingDelete ? `청구서 ${pendingDelete.number}` : "청구서"}
         description={
           pendingDelete
-            ? `This will permanently remove invoice ${pendingDelete.number} for ${pendingDelete.client}. This action cannot be undone.`
+            ? `${pendingDelete.client} 고객의 청구서 ${pendingDelete.number}가 영구 삭제됩니다. 이 작업은 되돌릴 수 없습니다.`
             : undefined
         }
         onConfirm={() => {

@@ -37,10 +37,10 @@ import {
 } from "@/components/ui/input-group";
 
 const steps = [
-  { title: "Account", subtitle: "Tell us about you", icon: IconUser },
-  { title: "Workspace", subtitle: "Set up your team", icon: IconBuildingStore },
-  { title: "Invite", subtitle: "Bring your team", icon: IconUsers },
-  { title: "Finish", subtitle: "You're all set", icon: IconConfetti },
+  { title: "계정", subtitle: "기본 정보 입력", icon: IconUser },
+  { title: "워크스페이스", subtitle: "팀 설정", icon: IconBuildingStore },
+  { title: "팀원 초대", subtitle: "팀원 추가", icon: IconUsers },
+  { title: "완료", subtitle: "설정 완료", icon: IconConfetti },
 ];
 
 const teamSizes = ["Just me", "2–10", "11–50", "51–200", "200+"];
@@ -101,7 +101,7 @@ export default function OnboardingPage() {
           <span className="tracking-tight">OrbynAdmin</span>
         </Link>
         <Button variant="ghost" size="sm" asChild>
-          <Link href="/dashboard">Skip for now</Link>
+          <Link href="/dashboard">지금은 건너뛰기</Link>
         </Button>
       </header>
 
@@ -162,20 +162,20 @@ export default function OnboardingPage() {
             {step === 0 && (
               <div className="space-y-6">
                 <StepHeading
-                  eyebrow="Step 1 of 4"
-                  title="Welcome to OrbynAdmin"
-                  description="Let's set up your account. This only takes a minute."
+                  eyebrow="1단계 / 4단계"
+                  title="OrbynAdmin에 오신 것을 환영합니다"
+                  description="계정을 설정해 주세요. 1분 정도면 완료할 수 있습니다."
                 />
                 <div className="space-y-4">
-                  <Field label="Full name" htmlFor="name">
+                  <Field label="이름" htmlFor="name">
                     <Input
                       id="name"
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      placeholder="Jane Doe"
+                      placeholder="홍길동"
                     />
                   </Field>
-                  <Field label="Work email" htmlFor="email">
+                  <Field label="업무용 이메일" htmlFor="email">
                     <Input
                       id="email"
                       type="email"
@@ -184,13 +184,13 @@ export default function OnboardingPage() {
                       placeholder="jane@company.com"
                     />
                   </Field>
-                  <Field label="Password" htmlFor="password" hint="Minimum 8 characters">
+                  <Field label="비밀번호" htmlFor="password" hint="최소 8자">
                     <Input
                       id="password"
                       type="password"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      placeholder="Create a strong password"
+                      placeholder="안전한 비밀번호를 입력하세요"
                     />
                   </Field>
                 </div>
@@ -200,12 +200,12 @@ export default function OnboardingPage() {
             {step === 1 && (
               <div className="space-y-6">
                 <StepHeading
-                  eyebrow="Step 2 of 4"
-                  title="Create your workspace"
-                  description="This is where you and your team will collaborate."
+                  eyebrow="2단계 / 4단계"
+                  title="워크스페이스 만들기"
+                  description="팀과 함께 일할 공간을 설정하세요."
                 />
                 <div className="space-y-4">
-                  <Field label="Workspace name" htmlFor="workspace">
+                  <Field label="워크스페이스 이름" htmlFor="workspace">
                     <Input
                       id="workspace"
                       value={workspace}
@@ -213,7 +213,7 @@ export default function OnboardingPage() {
                       placeholder="OrbynAdmin"
                     />
                   </Field>
-                  <Field label="Workspace URL" htmlFor="slug">
+                  <Field label="워크스페이스 주소" htmlFor="slug">
                     <InputGroup>
                       <InputGroupAddon>
                         <InputGroupText>orbynadmin.com/</InputGroupText>
@@ -232,7 +232,7 @@ export default function OnboardingPage() {
                       />
                     </InputGroup>
                   </Field>
-                  <Field label="Company size">
+                  <Field label="회사 규모">
                     <RadioGroup
                       value={teamSize}
                       onValueChange={setTeamSize}
@@ -245,23 +245,23 @@ export default function OnboardingPage() {
                           className="flex cursor-pointer items-center gap-2 rounded-lg border p-3 text-sm font-normal transition-colors has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-primary/5"
                         >
                           <RadioGroupItem id={`size-${size}`} value={size} />
-                          {size}
+                          {size === "Just me" ? "1인" : size === "200+" ? "200명 이상" : `${size}명`}
                         </Label>
                       ))}
                     </RadioGroup>
                   </Field>
-                  <Field label="Industry" htmlFor="industry">
+                  <Field label="업종" htmlFor="industry">
                     <Select value={industry} onValueChange={setIndustry}>
                       <SelectTrigger id="industry" className="w-full">
-                        <SelectValue placeholder="Select an industry" />
+                        <SelectValue placeholder="업종 선택" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="saas">Software / SaaS</SelectItem>
-                        <SelectItem value="ecommerce">E-commerce</SelectItem>
-                        <SelectItem value="fintech">Fintech</SelectItem>
-                        <SelectItem value="agency">Agency</SelectItem>
-                        <SelectItem value="education">Education</SelectItem>
-                        <SelectItem value="other">Other</SelectItem>
+                        <SelectItem value="saas">소프트웨어 / SaaS</SelectItem>
+                        <SelectItem value="ecommerce">전자상거래</SelectItem>
+                        <SelectItem value="fintech">핀테크</SelectItem>
+                        <SelectItem value="agency">대행사</SelectItem>
+                        <SelectItem value="education">교육</SelectItem>
+                        <SelectItem value="other">기타</SelectItem>
                       </SelectContent>
                     </Select>
                   </Field>
@@ -272,9 +272,9 @@ export default function OnboardingPage() {
             {step === 2 && (
               <div className="space-y-6">
                 <StepHeading
-                  eyebrow="Step 3 of 4"
-                  title="Invite your team"
-                  description="Collaboration is better together. Add teammates now or later."
+                  eyebrow="3단계 / 4단계"
+                  title="팀원 초대하기"
+                  description="함께 일할 팀원을 초대하세요. 나중에 추가할 수도 있습니다."
                 />
                 <div className="space-y-3">
                   {invites.map((inv) => (
@@ -298,9 +298,9 @@ export default function OnboardingPage() {
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="admin">Admin</SelectItem>
-                          <SelectItem value="member">Member</SelectItem>
-                          <SelectItem value="viewer">Viewer</SelectItem>
+                          <SelectItem value="admin">관리자</SelectItem>
+                          <SelectItem value="member">멤버</SelectItem>
+                          <SelectItem value="viewer">열람자</SelectItem>
                         </SelectContent>
                       </Select>
                       <Button
@@ -308,7 +308,7 @@ export default function OnboardingPage() {
                         size="icon"
                         className="shrink-0 text-muted-foreground"
                         onClick={() => removeInvite(inv.id)}
-                        aria-label="Remove invite"
+                        aria-label="초대 항목 삭제"
                       >
                         <IconX className="size-4" />
                       </Button>
@@ -321,12 +321,10 @@ export default function OnboardingPage() {
                   className="gap-1.5"
                   onClick={addInvite}
                 >
-                  <IconPlus className="size-4" /> Add another
+                  <IconPlus className="size-4" /> 항목 추가
                 </Button>
                 <div className="rounded-lg border border-dashed bg-muted/40 p-4 text-sm text-muted-foreground">
-                  Teammates will receive an email invitation to join{" "}
-                  <span className="font-medium text-foreground">{workspace}</span>
-                  . You can manage roles anytime from settings.
+                  팀원에게 <span className="font-medium text-foreground">{workspace}</span> 워크스페이스 초대 이메일을 보냅니다. 설정에서 언제든지 팀원의 권한을 변경할 수 있습니다.
                 </div>
               </div>
             )}
@@ -338,31 +336,30 @@ export default function OnboardingPage() {
                 </div>
                 <div className="space-y-2">
                   <h2 className="text-2xl font-semibold tracking-tight">
-                    You&apos;re all set!
+                    설정이 완료되었습니다!
                   </h2>
                   <p className="mx-auto max-w-sm text-muted-foreground">
-                    Your workspace{" "}
                     <span className="font-medium text-foreground">
                       {workspace}
                     </span>{" "}
-                    is ready to go. Jump in and start building.
+                    워크스페이스가 준비되었습니다. 대시보드에서 시작하세요.
                   </p>
                 </div>
 
                 <div className="mx-auto max-w-sm space-y-3 rounded-xl border bg-muted/30 p-4 text-left">
-                  <SummaryRow label="Account" value={fullName} />
+                  <SummaryRow label="계정" value={fullName} />
                   <Separator />
-                  <SummaryRow label="Workspace" value={`orbynadmin.com/${slug || "orbynadmin"}`} />
+                  <SummaryRow label="워크스페이스" value={`orbynadmin.com/${slug || "orbynadmin"}`} />
                   <Separator />
                   <SummaryRow
-                    label="Invited"
-                    value={`${invites.filter((i) => i.email.trim()).length} teammates`}
+                    label="초대 인원"
+                    value={`${invites.filter((i) => i.email.trim()).length}명`}
                   />
                 </div>
 
                 <Button size="lg" className="h-11 w-full gap-2 px-6 text-sm" asChild>
                   <Link href="/dashboard">
-                    Go to dashboard <IconArrowRight className="size-4" />
+                    대시보드로 이동 <IconArrowRight className="size-4" />
                   </Link>
                 </Button>
               </div>
@@ -379,10 +376,10 @@ export default function OnboardingPage() {
                     disabled={step === 0}
                     className="gap-1.5"
                   >
-                    <IconArrowLeft className="size-4" /> Back
+                    <IconArrowLeft className="size-4" /> 이전
                   </Button>
                   <Button onClick={next} className="gap-1.5">
-                    {step === steps.length - 2 ? "Finish setup" : "Continue"}
+                    {step === steps.length - 2 ? "설정 완료" : "다음"}
                     <IconArrowRight className="size-4" />
                   </Button>
                 </div>
@@ -392,12 +389,12 @@ export default function OnboardingPage() {
 
           {!isLast && (
             <p className="mt-6 text-center text-sm text-muted-foreground">
-              Need help?{" "}
+              도움이 필요하신가요?{" "}
               <Link
                 href="/dashboard"
                 className="font-medium text-foreground hover:underline"
               >
-                Contact support
+                고객 지원 문의
               </Link>
             </p>
           )}

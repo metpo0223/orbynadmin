@@ -5,15 +5,15 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 
-export const metadata = { title: "Sign in" };
+export const metadata = { title: "로그인" };
 
 export default function LoginPage() {
   return (
     <div className="space-y-6">
       <div className="space-y-1.5">
-        <h1 className="text-2xl font-semibold tracking-tight">Welcome back</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">다시 만나서 반가워요</h1>
         <p className="text-sm text-muted-foreground">
-          Enter your credentials to access your account.
+          이메일과 비밀번호를 입력해 계정에 로그인하세요.
         </p>
       </div>
 
@@ -27,23 +27,23 @@ export default function LoginPage() {
       </div>
 
       <div className="relative text-center text-xs text-muted-foreground">
-        <span className="relative z-10 bg-background px-2">or continue with</span>
+        <span className="relative z-10 bg-background px-2">또는 이메일로 로그인</span>
         <span className="absolute inset-y-1/2 left-0 h-px w-full bg-border" />
       </div>
 
       <form className="space-y-4">
         <div className="space-y-2">
-          <Label htmlFor="email">Email</Label>
+          <Label htmlFor="email">이메일</Label>
           <Input id="email" type="email" placeholder="alex@orbynadmin.com" defaultValue="alex.morgan@orbynadmin.com" />
         </div>
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <Label htmlFor="password">Password</Label>
+            <Label htmlFor="password">비밀번호</Label>
             <Link
               href="/forgot-password"
               className="text-xs text-muted-foreground hover:text-foreground"
             >
-              Forgot password?
+              비밀번호를 잊으셨나요?
             </Link>
           </div>
           <Input id="password" type="password" defaultValue="password" />
@@ -51,18 +51,18 @@ export default function LoginPage() {
         <div className="flex items-center gap-2">
           <Checkbox id="remember" defaultChecked />
           <Label htmlFor="remember" className="text-sm font-normal">
-            Remember me for 30 days
+            30일간 로그인 유지
           </Label>
         </div>
         <Button asChild className="w-full">
-          <Link href="/dashboard">Sign in</Link>
+          <Link href="/dashboard">로그인</Link>
         </Button>
       </form>
 
       <p className="text-center text-sm text-muted-foreground">
-        Don&apos;t have an account?{" "}
+        계정이 없으신가요?{" "}
         <Link href="/register" className="font-medium text-foreground hover:underline">
-          Sign up
+          회원가입
         </Link>
       </p>
     </div>

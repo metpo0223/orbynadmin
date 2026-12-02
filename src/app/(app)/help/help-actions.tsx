@@ -18,8 +18,8 @@ export function HelpSearch() {
     e.preventDefault();
     const q = query.trim();
     if (!q) return;
-    toast(`Searching for “${q}”`, {
-      description: "Showing the most relevant articles.",
+    toast(`‘${q}’ 검색 중`, {
+      description: "검색어와 관련성이 높은 도움말을 표시합니다.",
     });
   };
 
@@ -29,7 +29,7 @@ export function HelpSearch() {
       <Input
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        placeholder="Search for articles, guides and more..."
+        placeholder="도움말과 가이드를 검색하세요…"
         className="h-11 pl-10"
       />
     </form>
@@ -69,22 +69,22 @@ export function SupportButtons() {
     <div className="flex flex-col gap-2">
       <Button
         onClick={() =>
-          toast.success("Support request created", {
-            description: "Our team will reply within 24 hours.",
+          toast.success("지원 문의가 접수되었습니다", {
+            description: "고객 지원팀이 24시간 이내에 답변해 드립니다.",
           })
         }
       >
-        <IconMail className="size-4" /> Contact support
+        <IconMail className="size-4" /> 고객 지원 문의
       </Button>
       <Button
         variant="outline"
         onClick={() =>
-          toast("Live chat", {
-            description: "Connecting you to an available agent…",
+          toast("실시간 채팅", {
+            description: "상담원에게 연결하고 있습니다…",
           })
         }
       >
-        <IconMessageCircle className="size-4" /> Live chat
+        <IconMessageCircle className="size-4" /> 실시간 채팅
       </Button>
     </div>
   );

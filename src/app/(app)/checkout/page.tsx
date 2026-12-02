@@ -1,5 +1,7 @@
 "use client";
 
+import { commerceLabel } from "@/app/(app)/orders/commerce-labels";
+
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -55,22 +57,22 @@ const summaryLines: CartLine[] = productList
 const deliveryOptions = [
   {
     id: "standard",
-    label: "Standard",
-    description: "4–6 business days",
+    label: "표준 배송",
+    description: "영업일 기준 4~6일",
     price: 0,
     icon: IconTruck,
   },
   {
     id: "express",
-    label: "Express",
-    description: "2–3 business days",
+    label: "특급 배송",
+    description: "영업일 기준 2~3일",
     price: 12,
     icon: IconBolt,
   },
   {
     id: "overnight",
-    label: "Overnight",
-    description: "Next business day",
+    label: "익일 배송",
+    description: "다음 영업일",
     price: 28,
     icon: IconRocket,
   },
@@ -91,18 +93,18 @@ export default function CheckoutPage() {
 
   function placeOrder(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    toast.success("Order placed", {
-      description: `Thanks! Your order total of ${currency(total)} is confirmed.`,
+    toast.success("주문 완료", {
+      description: `총 ${currency(total)}의 주문이 접수되었습니다.`,
     });
     router.push("/orders");
   }
 
   return (
     <form onSubmit={placeOrder} className="space-y-6">
-      <PageHeader title="Checkout" description="Complete your purchase securely.">
+      <PageHeader title="결제" description="안전하게 구매를 완료하세요.">
         <Button type="button" variant="outline" asChild>
           <Link href="/cart">
-            <IconArrowLeft className="size-4" /> Back to cart
+            <IconArrowLeft className="size-4" /> 장바구니로 돌아가기
           </Link>
         </Button>
       </PageHeader>
@@ -114,15 +116,15 @@ export default function CheckoutPage() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <IconMail className="size-4" /> Contact information
+                <IconMail className="size-4" /> 연락처 정보
               </CardTitle>
               <CardDescription>
-                We&apos;ll send your receipt and updates here.
+                입력한 이메일로 영수증과 주문 진행 상황을 보내드립니다.
               </CardDescription>
             </CardHeader>
             <CardContent>
               <div className="space-y-2">
-                <Label htmlFor="email">Email address</Label>
+                <Label htmlFor="email">이메일 주소</Label>
                 <Input
                   id="email"
                   type="email"
@@ -138,14 +140,14 @@ export default function CheckoutPage() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <IconMapPin className="size-4" /> Shipping address
+                <IconMapPin className="size-4" /> 배송지
               </CardTitle>
-              <CardDescription>Where should we deliver your order?</CardDescription>
+              <CardDescription>상품을 받을 주소를 입력하세요.</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2 sm:col-span-2">
-                  <Label htmlFor="fullname">Full name</Label>
+                  <Label htmlFor="fullname">이름</Label>
                   <Input
                     id="fullname"
                     placeholder="Alex Morgan"
@@ -154,7 +156,7 @@ export default function CheckoutPage() {
                   />
                 </div>
                 <div className="space-y-2 sm:col-span-2">
-                  <Label htmlFor="address">Street address</Label>
+                  <Label htmlFor="address">기본 주소</Label>
                   <Input
                     id="address"
                     placeholder="2100 Market Street, Suite 400"
@@ -162,31 +164,31 @@ export default function CheckoutPage() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="city">City</Label>
+                  <Label htmlFor="city">도시</Label>
                   <Input id="city" placeholder="San Francisco" required />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="state">State / Province</Label>
+                  <Label htmlFor="state">시·도</Label>
                   <Input id="state" placeholder="California" required />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="zip">ZIP / Postal code</Label>
+                  <Label htmlFor="zip">우편번호</Label>
                   <Input id="zip" placeholder="94114" required />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="country">Country</Label>
+                  <Label htmlFor="country">국가</Label>
                   <Select defaultValue="US">
                     <SelectTrigger id="country" className="w-full">
-                      <SelectValue placeholder="Select country" />
+                      <SelectValue placeholder="국가 선택" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="US">United States</SelectItem>
-                      <SelectItem value="CA">Canada</SelectItem>
-                      <SelectItem value="GB">United Kingdom</SelectItem>
-                      <SelectItem value="DE">Germany</SelectItem>
-                      <SelectItem value="FR">France</SelectItem>
-                      <SelectItem value="AU">Australia</SelectItem>
-                      <SelectItem value="JP">Japan</SelectItem>
+                      <SelectItem value="US">미국</SelectItem>
+                      <SelectItem value="CA">캐나다</SelectItem>
+                      <SelectItem value="GB">영국</SelectItem>
+                      <SelectItem value="DE">독일</SelectItem>
+                      <SelectItem value="FR">프랑스</SelectItem>
+                      <SelectItem value="AU">호주</SelectItem>
+                      <SelectItem value="JP">일본</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -198,9 +200,9 @@ export default function CheckoutPage() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <IconTruck className="size-4" /> Delivery method
+                <IconTruck className="size-4" /> 배송 방법
               </CardTitle>
-              <CardDescription>Choose how fast you need it.</CardDescription>
+              <CardDescription>원하는 배송 속도를 선택하세요.</CardDescription>
             </CardHeader>
             <CardContent>
               <RadioGroup value={delivery} onValueChange={setDelivery}>
@@ -226,7 +228,7 @@ export default function CheckoutPage() {
                       </p>
                     </div>
                     <span className="text-sm font-medium tabular-nums">
-                      {o.price === 0 ? "Free" : currency(o.price)}
+                      {o.price === 0 ? "무료" : currency(o.price)}
                     </span>
                   </Label>
                 ))}
@@ -238,10 +240,10 @@ export default function CheckoutPage() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <IconCreditCard className="size-4" /> Payment
+                <IconCreditCard className="size-4" /> 결제
               </CardTitle>
               <CardDescription>
-                All transactions are secure and encrypted.
+                모든 거래는 암호화되어 안전하게 처리됩니다.
               </CardDescription>
               <div className="flex items-center gap-1.5 text-muted-foreground">
                 <IconBrandVisa className="size-7" />
@@ -252,7 +254,7 @@ export default function CheckoutPage() {
             <CardContent>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2 sm:col-span-2">
-                  <Label htmlFor="card">Card number</Label>
+                  <Label htmlFor="card">카드 번호</Label>
                   <div className="relative">
                     <IconCreditCard className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                     <Input
@@ -265,7 +267,7 @@ export default function CheckoutPage() {
                   </div>
                 </div>
                 <div className="space-y-2 sm:col-span-2">
-                  <Label htmlFor="card-name">Name on card</Label>
+                  <Label htmlFor="card-name">카드 소유자 이름</Label>
                   <Input
                     id="card-name"
                     placeholder="Alex Morgan"
@@ -274,8 +276,8 @@ export default function CheckoutPage() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="expiry">Expiry date</Label>
-                  <Input id="expiry" placeholder="MM / YY" required />
+                  <Label htmlFor="expiry">만료일</Label>
+                  <Input id="expiry" placeholder="월 / 연도" required />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="cvc">CVC</Label>
@@ -299,10 +301,9 @@ export default function CheckoutPage() {
         <div className="space-y-4">
           <Card className="lg:sticky lg:top-6">
             <CardHeader>
-              <CardTitle>Order summary</CardTitle>
+              <CardTitle>주문 요약</CardTitle>
               <CardDescription>
-                {summaryLines.length} item
-                {summaryLines.length === 1 ? "" : "s"} in your order
+                주문 상품 {summaryLines.length}개
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -325,7 +326,7 @@ export default function CheckoutPage() {
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-medium">{line.name}</p>
                       <p className="truncate text-xs text-muted-foreground">
-                        {line.category}
+                        {commerceLabel(line.category)}
                       </p>
                     </div>
                     <span className="text-sm font-medium tabular-nums">
@@ -339,17 +340,17 @@ export default function CheckoutPage() {
 
               <dl className="space-y-3 text-sm">
                 <div className="flex items-center justify-between">
-                  <dt className="text-muted-foreground">Subtotal</dt>
+                  <dt className="text-muted-foreground">소계</dt>
                   <dd className="font-medium tabular-nums">
                     {currency(subtotal)}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between">
-                  <dt className="text-muted-foreground">Shipping</dt>
+                  <dt className="text-muted-foreground">배송</dt>
                   <dd className="font-medium tabular-nums">
                     {shipping === 0 ? (
                       <span className="text-emerald-600 dark:text-emerald-400">
-                        Free
+                        무료
                       </span>
                     ) : (
                       currency(shipping)
@@ -357,7 +358,7 @@ export default function CheckoutPage() {
                   </dd>
                 </div>
                 <div className="flex items-center justify-between">
-                  <dt className="text-muted-foreground">Estimated tax (8%)</dt>
+                  <dt className="text-muted-foreground">예상 세금(8%)</dt>
                   <dd className="font-medium tabular-nums">{currency(tax)}</dd>
                 </div>
               </dl>
@@ -365,17 +366,17 @@ export default function CheckoutPage() {
               <Separator />
 
               <div className="flex items-center justify-between">
-                <span className="text-base font-semibold">Total</span>
+                <span className="text-base font-semibold">합계</span>
                 <span className="text-lg font-semibold tabular-nums">
                   {currency(total)}
                 </span>
               </div>
 
               <Button type="submit" size="lg" className="w-full">
-                <IconLock className="size-4" /> Place order
+                <IconLock className="size-4" /> 주문하기
               </Button>
               <p className="text-center text-xs text-muted-foreground">
-                By placing your order you agree to our terms and privacy policy.
+                주문하면 이용약관 및 개인정보 처리방침에 동의하게 됩니다.
               </p>
             </CardContent>
           </Card>

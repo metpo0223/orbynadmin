@@ -35,20 +35,33 @@ import {
 import { cn } from "@/lib/utils";
 import { integrations, type Integration } from "@/data";
 
+const categoryLabels: Record<string, string> = {
+  All: "전체",
+  Communication: "커뮤니케이션",
+  Developer: "개발",
+  Payments: "결제",
+  Design: "디자인",
+  Productivity: "생산성",
+  Storage: "저장 공간",
+  Marketing: "마케팅",
+  Support: "고객 지원",
+  Data: "데이터",
+};
+
 function scopesFor(i: Integration): string[] {
-  const base = ["Read your OrbynAdmin workspace data", `Two-way sync with ${i.name}`];
+  const base = ["OrbynAdmin 작업 공간 데이터 읽기", `${i.name} 양방향 동기화`];
   const byCategory: Record<string, string[]> = {
-    Communication: ["Send messages & alerts to channels", "Read channel and member list"],
-    Developer: ["Read repositories, PRs & issues", "Post commit statuses & checks"],
-    Payments: ["Read charges, invoices & payouts", "Create payment links"],
-    Design: ["Embed files & prototypes", "Read design comments"],
-    Productivity: ["Read & write documents", "Sync tasks and pages"],
-    Storage: ["Read & attach files", "Create shared folders"],
-    Marketing: ["Read & sync contacts", "Trigger campaigns"],
-    Support: ["Read conversations & tickets", "Post replies on your behalf"],
-    Data: ["Stream events to the warehouse", "Read schema & tables"],
+    Communication: ["채널에 메시지 및 알림 전송", "채널 및 멤버 목록 읽기"],
+    Developer: ["저장소, 풀 리퀘스트, 이슈 읽기", "커밋 상태 및 검사 결과 게시"],
+    Payments: ["결제, 청구서, 정산 내역 읽기", "결제 링크 생성"],
+    Design: ["파일 및 프로토타입 삽입", "디자인 댓글 읽기"],
+    Productivity: ["문서 읽기 및 쓰기", "작업 및 페이지 동기화"],
+    Storage: ["파일 읽기 및 첨부", "공유 폴더 생성"],
+    Marketing: ["연락처 읽기 및 동기화", "캠페인 실행"],
+    Support: ["대화 및 문의 읽기", "사용자를 대신해 답변 게시"],
+    Data: ["데이터 웨어하우스로 이벤트 전송", "스키마 및 테이블 읽기"],
   };
-  return [...base, ...(byCategory[i.category] ?? ["Read basic profile", "Write updates"])];
+  return [...base, ...(byCategory[i.category] ?? ["기본 프로필 읽기", "변경 사항 쓰기"])];
 }
 
 function Logo({ i, className }: { i: Integration; className?: string }) {
@@ -119,7 +132,8 @@ export default function IntegrationsPage() {
         !q ||
         i.name.toLowerCase().includes(q) ||
         i.description.toLowerCase().includes(q) ||
-        i.category.toLowerCase().includes(q);
+        i.category.toLowerCase().includes(q) ||
+        (categoryLabels[i.category] ?? "").includes(q);
       return matchesCategory && matchesSearch;
     });
   }, [items, search, category]);
@@ -132,8 +146,8 @@ export default function IntegrationsPage() {
     e.preventDefault();
     if (!connecting) return;
     setConnected(connecting.id, true);
-    toast.success(`Connected to ${connecting.name}`, {
-      description: "Authorization succeeded — data will now sync automatically.",
+    toast.success(`${connecting.name} 연동을 완료했습니다.`, {
+      description: "권한을 승인했습니다. 이제 데이터가 자동으로 동기화됩니다.",
     });
     setConnecting(null);
   }
@@ -141,8 +155,8 @@ export default function IntegrationsPage() {
   function handleDisconnect() {
     if (!managing) return;
     setConnected(managing.id, false);
-    toast.success(`Disconnected from ${managing.name}`, {
-      description: "This integration is no longer syncing.",
+    toast.success(`${managing.name} 연동을 해제했습니다.`, {
+      description: "이 연동의 데이터 동기화가 중지되었습니다.",
     });
     setManaging(null);
   }
@@ -150,15 +164,15 @@ export default function IntegrationsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Integrations"
-        description="Connect OrbynAdmin to the tools your team already uses."
+        title="연동"
+        description="팀에서 사용 중인 도구를 OrbynAdmin에 연결하세요."
       >
         <div className="relative w-full sm:w-64">
           <IconSearch className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search integrations…"
+            placeholder="연동 검색…"
             className="pl-9"
           />
         </div>
@@ -167,16 +181,16 @@ export default function IntegrationsPage() {
       <div className="grid gap-4 sm:grid-cols-2">
         <StatTile
           icon={IconPlugConnected}
-          label="Connected"
+          label="연동됨"
           value={connectedCount}
-          hint="Active integrations"
+          hint="사용 중인 연동"
           tint="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
         />
         <StatTile
           icon={IconApps}
-          label="Available"
+          label="연동 가능"
           value={availableCount}
-          hint="Ready to connect"
+          hint="연동할 수 있는 도구"
           tint="bg-slate-500/10 text-slate-600 dark:text-slate-400"
         />
       </div>
@@ -184,13 +198,13 @@ export default function IntegrationsPage() {
       <div className="flex flex-wrap gap-2">
         {categories.map((c) => (
           <Button
-            key={c}
+            key={categoryLabels[c] ?? c}
             size="sm"
             variant={category === c ? "default" : "outline"}
             className="rounded-full"
             onClick={() => setCategory(c)}
           >
-            {c}
+            {categoryLabels[c] ?? c}
           </Button>
         ))}
       </div>
@@ -199,7 +213,7 @@ export default function IntegrationsPage() {
         <Card>
           <CardContent className="py-16 text-center text-muted-foreground">
             <IconPlug className="mx-auto mb-2 size-6 opacity-50" />
-            No integrations match your search.
+            검색 조건에 맞는 연동이 없습니다.
           </CardContent>
         </Card>
       ) : (
@@ -213,7 +227,7 @@ export default function IntegrationsPage() {
                     <p className="truncate font-medium leading-none">{i.name}</p>
                     <div className="flex flex-wrap items-center gap-1.5">
                       <Badge variant="secondary" className="font-normal">
-                        {i.category}
+                        {categoryLabels[i.category] ?? i.category}
                       </Badge>
                       {i.connected && (
                         <Badge
@@ -221,7 +235,7 @@ export default function IntegrationsPage() {
                           className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
                         >
                           <IconCircleCheckFilled className="size-3" />
-                          Connected
+                          연동됨
                         </Badge>
                       )}
                     </div>
@@ -237,7 +251,7 @@ export default function IntegrationsPage() {
                     className="w-full"
                     onClick={() => setManaging(i)}
                   >
-                    <IconShieldCheck className="size-4" /> Manage
+                    <IconShieldCheck className="size-4" /> 관리
                   </Button>
                 ) : (
                   <Button
@@ -245,7 +259,7 @@ export default function IntegrationsPage() {
                     className="w-full"
                     onClick={() => setConnecting(i)}
                   >
-                    <IconPlugConnected className="size-4" /> Connect
+                    <IconPlugConnected className="size-4" /> 연동
                   </Button>
                 )}
               </CardContent>
@@ -263,9 +277,9 @@ export default function IntegrationsPage() {
                 <div className="mb-1 flex items-center gap-3">
                   <Logo i={connecting} className="size-10" />
                   <div>
-                    <DialogTitle>Connect {connecting.name}</DialogTitle>
+                    <DialogTitle>{connecting.name} 연동</DialogTitle>
                     <DialogDescription className="text-xs">
-                      {connecting.category} · authorize access to continue
+                      {categoryLabels[connecting.category] ?? connecting.category} · 계속하려면 접근을 승인하세요.
                     </DialogDescription>
                   </div>
                 </div>
@@ -274,7 +288,7 @@ export default function IntegrationsPage() {
               <div className="space-y-4 py-2">
                 <div className="space-y-2">
                   <Label htmlFor="apiKey" className="flex items-center gap-1.5">
-                    <IconKey className="size-3.5 text-muted-foreground" /> API key
+                    <IconKey className="size-3.5 text-muted-foreground" /> API 키
                   </Label>
                   <Input
                     id="apiKey"
@@ -282,12 +296,12 @@ export default function IntegrationsPage() {
                     required
                   />
                   <p className="text-xs text-muted-foreground">
-                    Find this in your {connecting.name} developer settings.
+                    {connecting.name}의 개발자 설정에서 확인할 수 있습니다.
                   </p>
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="workspace" className="flex items-center gap-1.5">
-                    <IconWorld className="size-3.5 text-muted-foreground" /> Workspace URL
+                    <IconWorld className="size-3.5 text-muted-foreground" /> 작업 공간 URL
                   </Label>
                   <Input
                     id="workspace"
@@ -299,7 +313,7 @@ export default function IntegrationsPage() {
 
                 <div className="space-y-2">
                   <p className="text-sm font-medium">
-                    {connecting.name} will be able to
+                    {connecting.name}에 부여할 권한
                   </p>
                   <ul className="space-y-1.5">
                     {scopesFor(connecting).map((s) => (
@@ -321,10 +335,10 @@ export default function IntegrationsPage() {
                   variant="outline"
                   onClick={() => setConnecting(null)}
                 >
-                  Cancel
+                  취소
                 </Button>
                 <Button type="submit">
-                  <IconPlugConnected className="size-4" /> Authorize & connect
+                  <IconPlugConnected className="size-4" /> 권한 승인 및 연동
                 </Button>
               </DialogFooter>
             </form>
@@ -347,11 +361,11 @@ export default function IntegrationsPage() {
                         variant="secondary"
                         className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
                       >
-                        <IconCircleCheckFilled className="size-3" /> Connected
+                        <IconCircleCheckFilled className="size-3" /> 연동됨
                       </Badge>
                     </DialogTitle>
                     <DialogDescription className="text-xs">
-                      Manage your {managing.name} connection
+                      {managing.name} 연동 관리
                     </DialogDescription>
                   </div>
                 </div>
@@ -360,23 +374,23 @@ export default function IntegrationsPage() {
               <div className="space-y-4 py-2">
                 <dl className="space-y-3 text-sm">
                   <div className="flex items-center justify-between">
-                    <dt className="text-muted-foreground">Connected account</dt>
+                    <dt className="text-muted-foreground">연동 계정</dt>
                     <dd className="font-medium">alex.morgan@orbynadmin.com</dd>
                   </div>
                   <div className="flex items-center justify-between">
-                    <dt className="text-muted-foreground">Connected on</dt>
-                    <dd className="font-medium">Jul 12, 2026</dd>
+                    <dt className="text-muted-foreground">연동일</dt>
+                    <dd className="font-medium">2026년 7월 12일</dd>
                   </div>
                   <div className="flex items-center justify-between">
-                    <dt className="text-muted-foreground">Status</dt>
+                    <dt className="text-muted-foreground">상태</dt>
                     <dd className="flex items-center gap-1.5 font-medium">
-                      <span className="size-2 rounded-full bg-emerald-500" /> Healthy
+                      <span className="size-2 rounded-full bg-emerald-500" /> 정상
                     </dd>
                   </div>
                 </dl>
 
                 <div className="space-y-1.5">
-                  <Label className="text-xs text-muted-foreground">Webhook URL</Label>
+                  <Label className="text-xs text-muted-foreground">웹훅 URL</Label>
                   <div className="flex items-center gap-2">
                     <Input
                       readOnly
@@ -391,7 +405,7 @@ export default function IntegrationsPage() {
                         navigator.clipboard.writeText(
                           `https://api.orbynadmin.com/hooks/${managing.id.toLowerCase()}`
                         );
-                        toast.success("Webhook URL copied");
+                        toast.success("웹훅 URL을 복사했습니다.");
                       }}
                     >
                       <IconCopy className="size-4" />
@@ -402,7 +416,7 @@ export default function IntegrationsPage() {
                 <Separator />
 
                 <div className="space-y-2">
-                  <p className="text-sm font-medium">Granted permissions</p>
+                  <p className="text-sm font-medium">승인된 권한</p>
                   <ul className="space-y-1.5">
                     {scopesFor(managing).map((s) => (
                       <li
@@ -422,19 +436,19 @@ export default function IntegrationsPage() {
                   type="button"
                   variant="ghost"
                   onClick={() =>
-                    toast("Opening documentation", {
-                      description: `${managing.name} setup guide`,
+                    toast("문서를 여는 중", {
+                      description: `${managing.name} 설정 안내`,
                     })
                   }
                 >
-                  <IconExternalLink className="size-4" /> View docs
+                  <IconExternalLink className="size-4" /> 문서 보기
                 </Button>
                 <Button
                   type="button"
                   variant="destructive"
                   onClick={handleDisconnect}
                 >
-                  <IconTrash className="size-4" /> Disconnect
+                  <IconTrash className="size-4" /> 연동 해제
                 </Button>
               </DialogFooter>
             </>

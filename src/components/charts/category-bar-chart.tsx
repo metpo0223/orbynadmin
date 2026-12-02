@@ -10,7 +10,7 @@ import {
 import { salesByCategory } from "@/data";
 
 const config = {
-  value: { label: "Share", color: "var(--chart-1)" },
+  value: { label: "비중", color: "var(--chart-1)" },
 } satisfies ChartConfig;
 
 export function CategoryBarChart() {

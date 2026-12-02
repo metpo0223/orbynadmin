@@ -1,5 +1,6 @@
 "use client";
 
+import { koreanLabel } from "@/app/(app)/dashboard/labels";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import {
@@ -172,7 +173,7 @@ function MemberActions({
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon" className="size-8 shrink-0">
           <IconDotsVertical className="size-4" />
-          <span className="sr-only">Member actions</span>
+          <span className="sr-only">팀원 작업 메뉴</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-44">
@@ -181,32 +182,32 @@ function MemberActions({
             toast(`${member.name}`, { description: member.email })
           }
         >
-          <IconEye className="size-4" /> View profile
+          <IconEye className="size-4" /> 프로필 보기
         </DropdownMenuItem>
         <DropdownMenuItem
           onSelect={() =>
-            toast.success("Message sent", {
-              description: `Your message to ${member.name} is on its way.`,
+            toast.success("메시지를 보냈습니다", {
+              description: `${member.name}님에게 메시지를 보냈습니다.`,
             })
           }
         >
-          <IconMessage className="size-4" /> Send message
+          <IconMessage className="size-4" /> 메시지 보내기
         </DropdownMenuItem>
         <DropdownMenuItem
           onSelect={() =>
-            toast.success("Role updated", {
-              description: `${member.name}'s role has been updated.`,
+            toast.success("역할을 변경했습니다", {
+              description: `${member.name}님의 역할을 변경했습니다.`,
             })
           }
         >
-          <IconUserCog className="size-4" /> Manage role
+          <IconUserCog className="size-4" /> 역할 관리
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
           variant="destructive"
           onSelect={() => onRemove(member)}
         >
-          <IconTrash className="size-4" /> Remove
+          <IconTrash className="size-4" /> 제거
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -253,8 +254,8 @@ export default function TeamPage() {
   }, [members, search, department]);
 
   const handleExport = () =>
-    toast.success("Exported to CSV", {
-      description: `${members.length} members exported.`,
+    toast.success("CSV로 내보냈습니다", {
+      description: `팀원 ${members.length}명의 정보를 내보냈습니다.`,
     });
 
   const handleInvite = (e: React.FormEvent) => {
@@ -273,7 +274,7 @@ export default function TeamPage() {
     setInviteEmail("");
     setInviteRole("");
     setInviteDept("Engineering");
-    toast.success("Invitation sent", { description: email });
+    toast.success("초대를 보냈습니다", { description: email });
   };
 
   const handleRemoveMember = () => {
@@ -282,50 +283,50 @@ export default function TeamPage() {
   };
 
   const resendInvite = (invite: PendingInvite) =>
-    toast.success("Invitation resent", { description: invite.email });
+    toast.success("초대를 다시 보냈습니다", { description: invite.email });
 
   const revokeInvite = (invite: PendingInvite) => {
     setInvites((prev) => prev.filter((i) => i.email !== invite.email));
-    toast.success("Invitation revoked", { description: invite.email });
+    toast.success("초대를 취소했습니다", { description: invite.email });
   };
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Team"
-        description="Manage your teammates, roles and departments."
+        title="팀"
+        description="팀원, 역할 및 부서를 관리하세요."
       >
         <Button variant="outline" size="sm" onClick={handleExport}>
-          <IconMailForward className="size-4" /> Export
+          <IconMailForward className="size-4" /> 내보내기
         </Button>
         <Button size="sm" onClick={() => setInviteOpen(true)}>
-          <IconUserPlus className="size-4" /> Invite member
+          <IconUserPlus className="size-4" /> 팀원 초대
         </Button>
       </PageHeader>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatTile
-          label="Members"
+          label="구성원"
           value={stats.members.toLocaleString()}
-          hint="Across all departments"
+          hint="전체 부서"
           icon={IconUsers}
         />
         <StatTile
-          label="Departments"
+          label="부서"
           value={stats.departments.toLocaleString()}
-          hint="Product, Eng, Design & more"
+          hint="제품, 엔지니어링, 디자인 등"
           icon={IconBuildingSkyscraper}
         />
         <StatTile
-          label="Active now"
+          label="현재 접속 중"
           value={stats.active.toLocaleString()}
-          hint="Online in the last 5 min"
+          hint="최근 5분 이내에 접속"
           icon={IconCircleDot}
         />
         <StatTile
-          label="Pending invites"
+          label="대기 중인 초대"
           value={invites.length.toLocaleString()}
-          hint="Awaiting acceptance"
+          hint="수락 대기"
           icon={IconMailForward}
         />
       </div>
@@ -338,19 +339,19 @@ export default function TeamPage() {
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search by name, role or email…"
+              placeholder="이름, 역할 또는 이메일 검색…"
               className="pl-9"
             />
           </div>
           <Select value={department} onValueChange={setDepartment}>
             <SelectTrigger className="w-full sm:w-48">
-              <SelectValue placeholder="Department" />
+              <SelectValue placeholder="부서" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All departments</SelectItem>
+              <SelectItem value="all">전체 부서</SelectItem>
               {departments.map((d) => (
                 <SelectItem key={d} value={d}>
-                  {d}
+                  {koreanLabel(d)}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -358,7 +359,7 @@ export default function TeamPage() {
         </div>
         <div className="flex items-center justify-between gap-3 sm:justify-end">
           <p className="text-sm text-muted-foreground">
-            {filtered.length} member{filtered.length === 1 ? "" : "s"}
+            {filtered.length} 명{filtered.length === 1 ? "" : "s"}
           </p>
           <div className="flex items-center rounded-md border p-0.5">
             <Button
@@ -368,7 +369,7 @@ export default function TeamPage() {
               onClick={() => setView("grid")}
             >
               <IconLayoutGrid className="size-4" />
-              <span className="sr-only">Grid view</span>
+              <span className="sr-only">카드 보기</span>
             </Button>
             <Button
               variant={view === "table" ? "secondary" : "ghost"}
@@ -377,7 +378,7 @@ export default function TeamPage() {
               onClick={() => setView("table")}
             >
               <IconLayoutList className="size-4" />
-              <span className="sr-only">Table view</span>
+              <span className="sr-only">표 보기</span>
             </Button>
           </div>
         </div>
@@ -418,7 +419,7 @@ export default function TeamPage() {
                       variant="secondary"
                       className={departmentStyles[m.department]}
                     >
-                      {m.department}
+                      {koreanLabel(m.department)}
                     </Badge>
                     <span
                       className={cn(
@@ -429,7 +430,7 @@ export default function TeamPage() {
                       <span
                         className={cn("size-2 rounded-full", statusDot[m.status])}
                       />
-                      {m.status}
+                      {koreanLabel(m.status)}
                     </span>
                   </div>
 
@@ -464,10 +465,10 @@ export default function TeamPage() {
                 <Table className="min-w-[640px]">
                   <TableHeader>
                     <TableRow>
-                      <TableHead className="pl-6">Member</TableHead>
-                      <TableHead>Department</TableHead>
-                      <TableHead>Status</TableHead>
-                      <TableHead>Location</TableHead>
+                      <TableHead className="pl-6">팀원</TableHead>
+                      <TableHead>부서</TableHead>
+                      <TableHead>상태</TableHead>
+                      <TableHead>위치</TableHead>
                       <TableHead className="w-10 pr-6" />
                     </TableRow>
                   </TableHeader>
@@ -503,7 +504,7 @@ export default function TeamPage() {
                             variant="secondary"
                             className={departmentStyles[m.department]}
                           >
-                            {m.department}
+                            {koreanLabel(m.department)}
                           </Badge>
                         </TableCell>
                         <TableCell>
@@ -519,7 +520,7 @@ export default function TeamPage() {
                                 statusDot[m.status]
                               )}
                             />
-                            {m.status}
+                            {koreanLabel(m.status)}
                           </span>
                         </TableCell>
                         <TableCell className="text-muted-foreground">
@@ -542,19 +543,19 @@ export default function TeamPage() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <IconClock className="size-4" /> Pending invitations
+            <IconClock className="size-4" /> 대기 중인 초대
           </CardTitle>
           <CardDescription>
-            People who have been invited but haven&apos;t joined yet.
+            초대를 받고 아직 참여하지 않은 사람들입니다.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
           {invites.length === 0 ? (
             <div className="flex flex-col items-center justify-center rounded-lg border border-dashed py-10 text-center">
               <IconMailForward className="mb-3 size-8 text-muted-foreground opacity-50" />
-              <p className="text-sm font-medium">No pending invitations</p>
+              <p className="text-sm font-medium">대기 중인 초대가 없습니다</p>
               <p className="text-sm text-muted-foreground">
-                Invite a teammate to see it appear here.
+                팀원을 초대하면 여기에 표시됩니다.
               </p>
             </div>
           ) : (
@@ -572,7 +573,7 @@ export default function TeamPage() {
                       {invite.email}
                     </p>
                     <p className="truncate text-xs text-muted-foreground">
-                      {invite.role} · Invited by {invite.invitedBy} ·{" "}
+                      {invite.role} · 초대한 사람 {invite.invitedBy} ·{" "}
                       {invite.sent}
                     </p>
                   </div>
@@ -582,20 +583,20 @@ export default function TeamPage() {
                     variant="secondary"
                     className={departmentStyles[invite.department]}
                   >
-                    {invite.department}
+                    {koreanLabel(invite.department)}
                   </Badge>
                   <Badge
                     variant="secondary"
                     className="bg-amber-500/10 text-amber-600 dark:text-amber-400"
                   >
-                    Pending
+                    대기 중
                   </Badge>
                   <Button
                     variant="outline"
                     size="sm"
                     onClick={() => resendInvite(invite)}
                   >
-                    <IconSend className="size-4" /> Resend
+                    <IconSend className="size-4" /> 다시 보내기
                   </Button>
                   <Button
                     variant="ghost"
@@ -604,7 +605,7 @@ export default function TeamPage() {
                     onClick={() => revokeInvite(invite)}
                   >
                     <IconTrash className="size-4" />
-                    <span className="sr-only">Revoke invitation</span>
+                    <span className="sr-only">초대 취소</span>
                   </Button>
                 </div>
               </div>
@@ -618,15 +619,14 @@ export default function TeamPage() {
         <DialogContent className="sm:max-w-md">
           <form onSubmit={handleInvite}>
             <DialogHeader>
-              <DialogTitle>Invite a member</DialogTitle>
+              <DialogTitle>팀원 초대</DialogTitle>
               <DialogDescription>
-                Send an invitation to join your workspace. They&apos;ll appear
-                under pending invitations until they accept.
+                워크스페이스 참여 초대를 보냅니다. 초대를 수락할 때까지 대기 목록에 표시됩니다.
               </DialogDescription>
             </DialogHeader>
             <div className="space-y-4 py-4">
               <div className="space-y-2">
-                <Label htmlFor="invite-email">Email address</Label>
+                <Label htmlFor="invite-email">이메일 주소</Label>
                 <Input
                   id="invite-email"
                   type="email"
@@ -637,24 +637,24 @@ export default function TeamPage() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="invite-role">Role</Label>
+                <Label htmlFor="invite-role">역할</Label>
                 <Input
                   id="invite-role"
                   value={inviteRole}
                   onChange={(e) => setInviteRole(e.target.value)}
-                  placeholder="e.g. Product Designer"
+                  placeholder="예시. 제품 디자이너"
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="invite-dept">Department</Label>
+                <Label htmlFor="invite-dept">부서</Label>
                 <Select value={inviteDept} onValueChange={setInviteDept}>
                   <SelectTrigger id="invite-dept" className="w-full">
-                    <SelectValue placeholder="Department" />
+                    <SelectValue placeholder="부서" />
                   </SelectTrigger>
                   <SelectContent>
                     {departments.map((d) => (
                       <SelectItem key={d} value={d}>
-                        {d}
+                        {koreanLabel(d)}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -667,10 +667,10 @@ export default function TeamPage() {
                 variant="ghost"
                 onClick={() => setInviteOpen(false)}
               >
-                Cancel
+                취소
               </Button>
               <Button type="submit">
-                <IconSend className="size-4" /> Send invitation
+                <IconSend className="size-4" /> 초대 보내기
               </Button>
             </DialogFooter>
           </form>
@@ -696,9 +696,9 @@ function EmptyState() {
   return (
     <div className="flex flex-col items-center justify-center rounded-lg border border-dashed py-16 text-center">
       <IconUsers className="mb-3 size-8 text-muted-foreground opacity-50" />
-      <p className="text-sm font-medium">No members found</p>
+      <p className="text-sm font-medium">팀원을 찾을 수 없습니다</p>
       <p className="text-sm text-muted-foreground">
-        Try adjusting your search or department filter.
+        검색어나 부서 필터를 바꿔 보세요.
       </p>
     </div>
   );

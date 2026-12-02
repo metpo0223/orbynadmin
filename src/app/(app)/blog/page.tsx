@@ -62,6 +62,8 @@ const statusStyles: Record<PostStatus, string> = {
   Scheduled: "border-transparent bg-white/90 text-violet-700 shadow-sm backdrop-blur-sm",
 };
 
+const statusLabels: Record<PostStatus, string> = { Published: "발행됨", Draft: "임시 저장", Scheduled: "예약됨" };
+
 function gradient(a: number, b: number) {
   return `linear-gradient(135deg, var(--chart-${a}), var(--chart-${b}))`;
 }
@@ -69,9 +71,9 @@ function gradient(a: number, b: number) {
 const POSTS: Post[] = [
   {
     id: "POST-01",
-    title: "Introducing metered billing: pay for exactly what you use",
+    title: "사용한 만큼만 내는 종량제 요금제",
     excerpt:
-      "Our new usage-based billing engine gives teams granular control over spend. Here's how it works and how to migrate.",
+      "새로운 사용량 기반 결제로 팀의 지출을 세부적으로 관리할 수 있습니다. 작동 방식과 전환 방법을 소개합니다.",
     author: team[0].name,
     authorAvatar: team[0].avatar,
     category: "Product",
@@ -83,9 +85,9 @@ const POSTS: Post[] = [
   },
   {
     id: "POST-02",
-    title: "How we cut dashboard load times by 60%",
+    title: "대시보드 로딩 시간을 60% 줄인 방법",
     excerpt:
-      "A deep dive into the query batching, edge caching and lazy-loading work that made the app feel instant.",
+      "앱의 반응 속도를 높인 쿼리 일괄 처리, 엣지 캐싱, 지연 로딩을 살펴봅니다.",
     author: team[2].name,
     authorAvatar: team[2].avatar,
     category: "Engineering",
@@ -97,9 +99,9 @@ const POSTS: Post[] = [
   },
   {
     id: "POST-03",
-    title: "Designing a component library that scales",
+    title: "확장 가능한 컴포넌트 라이브러리 설계하기",
     excerpt:
-      "The principles behind our design system — tokens, theming and the discipline that keeps 200+ components consistent.",
+      "200개 이상의 컴포넌트에서 일관성을 유지하는 디자인 토큰과 테마 설계 원칙을 소개합니다.",
     author: team[3].name,
     authorAvatar: team[3].avatar,
     category: "Design",
@@ -111,9 +113,9 @@ const POSTS: Post[] = [
   },
   {
     id: "POST-04",
-    title: "A practical guide to activation metrics",
+    title: "사용자 활성화 지표 실전 가이드",
     excerpt:
-      "Signups are vanity — activation is truth. How we instrument the funnel to know when a user has really landed.",
+      "가입 후 실제 사용으로 이어지는 시점을 파악할 수 있도록 퍼널을 측정하는 방법입니다.",
     author: team[1].name,
     authorAvatar: team[1].avatar,
     category: "Marketing",
@@ -125,9 +127,9 @@ const POSTS: Post[] = [
   },
   {
     id: "POST-05",
-    title: "Our road to SOC 2 Type II compliance",
+    title: "SOC 2 Type II 준수까지의 여정",
     excerpt:
-      "The controls, policies and monitoring we put in place — and what we'd do differently the second time around.",
+      "도입한 통제 절차와 정책, 모니터링 체계를 돌아보고 개선할 점을 공유합니다.",
     author: team[8].name,
     authorAvatar: team[8].avatar,
     category: "Company",
@@ -139,9 +141,9 @@ const POSTS: Post[] = [
   },
   {
     id: "POST-06",
-    title: "Building offline-first mobile apps with a shared design system",
+    title: "공통 디자인 시스템으로 오프라인 우선 모바일 앱 만들기",
     excerpt:
-      "Lessons from rebuilding our iOS and Android apps on one codebase with resilient offline sync.",
+      "오프라인 동기화를 지원하는 iOS와 Android 앱을 같은 코드베이스로 재구축하며 배운 점입니다.",
     author: team[7].name,
     authorAvatar: team[7].avatar,
     category: "Engineering",
@@ -153,9 +155,9 @@ const POSTS: Post[] = [
   },
   {
     id: "POST-07",
-    title: "Localizing pricing pages for six markets",
+    title: "6개 시장에 맞춘 요금 페이지 현지화",
     excerpt:
-      "Currency, tax, and copy — the surprisingly deep work behind a pricing page that feels native everywhere.",
+      "현지 사용자에게 자연스러운 요금 페이지를 만들기 위해 통화, 세금, 문구를 조정한 과정을 소개합니다.",
     author: team[9].name,
     authorAvatar: team[9].avatar,
     category: "Marketing",
@@ -167,9 +169,9 @@ const POSTS: Post[] = [
   },
   {
     id: "POST-08",
-    title: "Tutorial: automate your workflow with our public API",
+    title: "공개 API로 워크플로 자동화하기",
     excerpt:
-      "A step-by-step walkthrough of authentication, webhooks and rate limits to build your first integration.",
+      "인증, 웹훅, 요청 제한을 단계별로 살펴보며 첫 연동을 만듭니다.",
     author: team[2].name,
     authorAvatar: team[2].avatar,
     category: "Tutorials",
@@ -181,9 +183,9 @@ const POSTS: Post[] = [
   },
   {
     id: "POST-09",
-    title: "What shipping every day taught our support team",
+    title: "매일 배포하며 고객 지원팀이 배운 점",
     excerpt:
-      "Fast iteration changes how you do customer success. Here's how our support workflow evolved alongside it.",
+      "빠른 제품 개선에 맞춰 고객 지원 방식이 어떻게 달라졌는지 소개합니다.",
     author: team[5].name,
     authorAvatar: team[5].avatar,
     category: "Company",
@@ -204,8 +206,10 @@ const CATEGORIES = [
   "Tutorials",
 ];
 
+const categoryLabels: Record<string, string> = { Product: "제품", Engineering: "개발", Design: "디자인", Marketing: "마케팅", Company: "회사 소식", Tutorials: "튜토리얼" };
+
 function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-US", {
+  return new Date(iso).toLocaleDateString("ko-KR", {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -271,34 +275,34 @@ export default function BlogPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Blog"
-        description="Write, schedule and publish posts for your audience."
+        title="블로그"
+        description="게시글을 작성하고, 발행하거나 발행 일정을 예약하세요."
       >
         <Button asChild>
           <Link href="/blog/new">
-            <IconPlus className="size-4" /> New post
+            <IconPlus className="size-4" /> 새 게시글
           </Link>
         </Button>
       </PageHeader>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatTile
-          label="Published"
+          label="발행됨"
           value={stats.published.toLocaleString()}
           icon={IconWorld}
         />
         <StatTile
-          label="Drafts"
+          label="임시 저장"
           value={stats.drafts.toLocaleString()}
           icon={IconClipboardText}
         />
         <StatTile
-          label="Total views"
+          label="총 조회수"
           value={stats.views.toLocaleString()}
           icon={IconEye}
         />
         <StatTile
-          label="Comments"
+          label="댓글"
           value={stats.comments.toLocaleString()}
           icon={IconMessages}
         />
@@ -310,33 +314,33 @@ export default function BlogPage() {
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search posts…"
+            placeholder="게시글 검색…"
             className="pl-9"
           />
         </div>
         <div className="flex flex-1 flex-col gap-3 sm:flex-row sm:items-center sm:justify-end">
           <Select value={category} onValueChange={setCategory}>
             <SelectTrigger className="w-full sm:w-44">
-              <SelectValue placeholder="Category" />
+              <SelectValue placeholder="카테고리" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All categories</SelectItem>
+              <SelectItem value="all">모든 카테고리</SelectItem>
               {CATEGORIES.map((c) => (
                 <SelectItem key={c} value={c}>
-                  {c}
+                  {categoryLabels[c] ?? c}
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
           <Select value={status} onValueChange={setStatus}>
             <SelectTrigger className="w-full sm:w-40">
-              <SelectValue placeholder="Status" />
+              <SelectValue placeholder="상태" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All statuses</SelectItem>
-              <SelectItem value="Published">Published</SelectItem>
-              <SelectItem value="Draft">Draft</SelectItem>
-              <SelectItem value="Scheduled">Scheduled</SelectItem>
+              <SelectItem value="all">모든 상태</SelectItem>
+              <SelectItem value="Published">발행됨</SelectItem>
+              <SelectItem value="Draft">임시 저장</SelectItem>
+              <SelectItem value="Scheduled">예약됨</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -346,7 +350,7 @@ export default function BlogPage() {
         <Card>
           <CardContent className="flex flex-col items-center gap-2 py-16 text-center text-muted-foreground">
             <IconFileText className="size-7 opacity-50" />
-            <p>No posts match your filters.</p>
+            <p>조건에 맞는 게시글이 없습니다.</p>
           </CardContent>
         </Card>
       ) : (
@@ -364,13 +368,13 @@ export default function BlogPage() {
                   variant="secondary"
                   className={`absolute right-3 top-3 ${statusStyles[p.status]}`}
                 >
-                  {p.status}
+                  {statusLabels[p.status]}
                 </Badge>
                 <Badge
                   variant="secondary"
                   className="absolute bottom-3 left-3 bg-black/30 font-normal text-white backdrop-blur-sm"
                 >
-                  {p.category}
+                  {categoryLabels[p.category] ?? p.category}
                 </Badge>
               </div>
               <CardContent className="space-y-2">
@@ -389,30 +393,30 @@ export default function BlogPage() {
                         className="-mr-2 -mt-1 size-8 shrink-0"
                       >
                         <IconDotsVertical className="size-4" />
-                        <span className="sr-only">Post actions</span>
+                        <span className="sr-only">게시글 메뉴</span>
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" className="w-40">
                       <DropdownMenuItem asChild>
                         <Link href="/blog/new">
-                          <IconPencil className="size-4" /> Edit
+                          <IconPencil className="size-4" /> 편집
                         </Link>
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         onSelect={() =>
-                          toast.success("Link copied", {
-                            description: "Post URL copied to clipboard.",
+                          toast.success("링크를 복사했습니다.", {
+                            description: "게시글 주소를 클립보드에 복사했습니다.",
                           })
                         }
                       >
-                        <IconEye className="size-4" /> View
+                        <IconEye className="size-4" /> 보기
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem
                         variant="destructive"
                         onSelect={() => setDeleteId(p.id)}
                       >
-                        <IconTrash className="size-4" /> Delete
+                        <IconTrash className="size-4" /> 삭제
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -453,7 +457,7 @@ export default function BlogPage() {
       <DeleteDialog
         open={!!deleteId}
         onOpenChange={() => setDeleteId(null)}
-        name={deleting?.title ?? "post"}
+        name={deleting?.title ?? "게시글"}
         onConfirm={() => {
           setRows((prev) => prev.filter((p) => p.id !== deleteId));
         }}

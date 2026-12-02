@@ -23,7 +23,7 @@ export function DeleteDialog({
   open,
   onOpenChange,
   onConfirm,
-  name = "item",
+  name,
   description,
 }: {
   open: boolean;
@@ -32,28 +32,28 @@ export function DeleteDialog({
   name?: string;
   description?: string;
 }) {
+  const itemLabel = name ? `‘${name}’ 항목` : "이 항목";
+
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete {name}?</AlertDialogTitle>
+          <AlertDialogTitle>{itemLabel}을 삭제할까요?</AlertDialogTitle>
           <AlertDialogDescription>
             {description ??
-              `This will permanently remove ${name}. This action cannot be undone.`}
+              `${itemLabel}은 삭제 후 복구할 수 없습니다.`}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>취소</AlertDialogCancel>
           <AlertDialogAction
             className={cn(buttonVariants({ variant: "destructive" }))}
             onClick={() => {
               onConfirm?.();
-              toast.success(`${name} deleted`, {
-                description: "The record has been removed.",
-              });
+              toast.success(`${itemLabel}을 삭제했습니다.`);
             }}
           >
-            Delete
+            삭제
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

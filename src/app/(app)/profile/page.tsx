@@ -33,23 +33,23 @@ import {
 } from "@/components/ui/tabs";
 import { currentUser, recentActivity, productList } from "@/data";
 
-export const metadata = { title: "Profile" };
+export const metadata = { title: "프로필" };
 
 const stats = [
-  { label: "Projects", value: 48 },
-  { label: "Followers", value: 2384 },
-  { label: "Following", value: 312 },
+  { label: "프로젝트", value: 48 },
+  { label: "팔로워", value: 2384 },
+  { label: "팔로잉", value: 312 },
 ];
 
 const skills = [
-  "Product Strategy",
-  "UI/UX Design",
+  "제품 전략",
+  "UI/UX 디자인",
   "Figma",
   "TypeScript",
   "React",
-  "Analytics",
-  "Team Leadership",
-  "Roadmapping",
+  "데이터 분석",
+  "팀 리더십",
+  "로드맵 수립",
 ];
 
 const socials = [
@@ -60,10 +60,10 @@ const socials = [
 ];
 
 const about = [
-  { label: "Email", value: currentUser.email, icon: IconMail },
-  { label: "Phone", value: "+1 (415) 555-0138", icon: IconPhone },
-  { label: "Website", value: "alexmorgan.design", icon: IconWorld },
-  { label: "Joined", value: "March 2021", icon: IconCalendar },
+  { label: "이메일", value: currentUser.email, icon: IconMail },
+  { label: "전화번호", value: "+1 (415) 555-0138", icon: IconPhone },
+  { label: "웹사이트", value: "alexmorgan.design", icon: IconWorld },
+  { label: "가입일", value: "2021년 3월", icon: IconCalendar },
 ];
 
 export default function ProfilePage() {
@@ -103,17 +103,17 @@ export default function ProfilePage() {
                   <IconRosetteDiscountCheckFilled className="size-5 text-sky-500" />
                 </div>
                 <p className="text-sm text-muted-foreground">
-                  {currentUser.role} · Product & Growth
+                  {currentUser.role} · 제품 및 성장 전략
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm text-muted-foreground sm:justify-start">
                   <span className="flex items-center gap-1">
-                    <IconMapPin className="size-4" /> San Francisco, US
+                    <IconMapPin className="size-4" /> 미국 샌프란시스코
                   </span>
                   <span className="flex items-center gap-1">
                     <IconWorld className="size-4" /> alexmorgan.design
                   </span>
                   <span className="flex items-center gap-1">
-                    <IconCalendar className="size-4" /> Joined Mar 2021
+                    <IconCalendar className="size-4" /> 2021년 3월 가입
                   </span>
                 </div>
               </div>
@@ -140,13 +140,13 @@ export default function ProfilePage() {
         <div className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>About</CardTitle>
+              <CardTitle>소개</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 text-sm">
               <p className="text-muted-foreground">
-                Product leader focused on building delightful, data-driven
-                experiences. I partner with design and engineering to ship
-                products that customers love.
+                데이터를 바탕으로 사용하기 좋은 제품을 만드는 제품 책임자입니다.
+                디자인 및 개발 팀과 협업해
+                고객이 만족하는 제품을 출시합니다.
               </p>
               <Separator />
               <ul className="space-y-3">
@@ -163,7 +163,7 @@ export default function ProfilePage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Skills</CardTitle>
+              <CardTitle>보유 기술</CardTitle>
             </CardHeader>
             <CardContent className="flex flex-wrap gap-2">
               {skills.map((s) => (
@@ -176,7 +176,7 @@ export default function ProfilePage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Social</CardTitle>
+              <CardTitle>소셜 채널</CardTitle>
             </CardHeader>
             <CardContent className="space-y-1">
               {socials.map((s) => (
@@ -199,17 +199,17 @@ export default function ProfilePage() {
         <div className="lg:col-span-2">
           <Tabs defaultValue="overview">
             <TabsList>
-              <TabsTrigger value="overview">Overview</TabsTrigger>
-              <TabsTrigger value="activity">Activity</TabsTrigger>
-              <TabsTrigger value="projects">Projects</TabsTrigger>
+              <TabsTrigger value="overview">개요</TabsTrigger>
+              <TabsTrigger value="activity">활동</TabsTrigger>
+              <TabsTrigger value="projects">프로젝트</TabsTrigger>
             </TabsList>
 
             <TabsContent value="overview" className="space-y-6">
               <Card>
                 <CardHeader>
-                  <CardTitle>Recent Activity</CardTitle>
+                  <CardTitle>최근 활동</CardTitle>
                   <CardDescription>
-                    Latest actions across your workspace
+                    워크스페이스에서 이루어진 최근 활동
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -247,13 +247,13 @@ export default function ProfilePage() {
                     </CardHeader>
                     <CardContent className="flex items-center justify-between text-sm">
                       <span className="text-muted-foreground tabular-nums">
-                        {p.sold} contributions
+                        기여 {p.sold}건
                       </span>
                       <Badge
                         variant="secondary"
                         className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
                       >
-                        Active
+                        진행 중
                       </Badge>
                     </CardContent>
                   </Card>
@@ -264,9 +264,9 @@ export default function ProfilePage() {
             <TabsContent value="activity">
               <Card>
                 <CardHeader>
-                  <CardTitle>Activity Feed</CardTitle>
+                  <CardTitle>활동 내역</CardTitle>
                   <CardDescription>
-                    Everything you&apos;ve done recently
+                    최근에 수행한 모든 작업
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -310,7 +310,7 @@ export default function ProfilePage() {
                       </span>
                       <Button variant="ghost" size="sm" asChild>
                         <Link href="/products">
-                          View <IconArrowUpRight className="size-4" />
+                          보기 <IconArrowUpRight className="size-4" />
                         </Link>
                       </Button>
                     </CardContent>

@@ -75,15 +75,15 @@ export default function CartPage() {
     const line = lines.find((l) => l.id === id);
     setLines((prev) => prev.filter((l) => l.id !== id));
     if (line) {
-      toast.success("Removed from cart", { description: line.name });
+      toast.success("장바구니에서 삭제했습니다", { description: line.name });
     }
   }
 
   function clearCart() {
     setLines([]);
     setApplied(null);
-    toast.success("Cart cleared", {
-      description: "All items were removed from your cart.",
+    toast.success("장바구니를 비웠습니다", {
+      description: "장바구니의 모든 상품을 삭제했습니다.",
     });
   }
 
@@ -93,13 +93,13 @@ export default function CartPage() {
     if (!code) return;
     if (code === "SAVE10" || code === "ORBYNADMIN10") {
       setApplied({ code, rate: 0.1 });
-      toast.success("Promo code applied", {
-        description: `${code} — 10% off your order.`,
+      toast.success("할인 코드를 적용했습니다", {
+        description: `${code} 코드로 주문 금액이 10% 할인됩니다.`,
       });
     } else {
       setApplied(null);
-      toast.error("Invalid promo code", {
-        description: `“${code}” is not a valid code.`,
+      toast.error("유효하지 않은 할인 코드", {
+        description: `‘${code}’ 코드는 유효하지 않습니다.`,
       });
     }
     setPromo("");
@@ -108,16 +108,16 @@ export default function CartPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Your cart"
+        title="장바구니"
         description={
           lines.length > 0
-            ? `${itemCount} item${itemCount === 1 ? "" : "s"} in your cart`
-            : "Your cart is currently empty"
+            ? `상품 ${itemCount}개가 담겨 있습니다.`
+            : "장바구니가 비어 있습니다"
         }
       >
         <Button variant="outline" asChild>
           <Link href="/products">
-            <IconArrowLeft className="size-4" /> Continue shopping
+            <IconArrowLeft className="size-4" /> 쇼핑 계속하기
           </Link>
         </Button>
       </PageHeader>
@@ -130,15 +130,15 @@ export default function CartPage() {
             </span>
             <div className="space-y-1">
               <p className="text-lg font-semibold tracking-tight">
-                Your cart is empty
+                장바구니가 비어 있습니다
               </p>
               <p className="text-sm text-muted-foreground">
-                Looks like you haven&apos;t added anything yet.
+                아직 담은 상품이 없습니다.
               </p>
             </div>
             <Button asChild>
               <Link href="/products">
-                <IconShoppingCart className="size-4" /> Browse products
+                <IconShoppingCart className="size-4" /> 상품 둘러보기
               </Link>
             </Button>
           </CardContent>
@@ -149,9 +149,9 @@ export default function CartPage() {
           <div className="lg:col-span-2">
             <Card>
               <CardHeader>
-                <CardTitle>Cart items</CardTitle>
+                <CardTitle>담은 상품</CardTitle>
                 <CardDescription>
-                  Review your items before checking out.
+                  결제 전에 담은 상품을 확인하세요.
                 </CardDescription>
               </CardHeader>
               <CardContent className="px-0">
@@ -181,7 +181,7 @@ export default function CartPage() {
                             {line.category} · {line.id}
                           </p>
                           <p className="text-sm text-muted-foreground tabular-nums">
-                            {currency(line.price)} each
+                            {currency(line.price)} 개당
                           </p>
                         </div>
                         <div className="flex items-center justify-between gap-4 sm:justify-end">
@@ -192,7 +192,7 @@ export default function CartPage() {
                               className="size-9 rounded-r-none"
                               onClick={() => setQty(line.id, line.qty - 1)}
                               disabled={line.qty <= 1}
-                              aria-label={`Decrease quantity of ${line.name}`}
+                              aria-label={`${line.name} 수량 줄이기`}
                             >
                               <IconMinus className="size-4" />
                             </Button>
@@ -204,7 +204,7 @@ export default function CartPage() {
                               size="icon"
                               className="size-9 rounded-l-none"
                               onClick={() => setQty(line.id, line.qty + 1)}
-                              aria-label={`Increase quantity of ${line.name}`}
+                              aria-label={`${line.name} 수량 늘리기`}
                             >
                               <IconPlus className="size-4" />
                             </Button>
@@ -217,7 +217,7 @@ export default function CartPage() {
                             size="icon"
                             className="size-9 text-muted-foreground hover:text-destructive"
                             onClick={() => removeLine(line.id)}
-                            aria-label={`Remove ${line.name}`}
+                            aria-label={`${line.name} 삭제`}
                           >
                             <IconTrash className="size-4" />
                           </Button>
@@ -230,7 +230,7 @@ export default function CartPage() {
               <CardFooter className="justify-between">
                 <Button variant="ghost" size="sm" asChild>
                   <Link href="/products">
-                    <IconArrowLeft className="size-4" /> Continue shopping
+                    <IconArrowLeft className="size-4" /> 쇼핑 계속하기
                   </Link>
                 </Button>
                 <Button
@@ -239,7 +239,7 @@ export default function CartPage() {
                   className="text-muted-foreground hover:text-destructive"
                   onClick={clearCart}
                 >
-                  <IconTrash className="size-4" /> Clear cart
+                  <IconTrash className="size-4" /> 장바구니 비우기
                 </Button>
               </CardFooter>
             </Card>
@@ -249,13 +249,13 @@ export default function CartPage() {
           <div className="space-y-4">
             <Card>
               <CardHeader>
-                <CardTitle>Order summary</CardTitle>
+                <CardTitle>주문 요약</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <dl className="space-y-3 text-sm">
                   <div className="flex items-center justify-between">
                     <dt className="text-muted-foreground">
-                      Subtotal · {itemCount} item{itemCount === 1 ? "" : "s"}
+                      소계 · {itemCount}개
                     </dt>
                     <dd className="font-medium tabular-nums">
                       {currency(subtotal)}
@@ -264,7 +264,7 @@ export default function CartPage() {
                   {applied && (
                     <div className="flex items-center justify-between">
                       <dt className="text-muted-foreground">
-                        Discount ({applied.code})
+                        할인 ({applied.code})
                       </dt>
                       <dd className="font-medium text-emerald-600 tabular-nums dark:text-emerald-400">
                         −{currency(discount)}
@@ -272,11 +272,11 @@ export default function CartPage() {
                     </div>
                   )}
                   <div className="flex items-center justify-between">
-                    <dt className="text-muted-foreground">Shipping</dt>
+                    <dt className="text-muted-foreground">배송</dt>
                     <dd className="font-medium tabular-nums">
                       {shipping === 0 ? (
                         <span className="text-emerald-600 dark:text-emerald-400">
-                          Free
+                          무료
                         </span>
                       ) : (
                         currency(shipping)
@@ -284,7 +284,7 @@ export default function CartPage() {
                     </dd>
                   </div>
                   <div className="flex items-center justify-between">
-                    <dt className="text-muted-foreground">Estimated tax (8%)</dt>
+                    <dt className="text-muted-foreground">예상 세금(8%)</dt>
                     <dd className="font-medium tabular-nums">{currency(tax)}</dd>
                   </div>
                 </dl>
@@ -292,7 +292,7 @@ export default function CartPage() {
                 <Separator />
 
                 <div className="flex items-center justify-between">
-                  <span className="text-base font-semibold">Total</span>
+                  <span className="text-base font-semibold">합계</span>
                   <span className="text-lg font-semibold tabular-nums">
                     {currency(total)}
                   </span>
@@ -301,8 +301,7 @@ export default function CartPage() {
                 {shipping > 0 && (
                   <p className="flex items-center gap-2 rounded-lg bg-muted/60 px-3 py-2 text-xs text-muted-foreground">
                     <IconTruck className="size-4 shrink-0" />
-                    Add {currency(FREE_SHIPPING_THRESHOLD - subtotal)} more to
-                    unlock free shipping.
+                    {currency(FREE_SHIPPING_THRESHOLD - subtotal)} 더 구매하면 무료 배송이 적용됩니다.
                   </p>
                 )}
 
@@ -311,7 +310,7 @@ export default function CartPage() {
                     htmlFor="promo"
                     className="text-xs font-medium text-muted-foreground"
                   >
-                    Promo code
+                    할인 코드
                   </label>
                   <div className="flex gap-2">
                     <div className="relative flex-1">
@@ -325,7 +324,7 @@ export default function CartPage() {
                       />
                     </div>
                     <Button type="submit" variant="outline">
-                      Apply
+                      적용
                     </Button>
                   </div>
                 </form>
@@ -333,12 +332,11 @@ export default function CartPage() {
               <CardFooter className="flex-col items-stretch gap-2">
                 <Button size="lg" asChild>
                   <Link href="/checkout">
-                    Proceed to checkout <IconArrowRight className="size-4" />
+                    결제하기 <IconArrowRight className="size-4" />
                   </Link>
                 </Button>
                 <p className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
-                  <IconShieldCheck className="size-3.5" /> Secure checkout · 256-bit
-                  encryption
+                  <IconShieldCheck className="size-3.5" /> 안전한 결제 · 256비트 암호화
                 </p>
               </CardFooter>
             </Card>

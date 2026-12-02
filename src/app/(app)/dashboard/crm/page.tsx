@@ -1,5 +1,6 @@
 "use client";
 
+import { koreanLabel } from "@/app/(app)/dashboard/labels";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
 import {
@@ -61,17 +62,17 @@ import {
 } from "@/data";
 
 const stats: StatCardType[] = [
-  { label: "Leads", value: "1,284", change: 6.9, trend: "up", hint: "vs. last month" },
-  { label: "Deals Won", value: "342", change: 11.2, trend: "up", hint: "vs. last month" },
-  { label: "Pipeline Value", value: "$1.42M", change: 8.4, trend: "up", hint: "vs. last month" },
-  { label: "Win Rate", value: "26.6%", change: 1.7, trend: "down", hint: "vs. last month" },
+  { label: "잠재 고객", value: "1,284", change: 6.9, trend: "up", hint: "지난달 대비" },
+  { label: "성사된 거래", value: "342", change: 11.2, trend: "up", hint: "지난달 대비" },
+  { label: "영업 기회 총액", value: "$1.42M", change: 8.4, trend: "up", hint: "지난달 대비" },
+  { label: "수주율", value: "26.6%", change: 1.7, trend: "down", hint: "지난달 대비" },
 ];
 
 const stages = [
-  { key: "Lead", label: "Lead", accent: "bg-slate-500" },
-  { key: "Qualified", label: "Qualified", accent: "bg-sky-500" },
-  { key: "Proposal", label: "Proposal", accent: "bg-amber-500" },
-  { key: "Won", label: "Won", accent: "bg-emerald-500" },
+  { key: "Lead", label: "잠재 고객", accent: "bg-slate-500" },
+  { key: "Qualified", label: "검토 완료", accent: "bg-sky-500" },
+  { key: "Proposal", label: "제안", accent: "bg-amber-500" },
+  { key: "Won", label: "수주", accent: "bg-emerald-500" },
 ] as const;
 
 type Stage = (typeof stages)[number]["key"];
@@ -101,36 +102,36 @@ function ChartMenu({ title }: { title: string }) {
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon">
           <IconDotsVertical className="size-4" />
-          <span className="sr-only">{title} options</span>
+          <span className="sr-only">{title} 옵션</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-48">
         <DropdownMenuItem
           onSelect={() =>
-            toast.success(`${title} refreshed`, {
-              description: "Showing the latest available data.",
+            toast.success(`${title} 새로고침 완료`, {
+              description: "최신 데이터를 표시했습니다.",
             })
           }
         >
-          <IconRefresh className="size-4" /> Refresh
+          <IconRefresh className="size-4" /> 새로고침
         </DropdownMenuItem>
         <DropdownMenuItem
           onSelect={() =>
-            toast.success("Chart exported", {
-              description: `${title} was saved as a PNG image.`,
+            toast.success("차트를 내보냈습니다", {
+              description: `${title} 차트를 PNG 이미지로 저장했습니다.`,
             })
           }
         >
-          <IconPhoto className="size-4" /> Download PNG
+          <IconPhoto className="size-4" /> PNG 다운로드
         </DropdownMenuItem>
         <DropdownMenuItem
           onSelect={() =>
-            toast("Opening full report", {
-              description: `Preparing a detailed ${title.toLowerCase()} report.`,
+            toast("전체 보고서 열기", {
+              description: `${title} 상세 보고서를 준비하고 있습니다.`,
             })
           }
         >
-          <IconReportAnalytics className="size-4" /> View full report
+          <IconReportAnalytics className="size-4" /> 전체 보고서 보기
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -169,8 +170,8 @@ export default function CrmPage() {
     };
     setDeals((prev) => [deal, ...prev]);
     setAddOpen(false);
-    toast.success("Deal added", {
-      description: `${company} — $${amount.toLocaleString()} added to ${stage}.`,
+    toast.success("거래를 추가했습니다", {
+      description: `${company} · ${amount.toLocaleString()} · ${stages.find((item) => item.key === stage)?.label}`,
     });
   }
 
@@ -180,14 +181,14 @@ export default function CrmPage() {
         if (d.id !== id) return d;
         const idx = stages.findIndex((s) => s.key === d.stage);
         if (idx >= stages.length - 1) {
-          toast("Already at the final stage", {
-            description: `${d.company} is in ${d.stage}.`,
+          toast("이미 마지막 단계에 있습니다", {
+            description: `${d.company} 거래는 이미 수주 단계에 있습니다.`,
           });
           return d;
         }
         const next = stages[idx + 1].key;
-        toast.success("Deal moved", {
-          description: `${d.company} moved to ${next}.`,
+        toast.success("거래 단계를 변경했습니다", {
+          description: `${d.company} · ${stages.find((item) => item.key === next)?.label} 단계로 이동했습니다.`,
         });
         return { ...d, stage: next };
       })
@@ -199,10 +200,10 @@ export default function CrmPage() {
       prev.map((d) => {
         if (d.id !== id) return d;
         if (d.stage === "Won") {
-          toast("Deal already won", { description: d.company });
+          toast("이미 수주한 거래입니다", { description: d.company });
           return d;
         }
-        toast.success("Deal won 🎉", {
+        toast.success("거래를 수주했습니다 🎉", {
           description: `${d.company} — $${d.amount.toLocaleString()}.`,
         });
         return { ...d, stage: "Won" };
@@ -214,7 +215,7 @@ export default function CrmPage() {
     const deal = deals.find((d) => d.id === id);
     setDeals((prev) => prev.filter((d) => d.id !== id));
     if (deal) {
-      toast.success("Deal removed", { description: deal.company });
+      toast.success("거래를 삭제했습니다", { description: deal.company });
     }
   }
 
@@ -222,21 +223,21 @@ export default function CrmPage() {
     <div className="space-y-6">
       <PageHeader
         title="CRM"
-        description="Track leads, deals and customer relationships."
+        description="잠재 고객, 영업 기회, 고객 관계를 관리하세요."
       >
         <Button
           variant="outline"
           size="sm"
           onClick={() =>
-            toast.success("Exported to CSV", {
-              description: "Your pipeline is downloading.",
+            toast.success("CSV로 내보냈습니다", {
+              description: "영업 파이프라인을 다운로드하고 있습니다.",
             })
           }
         >
-          <IconDownload className="size-4" /> Export
+          <IconDownload className="size-4" /> 내보내기
         </Button>
         <Button size="sm" onClick={() => openAdd("Lead")}>
-          <IconPlus className="size-4" /> Add deal
+          <IconPlus className="size-4" /> 거래 추가
         </Button>
       </PageHeader>
 
@@ -248,8 +249,8 @@ export default function CrmPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Deals Pipeline</CardTitle>
-          <CardDescription>Open opportunities by stage</CardDescription>
+          <CardTitle>영업 파이프라인</CardTitle>
+          <CardDescription>단계별 진행 중인 영업 기회</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="flex gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-2 md:overflow-visible md:pb-0 xl:grid-cols-4">
@@ -279,7 +280,7 @@ export default function CrmPage() {
                         onClick={() => openAdd(stage.key)}
                       >
                         <IconPlus className="size-4" />
-                        <span className="sr-only">Add deal to {stage.label}</span>
+                        <span className="sr-only">거래 추가 위치 {stage.label}</span>
                       </Button>
                     </div>
                   </div>
@@ -305,25 +306,24 @@ export default function CrmPage() {
                                   className="-mr-1 size-6"
                                 >
                                   <IconDotsVertical className="size-4" />
-                                  <span className="sr-only">Deal actions</span>
+                                  <span className="sr-only">거래 작업 메뉴</span>
                                 </Button>
                               </DropdownMenuTrigger>
                               <DropdownMenuContent align="end">
                                 <DropdownMenuItem
                                   onSelect={() => moveForward(d.id)}
                                 >
-                                  <IconArrowRight className="size-4" /> Move
-                                  forward
+                                  <IconArrowRight className="size-4" /> 다음 단계로 이동
                                 </DropdownMenuItem>
                                 <DropdownMenuItem onSelect={() => markWon(d.id)}>
-                                  <IconTrophy className="size-4" /> Mark as won
+                                  <IconTrophy className="size-4" /> 수주로 표시
                                 </DropdownMenuItem>
                                 <DropdownMenuSeparator />
                                 <DropdownMenuItem
                                   variant="destructive"
                                   onSelect={() => deleteDeal(d.id)}
                                 >
-                                  <IconTrash className="size-4" /> Delete
+                                  <IconTrash className="size-4" /> 삭제
                                 </DropdownMenuItem>
                               </DropdownMenuContent>
                             </DropdownMenu>
@@ -346,7 +346,7 @@ export default function CrmPage() {
                         onClick={() => openAdd(stage.key)}
                         className="rounded-lg border border-dashed p-3 text-left text-xs text-muted-foreground transition-colors hover:border-border hover:text-foreground"
                       >
-                        No deals yet — add one
+                        거래를 추가하면 여기에 표시됩니다.
                       </button>
                     )}
                   </div>
@@ -360,10 +360,10 @@ export default function CrmPage() {
       <div className="grid gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle>Revenue Overview</CardTitle>
-            <CardDescription>Closed-won revenue for the past year</CardDescription>
+            <CardTitle>매출 개요</CardTitle>
+            <CardDescription>최근 1년간 수주 매출</CardDescription>
             <CardAction>
-              <ChartMenu title="Revenue Overview" />
+              <ChartMenu title="매출 개요" />
             </CardAction>
           </CardHeader>
           <CardContent>
@@ -373,8 +373,8 @@ export default function CrmPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Activity Feed</CardTitle>
-            <CardDescription>Latest updates from your team</CardDescription>
+            <CardTitle>활동 피드</CardTitle>
+            <CardDescription>팀의 최신 소식</CardDescription>
           </CardHeader>
           <CardContent>
             <ol className="relative space-y-5 border-l pl-6">
@@ -400,8 +400,8 @@ export default function CrmPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Recent Contacts</CardTitle>
-          <CardDescription>Newest people added to your CRM</CardDescription>
+          <CardTitle>최근 연락처</CardTitle>
+          <CardDescription>CRM에 최근 추가된 연락처</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {customers.slice(0, 9).map((c) => (
@@ -429,33 +429,33 @@ export default function CrmPage() {
         <DialogContent>
           <form onSubmit={handleAddDeal}>
             <DialogHeader>
-              <DialogTitle>Add a deal</DialogTitle>
+              <DialogTitle>거래 추가</DialogTitle>
               <DialogDescription>
-                Create a new opportunity and drop it into your pipeline.
+                새 영업 기회를 만들어 파이프라인에 추가하세요.
               </DialogDescription>
             </DialogHeader>
             <div className="grid gap-4 py-4">
               <div className="space-y-2">
-                <Label htmlFor="deal-company">Company</Label>
+                <Label htmlFor="deal-company">회사</Label>
                 <Input
                   id="deal-company"
                   name="company"
-                  placeholder="e.g. Vertex Labs"
+                  placeholder="예시. Vertex Labs"
                   required
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="deal-owner">Deal owner</Label>
+                <Label htmlFor="deal-owner">거래 담당자</Label>
                 <Input
                   id="deal-owner"
                   name="owner"
-                  placeholder="e.g. Emma Carter"
+                  placeholder="예시. Emma Carter"
                   defaultValue={currentUser.name}
                 />
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <Label htmlFor="deal-amount">Amount ($)</Label>
+                  <Label htmlFor="deal-amount">금액(USD)</Label>
                   <Input
                     id="deal-amount"
                     name="amount"
@@ -467,10 +467,10 @@ export default function CrmPage() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="deal-stage">Stage</Label>
+                  <Label htmlFor="deal-stage">단계</Label>
                   <Select name="stage" value={addStage} onValueChange={(v) => setAddStage(v as Stage)}>
                     <SelectTrigger id="deal-stage" className="w-full">
-                      <SelectValue placeholder="Select a stage" />
+                      <SelectValue placeholder="단계 선택" />
                     </SelectTrigger>
                     <SelectContent>
                       {stages.map((s) => (
@@ -486,11 +486,11 @@ export default function CrmPage() {
             <DialogFooter>
               <DialogClose asChild>
                 <Button type="button" variant="outline">
-                  Cancel
+                  취소
                 </Button>
               </DialogClose>
               <Button type="submit">
-                <IconPlus className="size-4" /> Add deal
+                <IconPlus className="size-4" /> 거래 추가
               </Button>
             </DialogFooter>
           </form>
@@ -508,7 +508,7 @@ function ContactStatusBadge({ status }: { status: string }) {
   };
   return (
     <Badge variant="secondary" className={map[status]}>
-      {status}
+      {koreanLabel(status)}
     </Badge>
   );
 }

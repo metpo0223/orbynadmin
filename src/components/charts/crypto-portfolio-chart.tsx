@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/chart";
 
 const config = {
-  value: { label: "Portfolio", color: "var(--chart-1)" },
+  value: { label: "포트폴리오", color: "var(--chart-1)" },
 } satisfies ChartConfig;
 
 export function CryptoPortfolioChart({
@@ -48,7 +48,7 @@ export function CryptoPortfolioChart({
           content={
             <ChartTooltipContent
               indicator="dot"
-              formatter={(v) => `$${Number(v).toLocaleString()}`}
+              formatter={(v) => `$${Number(v).toLocaleString("ko-KR")}`}
             />
           }
         />

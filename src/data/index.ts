@@ -3,44 +3,44 @@
 // ---------------------------------------------------------------------------
 
 export const revenueByMonth = [
-  { month: "Jan", revenue: 18600, orders: 240, profit: 6200 },
-  { month: "Feb", revenue: 22050, orders: 298, profit: 7400 },
-  { month: "Mar", revenue: 19700, orders: 271, profit: 6800 },
-  { month: "Apr", revenue: 27340, orders: 342, profit: 9100 },
-  { month: "May", revenue: 31200, orders: 389, profit: 10800 },
-  { month: "Jun", revenue: 28900, orders: 361, profit: 9600 },
-  { month: "Jul", revenue: 34800, orders: 421, profit: 12200 },
-  { month: "Aug", revenue: 38100, orders: 458, profit: 13400 },
-  { month: "Sep", revenue: 35600, orders: 432, profit: 12600 },
-  { month: "Oct", revenue: 42300, orders: 501, profit: 15100 },
-  { month: "Nov", revenue: 46800, orders: 548, profit: 16800 },
-  { month: "Dec", revenue: 52400, orders: 612, profit: 19200 },
+  { month: "1월", revenue: 18600, orders: 240, profit: 6200 },
+  { month: "2월", revenue: 22050, orders: 298, profit: 7400 },
+  { month: "3월", revenue: 19700, orders: 271, profit: 6800 },
+  { month: "4월", revenue: 27340, orders: 342, profit: 9100 },
+  { month: "5월", revenue: 31200, orders: 389, profit: 10800 },
+  { month: "6월", revenue: 28900, orders: 361, profit: 9600 },
+  { month: "7월", revenue: 34800, orders: 421, profit: 12200 },
+  { month: "8월", revenue: 38100, orders: 458, profit: 13400 },
+  { month: "9월", revenue: 35600, orders: 432, profit: 12600 },
+  { month: "10월", revenue: 42300, orders: 501, profit: 15100 },
+  { month: "11월", revenue: 46800, orders: 548, profit: 16800 },
+  { month: "12월", revenue: 52400, orders: 612, profit: 19200 },
 ];
 
 export const visitorsByDay = [
-  { date: "Mon", desktop: 1240, mobile: 980 },
-  { date: "Tue", desktop: 1480, mobile: 1120 },
-  { date: "Wed", desktop: 1360, mobile: 1240 },
-  { date: "Thu", desktop: 1720, mobile: 1380 },
-  { date: "Fri", desktop: 1920, mobile: 1560 },
-  { date: "Sat", desktop: 1120, mobile: 1720 },
-  { date: "Sun", desktop: 980, mobile: 1480 },
+  { date: "월", desktop: 1240, mobile: 980 },
+  { date: "화", desktop: 1480, mobile: 1120 },
+  { date: "수", desktop: 1360, mobile: 1240 },
+  { date: "목", desktop: 1720, mobile: 1380 },
+  { date: "금", desktop: 1920, mobile: 1560 },
+  { date: "토", desktop: 1120, mobile: 1720 },
+  { date: "일", desktop: 980, mobile: 1480 },
 ];
 
 export const trafficSources = [
-  { source: "Organic", value: 4820, fill: "var(--chart-1)" },
-  { source: "Direct", value: 3210, fill: "var(--chart-2)" },
-  { source: "Referral", value: 2140, fill: "var(--chart-3)" },
-  { source: "Social", value: 1680, fill: "var(--chart-4)" },
-  { source: "Email", value: 940, fill: "var(--chart-5)" },
+  { source: "자연 검색", value: 4820, fill: "var(--chart-1)" },
+  { source: "직접 방문", value: 3210, fill: "var(--chart-2)" },
+  { source: "외부 링크", value: 2140, fill: "var(--chart-3)" },
+  { source: "소셜 미디어", value: 1680, fill: "var(--chart-4)" },
+  { source: "이메일", value: 940, fill: "var(--chart-5)" },
 ];
 
 export const salesByCategory = [
-  { category: "Electronics", value: 38 },
-  { category: "Apparel", value: 24 },
-  { category: "Home", value: 18 },
-  { category: "Beauty", value: 12 },
-  { category: "Other", value: 8 },
+  { category: "전자제품", value: 38 },
+  { category: "의류", value: 24 },
+  { category: "생활용품", value: 18 },
+  { category: "뷰티", value: 12 },
+  { category: "기타", value: 8 },
 ];
 
 export type StatCard = {
@@ -52,17 +52,17 @@ export type StatCard = {
 };
 
 export const overviewStats: StatCard[] = [
-  { label: "Total Revenue", value: "$284,392", change: 12.5, trend: "up", hint: "vs. last month" },
-  { label: "New Customers", value: "2,318", change: 8.2, trend: "up", hint: "vs. last month" },
-  { label: "Active Accounts", value: "18,472", change: 3.1, trend: "up", hint: "vs. last month" },
-  { label: "Churn Rate", value: "1.8%", change: 0.4, trend: "down", hint: "vs. last month" },
+  { label: "총매출", value: "$284,392", change: 12.5, trend: "up", hint: "전월 대비" },
+  { label: "신규 고객", value: "2,318", change: 8.2, trend: "up", hint: "전월 대비" },
+  { label: "활성 계정", value: "18,472", change: 3.1, trend: "up", hint: "전월 대비" },
+  { label: "고객 이탈률", value: "1.8%", change: 0.4, trend: "down", hint: "전월 대비" },
 ];
 
 export const ecommerceStats: StatCard[] = [
-  { label: "Gross Sales", value: "$52,420", change: 14.2, trend: "up", hint: "this month" },
-  { label: "Orders", value: "612", change: 9.7, trend: "up", hint: "this month" },
-  { label: "Avg. Order Value", value: "$85.65", change: 2.3, trend: "up", hint: "this month" },
-  { label: "Refunds", value: "$1,240", change: 1.1, trend: "down", hint: "this month" },
+  { label: "총판매액", value: "$52,420", change: 14.2, trend: "up", hint: "이번 달" },
+  { label: "주문 수", value: "612", change: 9.7, trend: "up", hint: "이번 달" },
+  { label: "평균 주문 금액", value: "$85.65", change: 2.3, trend: "up", hint: "이번 달" },
+  { label: "환불액", value: "$1,240", change: 1.1, trend: "down", hint: "이번 달" },
 ];
 
 const firstNames = ["Emma", "Liam", "Olivia", "Noah", "Ava", "Ethan", "Sophia", "Mason", "Isabella", "Lucas", "Mia", "Aiden", "Harper", "James", "Ella", "Benjamin", "Amelia", "Elijah", "Chloe", "Daniel"];
@@ -200,18 +200,18 @@ export type Activity = {
 };
 
 export const recentActivity: Activity[] = [
-  { id: "a1", user: "Emma Carter", avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=1", action: "created a new order", target: "#ORD-7241", time: "2 min ago" },
-  { id: "a2", user: "Liam Nguyen", avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=12", action: "upgraded to", target: "Enterprise plan", time: "18 min ago" },
-  { id: "a3", user: "Olivia Patel", avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=5", action: "left a review on", target: "Pulse Watch", time: "1 hour ago" },
-  { id: "a4", user: "Noah Kim", avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=13", action: "requested a refund for", target: "#ORD-7188", time: "3 hours ago" },
-  { id: "a5", user: "Ava Brooks", avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=9", action: "invited a teammate to", target: "Vertex Labs", time: "5 hours ago" },
-  { id: "a6", user: "Ethan Silva", avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=15", action: "completed onboarding", target: "", time: "Yesterday" },
+  { id: "a1", user: "Emma Carter", avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=1", action: "신규 주문 생성", target: "#ORD-7241", time: "2분 전" },
+  { id: "a2", user: "Liam Nguyen", avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=12", action: "요금제 업그레이드", target: "Enterprise 요금제", time: "18분 전" },
+  { id: "a3", user: "Olivia Patel", avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=5", action: "리뷰 작성", target: "Pulse Watch", time: "1시간 전" },
+  { id: "a4", user: "Noah Kim", avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=13", action: "환불 요청", target: "#ORD-7188", time: "3시간 전" },
+  { id: "a5", user: "Ava Brooks", avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=9", action: "팀원 초대", target: "Vertex Labs", time: "5시간 전" },
+  { id: "a6", user: "Ethan Silva", avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=15", action: "온보딩 완료", target: "", time: "어제" },
 ];
 
 export const currentUser = {
   name: "Alex Morgan",
   email: "alex.morgan@orbynadmin.com",
-  role: "Administrator",
+  role: "관리자",
   avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=8",
 };
 
@@ -242,14 +242,14 @@ export type Invoice = {
 };
 
 const lineItemCatalog = [
-  { description: "Enterprise plan — annual license", unitPrice: 1200 },
-  { description: "Pro plan — monthly subscription", unitPrice: 49 },
-  { description: "Additional team seats", unitPrice: 15 },
-  { description: "Onboarding & implementation", unitPrice: 750 },
-  { description: "Priority support (SLA)", unitPrice: 300 },
-  { description: "Custom integration development", unitPrice: 480 },
-  { description: "Analytics add-on", unitPrice: 120 },
-  { description: "Extra storage (100 GB)", unitPrice: 25 },
+  { description: "Enterprise 요금제 연간 라이선스", unitPrice: 1200 },
+  { description: "Pro 요금제 월간 구독", unitPrice: 49 },
+  { description: "추가 팀원 이용권", unitPrice: 15 },
+  { description: "온보딩 및 초기 구축", unitPrice: 750 },
+  { description: "우선 지원(SLA)", unitPrice: 300 },
+  { description: "맞춤형 연동 개발", unitPrice: 480 },
+  { description: "분석 기능 추가", unitPrice: 120 },
+  { description: "추가 저장 공간(100GB)", unitPrice: 25 },
 ];
 
 const invoiceStatuses: Invoice["status"][] = ["Paid", "Pending", "Overdue", "Draft"];
@@ -301,7 +301,7 @@ export const company = {
   email: "billing@orbynadmin.com",
   address: "2100 Market Street, Suite 400",
   city: "San Francisco, CA 94114",
-  country: "United States",
+  country: "미국",
   phone: "+1 (415) 555-0142",
   taxId: "US-482910573",
 };
@@ -322,16 +322,16 @@ export type TeamMember = {
 };
 
 export const team: TeamMember[] = [
-  { id: "TM-01", name: "Alex Morgan", role: "Head of Product", department: "Product", email: "alex.morgan@orbynadmin.com", avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=8", status: "Active", location: "San Francisco, US" },
-  { id: "TM-02", name: "Sofia Rossi", role: "Head of Growth", department: "Marketing", email: "sofia.rossi@orbynadmin.com", avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=32", status: "Active", location: "Milan, IT" },
-  { id: "TM-03", name: "Marcus Chen", role: "Staff Engineer", department: "Engineering", email: "marcus.chen@orbynadmin.com", avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=33", status: "Away", location: "Singapore, SG" },
-  { id: "TM-04", name: "Priya Nair", role: "Product Designer", department: "Design", email: "priya.nair@orbynadmin.com", avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=45", status: "Active", location: "Bangalore, IN" },
-  { id: "TM-05", name: "Daniel Weber", role: "Backend Engineer", department: "Engineering", email: "daniel.weber@orbynadmin.com", avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=52", status: "Offline", location: "Berlin, DE" },
-  { id: "TM-06", name: "Hannah Kim", role: "Customer Success Lead", department: "Success", email: "hannah.kim@orbynadmin.com", avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=47", status: "Active", location: "Seoul, KR" },
-  { id: "TM-07", name: "Lucas Silva", role: "Data Analyst", department: "Data", email: "lucas.silva@orbynadmin.com", avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=59", status: "Active", location: "São Paulo, BR" },
-  { id: "TM-08", name: "Emma Novak", role: "Frontend Engineer", department: "Engineering", email: "emma.novak@orbynadmin.com", avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=41", status: "Away", location: "Toronto, CA" },
-  { id: "TM-09", name: "Omar Haddad", role: "DevOps Engineer", department: "Engineering", email: "omar.haddad@orbynadmin.com", avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=60", status: "Active", location: "Dubai, AE" },
-  { id: "TM-10", name: "Chloe Dubois", role: "Content Strategist", department: "Marketing", email: "chloe.dubois@orbynadmin.com", avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=44", status: "Offline", location: "Paris, FR" },
+  { id: "TM-01", name: "Alex Morgan", role: "제품 총괄", department: "Product", email: "alex.morgan@orbynadmin.com", avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=8", status: "Active", location: "샌프란시스코, 미국" },
+  { id: "TM-02", name: "Sofia Rossi", role: "성장 전략 총괄", department: "Marketing", email: "sofia.rossi@orbynadmin.com", avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=32", status: "Active", location: "밀라노, 이탈리아" },
+  { id: "TM-03", name: "Marcus Chen", role: "수석 엔지니어", department: "Engineering", email: "marcus.chen@orbynadmin.com", avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=33", status: "Away", location: "싱가포르" },
+  { id: "TM-04", name: "Priya Nair", role: "제품 디자이너", department: "Design", email: "priya.nair@orbynadmin.com", avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=45", status: "Active", location: "벵갈루루, 인도" },
+  { id: "TM-05", name: "Daniel Weber", role: "백엔드 엔지니어", department: "Engineering", email: "daniel.weber@orbynadmin.com", avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=52", status: "Offline", location: "베를린, 독일" },
+  { id: "TM-06", name: "Hannah Kim", role: "고객 성공팀 리드", department: "Success", email: "hannah.kim@orbynadmin.com", avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=47", status: "Active", location: "서울, 대한민국" },
+  { id: "TM-07", name: "Lucas Silva", role: "데이터 분석가", department: "Data", email: "lucas.silva@orbynadmin.com", avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=59", status: "Active", location: "상파울루, 브라질" },
+  { id: "TM-08", name: "Emma Novak", role: "프론트엔드 엔지니어", department: "Engineering", email: "emma.novak@orbynadmin.com", avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=41", status: "Away", location: "토론토, 캐나다" },
+  { id: "TM-09", name: "Omar Haddad", role: "DevOps 엔지니어", department: "Engineering", email: "omar.haddad@orbynadmin.com", avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=60", status: "Active", location: "두바이, 아랍에미리트" },
+  { id: "TM-10", name: "Chloe Dubois", role: "콘텐츠 전략 담당", department: "Marketing", email: "chloe.dubois@orbynadmin.com", avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=44", status: "Offline", location: "파리, 프랑스" },
 ];
 
 export const getTeamMember = (i: number) => team[i % team.length];
@@ -381,12 +381,12 @@ export type Project = {
 };
 
 const projectSeeds = [
-  { name: "Mobile App Revamp", key: "MOB", category: "Product", color: "var(--chart-1)", status: "On Track" as ProjectStatus, progress: 68, desc: "Rebuild the iOS & Android apps on a shared design system with offline support." },
-  { name: "Billing Platform v2", key: "BILL", category: "Engineering", color: "var(--chart-2)", status: "At Risk" as ProjectStatus, progress: 42, desc: "Migrate invoicing and subscriptions to the new metered billing engine." },
-  { name: "Website Redesign", key: "WEB", category: "Marketing", color: "var(--chart-3)", status: "On Track" as ProjectStatus, progress: 81, desc: "Refresh orbynadmin.com with a new brand, CMS and localized landing pages." },
-  { name: "Data Warehouse", key: "DATA", category: "Data", color: "var(--chart-4)", status: "Delayed" as ProjectStatus, progress: 34, desc: "Consolidate product analytics into a governed warehouse with dbt models." },
-  { name: "Onboarding Overhaul", key: "ONB", category: "Product", color: "var(--chart-5)", status: "On Track" as ProjectStatus, progress: 55, desc: "Redesign activation flow to lift week-1 retention with checklists & tours." },
-  { name: "SOC 2 Compliance", key: "SEC", category: "Security", color: "var(--chart-1)", status: "Completed" as ProjectStatus, progress: 100, desc: "Achieve SOC 2 Type II with audited controls, policies and monitoring." },
+  { name: "모바일 앱 개편", key: "MOB", category: "Product", color: "var(--chart-1)", status: "On Track" as ProjectStatus, progress: 68, desc: "공통 디자인 시스템을 바탕으로 오프라인에서도 사용할 수 있는 iOS 및 Android 앱을 다시 개발합니다." },
+  { name: "청구 플랫폼 v2", key: "BILL", category: "Engineering", color: "var(--chart-2)", status: "At Risk" as ProjectStatus, progress: 42, desc: "청구서와 구독을 새 사용량 기반 과금 시스템으로 이전합니다." },
+  { name: "웹사이트 개편", key: "WEB", category: "Marketing", color: "var(--chart-3)", status: "On Track" as ProjectStatus, progress: 81, desc: "새 브랜드 디자인, CMS 및 현지화된 랜딩 페이지를 orbynadmin.com에 적용합니다." },
+  { name: "데이터 웨어하우스", key: "DATA", category: "Data", color: "var(--chart-4)", status: "Delayed" as ProjectStatus, progress: 34, desc: "dbt 모델을 활용해 제품 분석 데이터를 관리 정책이 적용된 데이터 웨어하우스로 통합합니다." },
+  { name: "온보딩 개선", key: "ONB", category: "Product", color: "var(--chart-5)", status: "On Track" as ProjectStatus, progress: 55, desc: "체크리스트와 기능 안내를 활용해 초기 이용 절차를 개편하고 첫 주 재방문율을 높입니다." },
+  { name: "SOC 2 규정 준수", key: "SEC", category: "Security", color: "var(--chart-1)", status: "Completed" as ProjectStatus, progress: 100, desc: "내부 통제, 정책, 모니터링 체계를 검증해 SOC 2 Type II 인증을 획득합니다." },
 ];
 
 export const projects: Project[] = projectSeeds.map((p, i) => {
@@ -411,10 +411,10 @@ export const projects: Project[] = projectSeeds.map((p, i) => {
     spent: Math.round((40000 + i * 15000) * (p.progress / 100) * 0.9),
     taskCounts: { total, done },
     milestones: [
-      { title: "Kickoff & discovery", date: "2026-04-12", done: true },
-      { title: "Design sign-off", date: "2026-05-28", done: p.progress > 40 },
-      { title: "Beta release", date: "2026-07-15", done: p.progress > 70 },
-      { title: "General availability", date: "2026-09-30", done: p.progress === 100 },
+      { title: "프로젝트 착수 및 요구사항 조사", date: "2026-04-12", done: true },
+      { title: "디자인 승인", date: "2026-05-28", done: p.progress > 40 },
+      { title: "베타 출시", date: "2026-07-15", done: p.progress > 70 },
+      { title: "정식 출시", date: "2026-09-30", done: p.progress === 100 },
     ],
   };
 });
@@ -422,18 +422,18 @@ export const projects: Project[] = projectSeeds.map((p, i) => {
 export const getProjectById = (id: string) => projects.find((p) => p.id === id);
 
 const taskTitles = [
-  "Design new onboarding checklist", "Fix flaky auth integration tests", "Implement metered usage events",
-  "Migrate legacy invoice PDFs", "Add dark mode to marketing site", "Set up dbt staging models",
-  "Write API rate-limit middleware", "Ship push notifications", "Redesign settings page",
-  "Add SSO / SAML provisioning", "Instrument activation funnel", "Localize pricing page (DE/FR)",
-  "Build billing webhooks retry", "Create component storybook", "Audit accessibility (WCAG AA)",
-  "Optimize dashboard query latency", "Add CSV import for contacts", "Set up incident runbooks",
-  "Refactor navigation sidebar", "Draft SOC 2 access policy", "Add empty states across app",
-  "Wire up Slack notifications", "Improve search relevance", "Reduce cold-start bundle size",
+  "새 온보딩 체크리스트 설계", "간헐적으로 실패하는 인증 통합 테스트 수정", "사용량 측정 이벤트 구현",
+  "기존 청구서 PDF 이전", "마케팅 사이트에 다크 모드 추가", "dbt 스테이징 모델 구성",
+  "API 요청 제한 미들웨어 작성", "푸시 알림 출시", "설정 페이지 개편",
+  "SSO/SAML 프로비저닝 추가", "초기 이용 단계별 이벤트 수집", "요금 안내 페이지 현지화(독일어·프랑스어)",
+  "청구 웹훅 재시도 구현", "컴포넌트 Storybook 구성", "접근성 점검(WCAG AA)",
+  "대시보드 쿼리 응답 속도 개선", "연락처 CSV 가져오기 추가", "장애 대응 절차 마련",
+  "탐색 사이드바 코드 개선", "SOC 2 접근 정책 초안 작성", "앱 전반에 빈 상태 안내 추가",
+  "Slack 알림 연동", "검색 결과 관련도 개선", "초기 로딩 번들 크기 줄이기",
 ];
 const allTaskStatuses: TaskStatus[] = ["Backlog", "Todo", "In Progress", "In Review", "Done"];
 const allPriorities: TaskPriority[] = ["Low", "Medium", "High", "Urgent"];
-const labelPool = ["frontend", "backend", "design", "bug", "feature", "infra", "docs", "research"];
+const labelPool = ["프론트엔드", "백엔드", "디자인", "버그", "기능", "인프라", "문서", "조사"];
 
 export const projectTasks: Task[] = taskTitles.map((title, i) => {
   const project = projects[i % projects.length];
@@ -474,10 +474,10 @@ export type FileNode = {
 };
 
 export const files: FileNode[] = [
-  { id: "F-01", name: "Brand Assets", kind: "folder", size: "—", items: 128, modified: "2026-07-10", owner: getTeamMember(3), starred: true },
-  { id: "F-02", name: "Product Specs", kind: "folder", size: "—", items: 64, modified: "2026-07-12", owner: getTeamMember(0) },
-  { id: "F-03", name: "Marketing", kind: "folder", size: "—", items: 42, modified: "2026-07-08", owner: getTeamMember(1) },
-  { id: "F-04", name: "Engineering", kind: "folder", size: "—", items: 210, modified: "2026-07-14", owner: getTeamMember(2), starred: true },
+  { id: "F-01", name: "브랜드 자료", kind: "folder", size: "—", items: 128, modified: "2026-07-10", owner: getTeamMember(3), starred: true },
+  { id: "F-02", name: "제품 사양", kind: "folder", size: "—", items: 64, modified: "2026-07-12", owner: getTeamMember(0) },
+  { id: "F-03", name: "마케팅", kind: "folder", size: "—", items: 42, modified: "2026-07-08", owner: getTeamMember(1) },
+  { id: "F-04", name: "개발", kind: "folder", size: "—", items: 210, modified: "2026-07-14", owner: getTeamMember(2), starred: true },
   { id: "F-05", name: "Q3-roadmap.pdf", kind: "document", size: "2.4 MB", modified: "2026-07-15", owner: getTeamMember(0) },
   { id: "F-06", name: "hero-shot-final.png", kind: "image", size: "5.1 MB", modified: "2026-07-13", owner: getTeamMember(3) },
   { id: "F-07", name: "demo-walkthrough.mp4", kind: "video", size: "84 MB", modified: "2026-07-11", owner: getTeamMember(1) },
@@ -503,18 +503,18 @@ export type Integration = {
 };
 
 export const integrations: Integration[] = [
-  { id: "IN-01", name: "Slack", category: "Communication", description: "Get alerts and updates in your channels.", connected: true, initial: "S", color: "oklch(0.62 0.19 25)" },
-  { id: "IN-02", name: "GitHub", category: "Developer", description: "Link pull requests and deployments.", connected: true, initial: "G", color: "oklch(0.4 0 0)" },
-  { id: "IN-03", name: "Stripe", category: "Payments", description: "Sync invoices, subscriptions and payouts.", connected: true, initial: "S", color: "oklch(0.55 0.2 285)" },
-  { id: "IN-04", name: "Figma", category: "Design", description: "Embed designs and prototypes.", connected: false, initial: "F", color: "oklch(0.62 0.21 25)" },
-  { id: "IN-05", name: "Notion", category: "Productivity", description: "Link docs and knowledge base.", connected: false, initial: "N", color: "oklch(0.3 0 0)" },
-  { id: "IN-06", name: "Linear", category: "Developer", description: "Two-way sync issues and cycles.", connected: true, initial: "L", color: "oklch(0.55 0.22 275)" },
-  { id: "IN-07", name: "Google Drive", category: "Storage", description: "Attach files from Drive.", connected: false, initial: "D", color: "oklch(0.7 0.17 145)" },
-  { id: "IN-08", name: "Zoom", category: "Communication", description: "Start meetings from any record.", connected: false, initial: "Z", color: "oklch(0.6 0.2 255)" },
-  { id: "IN-09", name: "HubSpot", category: "Marketing", description: "Sync contacts and campaigns.", connected: false, initial: "H", color: "oklch(0.65 0.2 35)" },
-  { id: "IN-10", name: "Jira", category: "Developer", description: "Import epics and sprints.", connected: false, initial: "J", color: "oklch(0.58 0.2 260)" },
-  { id: "IN-11", name: "Intercom", category: "Support", description: "See conversations inline.", connected: true, initial: "I", color: "oklch(0.6 0.18 245)" },
-  { id: "IN-12", name: "Segment", category: "Data", description: "Stream events to your warehouse.", connected: false, initial: "S", color: "oklch(0.7 0.18 155)" },
+  { id: "IN-01", name: "Slack", category: "Communication", description: "채널에서 알림과 업데이트를 받습니다.", connected: true, initial: "S", color: "oklch(0.62 0.19 25)" },
+  { id: "IN-02", name: "GitHub", category: "Developer", description: "풀 리퀘스트와 배포를 연결합니다.", connected: true, initial: "G", color: "oklch(0.4 0 0)" },
+  { id: "IN-03", name: "Stripe", category: "Payments", description: "청구서, 구독, 정산 내역을 동기화합니다.", connected: true, initial: "S", color: "oklch(0.55 0.2 285)" },
+  { id: "IN-04", name: "Figma", category: "Design", description: "디자인과 프로토타입을 삽입합니다.", connected: false, initial: "F", color: "oklch(0.62 0.21 25)" },
+  { id: "IN-05", name: "Notion", category: "Productivity", description: "문서와 지식 베이스를 연결합니다.", connected: false, initial: "N", color: "oklch(0.3 0 0)" },
+  { id: "IN-06", name: "Linear", category: "Developer", description: "이슈와 작업 주기를 양방향으로 동기화합니다.", connected: true, initial: "L", color: "oklch(0.55 0.22 275)" },
+  { id: "IN-07", name: "Google Drive", category: "Storage", description: "Drive의 파일을 첨부합니다.", connected: false, initial: "D", color: "oklch(0.7 0.17 145)" },
+  { id: "IN-08", name: "Zoom", category: "Communication", description: "각 기록 화면에서 회의를 시작합니다.", connected: false, initial: "Z", color: "oklch(0.6 0.2 255)" },
+  { id: "IN-09", name: "HubSpot", category: "Marketing", description: "연락처와 캠페인을 동기화합니다.", connected: false, initial: "H", color: "oklch(0.65 0.2 35)" },
+  { id: "IN-10", name: "Jira", category: "Developer", description: "에픽과 스프린트를 가져옵니다.", connected: false, initial: "J", color: "oklch(0.58 0.2 260)" },
+  { id: "IN-11", name: "Intercom", category: "Support", description: "현재 화면에서 대화 내용을 확인합니다.", connected: true, initial: "I", color: "oklch(0.6 0.18 245)" },
+  { id: "IN-12", name: "Segment", category: "Data", description: "이벤트를 데이터 웨어하우스로 실시간 전송합니다.", connected: false, initial: "S", color: "oklch(0.7 0.18 155)" },
 ];
 
 // ---------------------------------------------------------------------------
@@ -534,16 +534,16 @@ export type Notification = {
 };
 
 export const notifications: Notification[] = [
-  { id: "N-01", kind: "mention", title: "Priya Nair mentioned you", description: "“@alex can you review the new onboarding checklist?” in Mobile App Revamp", actor: getTeamMember(3), time: "2 min ago", read: false },
-  { id: "N-02", kind: "assign", title: "New task assigned", description: "You were assigned “Implement metered usage events” in Billing Platform v2", actor: getTeamMember(2), time: "25 min ago", read: false },
-  { id: "N-03", kind: "comment", title: "Marcus Chen commented", description: "Left a comment on “Add SSO / SAML provisioning”", actor: getTeamMember(2), time: "1 hour ago", read: false },
-  { id: "N-04", kind: "deploy", title: "Deployment succeeded", description: "web-app v2.14.0 deployed to production in 3m 12s", time: "2 hours ago", read: true },
-  { id: "N-05", kind: "billing", title: "Payment received", description: "Invoice INV-2043 was paid by Northwind — $1,296.00", time: "4 hours ago", read: true },
-  { id: "N-06", kind: "system", title: "New sign-in detected", description: "A new sign-in from Chrome on macOS in San Francisco", time: "6 hours ago", read: true },
-  { id: "N-07", kind: "comment", title: "Sofia Rossi commented", description: "“Looks great — shipping the localized pages next week.”", actor: getTeamMember(1), time: "Yesterday", read: true },
-  { id: "N-08", kind: "mention", title: "Hannah Kim mentioned you", description: "“@alex a customer asked about the Q3 roadmap.”", actor: getTeamMember(5), time: "Yesterday", read: true },
-  { id: "N-09", kind: "assign", title: "Milestone due soon", description: "“Beta release” for Mobile App Revamp is due in 3 days", time: "2 days ago", read: true },
-  { id: "N-10", kind: "system", title: "Storage at 82%", description: "Your workspace is approaching its storage limit", time: "3 days ago", read: true },
+  { id: "N-01", kind: "mention", title: "Priya Nair 님이 나를 멘션했습니다", description: "모바일 앱 개편에서 “@alex 새 온보딩 체크리스트를 검토해 주시겠어요?”", actor: getTeamMember(3), time: "2분 전", read: false },
+  { id: "N-02", kind: "assign", title: "새 작업이 배정되었습니다", description: "청구 플랫폼 v2의 ‘사용량 측정 이벤트 구현’ 작업을 배정받았습니다.", actor: getTeamMember(2), time: "25분 전", read: false },
+  { id: "N-03", kind: "comment", title: "Marcus Chen 님이 댓글을 남겼습니다", description: "‘SSO/SAML 프로비저닝 추가’ 작업에 댓글을 남겼습니다.", actor: getTeamMember(2), time: "1시간 전", read: false },
+  { id: "N-04", kind: "deploy", title: "배포 완료", description: "web-app v2.14.0을 운영 환경에 배포했습니다. 3분 12초가 걸렸습니다.", time: "2시간 전", read: true },
+  { id: "N-05", kind: "billing", title: "결제 완료", description: "Northwind에서 청구서 INV-2043의 $1,296.00를 결제했습니다.", time: "4시간 전", read: true },
+  { id: "N-06", kind: "system", title: "새 로그인 감지", description: "샌프란시스코에서 macOS의 Chrome으로 로그인했습니다.", time: "6시간 전", read: true },
+  { id: "N-07", kind: "comment", title: "Sofia Rossi 님이 댓글을 남겼습니다", description: "“좋습니다. 다음 주에 현지화된 페이지를 공개합니다.”", actor: getTeamMember(1), time: "어제", read: true },
+  { id: "N-08", kind: "mention", title: "Hannah Kim 님이 나를 멘션했습니다", description: "“@alex 고객이 3분기 로드맵을 문의했습니다.”", actor: getTeamMember(5), time: "어제", read: true },
+  { id: "N-09", kind: "assign", title: "마일스톤 마감 임박", description: "모바일 앱 개편의 ‘베타 출시’까지 3일 남았습니다.", time: "2일 전", read: true },
+  { id: "N-10", kind: "system", title: "저장 공간 82% 사용 중", description: "워크스페이스의 저장 공간이 한도에 가까워지고 있습니다.", time: "3일 전", read: true },
 ];
 
 // ---------------------------------------------------------------------------
@@ -596,8 +596,8 @@ function genSeries(
 
 const hours = Array.from({ length: 24 }, (_, i) => `${String(i).padStart(2, "0")}:00`);
 const days30 = Array.from({ length: 30 }, (_, i) => `${i + 1}`);
-const weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-const monthsYear = ["Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul"];
+const weekdays = ["월", "화", "수", "목", "금", "토", "일"];
+const monthsYear = ["8월", "9월", "10월", "11월", "12월", "1월", "2월", "3월", "4월", "5월", "6월", "7월"];
 
 export const cryptoPortfolioRanges: Record<
   string,
@@ -621,14 +621,14 @@ export type CryptoTx = {
 };
 
 export const cryptoTransactions: CryptoTx[] = [
-  { id: "TX-9F2A", type: "Buy", asset: "ETH", amount: 1.5, value: 5311.62, time: "2 min ago", status: "Completed" },
-  { id: "TX-7C4B", type: "Receive", asset: "USDC", detail: "from 0x8f…3a91", amount: 2500, value: 2500, time: "18 min ago", status: "Completed" },
-  { id: "TX-5A18", type: "Swap", asset: "SOL", detail: "USDC → SOL", amount: 12.4, value: 2086.18, time: "1 hour ago", status: "Completed" },
-  { id: "TX-2E90", type: "Stake", asset: "ETH", detail: "Lido", amount: 3.0, value: 10623.24, time: "3 hours ago", status: "Completed" },
-  { id: "TX-1D77", type: "Sell", asset: "POL", amount: 1800, value: 1296, time: "5 hours ago", status: "Completed" },
-  { id: "TX-8B03", type: "Send", asset: "BTC", detail: "to 0x1c…9d2f", amount: 0.05, value: 3410.72, time: "Yesterday", status: "Completed" },
-  { id: "TX-6F55", type: "Buy", asset: "BTC", amount: 0.12, value: 8185.72, time: "Yesterday", status: "Completed" },
-  { id: "TX-4A2C", type: "Swap", asset: "ADA", detail: "XRP → ADA", amount: 4200, value: 1932, time: "2 days ago", status: "Pending" },
-  { id: "TX-3E81", type: "Receive", asset: "SOL", detail: "from 0x4b…7e10", amount: 40, value: 6729.6, time: "2 days ago", status: "Completed" },
-  { id: "TX-0C6D", type: "Sell", asset: "BNB", amount: 6, value: 3554.4, time: "3 days ago", status: "Failed" },
+  { id: "TX-9F2A", type: "Buy", asset: "ETH", amount: 1.5, value: 5311.62, time: "2분 전", status: "Completed" },
+  { id: "TX-7C4B", type: "Receive", asset: "USDC", detail: "보낸 주소 0x8f…3a91", amount: 2500, value: 2500, time: "18분 전", status: "Completed" },
+  { id: "TX-5A18", type: "Swap", asset: "SOL", detail: "USDC → SOL", amount: 12.4, value: 2086.18, time: "1시간 전", status: "Completed" },
+  { id: "TX-2E90", type: "Stake", asset: "ETH", detail: "Lido", amount: 3.0, value: 10623.24, time: "3시간 전", status: "Completed" },
+  { id: "TX-1D77", type: "Sell", asset: "POL", amount: 1800, value: 1296, time: "5시간 전", status: "Completed" },
+  { id: "TX-8B03", type: "Send", asset: "BTC", detail: "받는 주소 0x1c…9d2f", amount: 0.05, value: 3410.72, time: "어제", status: "Completed" },
+  { id: "TX-6F55", type: "Buy", asset: "BTC", amount: 0.12, value: 8185.72, time: "어제", status: "Completed" },
+  { id: "TX-4A2C", type: "Swap", asset: "ADA", detail: "XRP → ADA", amount: 4200, value: 1932, time: "2일 전", status: "Pending" },
+  { id: "TX-3E81", type: "Receive", asset: "SOL", detail: "보낸 주소 0x4b…7e10", amount: 40, value: 6729.6, time: "2일 전", status: "Completed" },
+  { id: "TX-0C6D", type: "Sell", asset: "BNB", amount: 6, value: 3554.4, time: "3일 전", status: "Failed" },
 ];

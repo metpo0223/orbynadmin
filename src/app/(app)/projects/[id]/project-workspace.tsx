@@ -1,5 +1,6 @@
 "use client";
 
+import { koreanLabel } from "@/app/(app)/dashboard/labels";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import {
@@ -137,18 +138,18 @@ function firstName(name: string) {
 }
 
 function currency(n: number) {
-  return `$${Math.round(n).toLocaleString("en-US")}`;
+  return `$${Math.round(n).toLocaleString("ko-KR")}`;
 }
 
 function shortDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-US", {
+  return new Date(iso).toLocaleDateString("ko-KR", {
     month: "short",
     day: "numeric",
   });
 }
 
 function longDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-US", {
+  return new Date(iso).toLocaleDateString("ko-KR", {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -345,17 +346,17 @@ function TaskMenu({
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-40">
         <DropdownMenuItem onSelect={() => actions.onOpen(task)}>
-          <IconExternalLink className="size-4" /> Open
+          <IconExternalLink className="size-4" /> 열기
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={() => actions.onDuplicate(task)}>
-          <IconCopy className="size-4" /> Duplicate
+          <IconCopy className="size-4" /> 복제
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
           variant="destructive"
           onSelect={() => actions.onDelete(task)}
         >
-          <IconTrash className="size-4" /> Delete
+          <IconTrash className="size-4" /> 삭제
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -432,7 +433,7 @@ function BoardView({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className={`size-2 rounded-full ${col.dot}`} />
-                <span className="text-sm font-medium">{col.status}</span>
+                <span className="text-sm font-medium">{koreanLabel(col.status)}</span>
                 <span className="rounded bg-background px-1.5 text-xs font-medium tabular-nums text-muted-foreground">
                   {colTasks.length}
                 </span>
@@ -443,7 +444,7 @@ function BoardView({
                   size="icon"
                   className="size-6"
                   onClick={() => onAddTask(col.status)}
-                  aria-label={`Add task to ${col.status}`}
+                  aria-label={`${koreanLabel(col.status)} 열에 작업 추가`}
                 >
                   <IconPlus className="size-4" />
                 </Button>
@@ -453,32 +454,32 @@ function BoardView({
                       variant="ghost"
                       size="icon"
                       className="size-6"
-                      aria-label={`${col.status} column options`}
+                      aria-label={`${koreanLabel(col.status)} 열 옵션`}
                     >
                       <IconDots className="size-4" />
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="w-44">
                     <DropdownMenuItem onSelect={() => onAddTask(col.status)}>
-                      <IconPlus className="size-4" /> Add task
+                      <IconPlus className="size-4" /> 작업 추가
                     </DropdownMenuItem>
                     <DropdownMenuItem
                       onSelect={() =>
-                        toast.success("Column sorted", {
-                          description: `${col.status} sorted by priority.`,
+                        toast.success("열을 정렬했습니다", {
+                          description: `${koreanLabel(col.status)} 열을 우선순위순으로 정렬했습니다.`,
                         })
                       }
                     >
-                      <IconArrowsSort className="size-4" /> Sort by priority
+                      <IconArrowsSort className="size-4" /> 우선순위순 정렬
                     </DropdownMenuItem>
                     <DropdownMenuItem
                       onSelect={() =>
-                        toast(`${col.status} collapsed`, {
-                          description: `${colTasks.length} tasks hidden.`,
+                        toast(`${koreanLabel(col.status)} 열을 접었습니다`, {
+                          description: `작업 ${colTasks.length}개를 숨겼습니다.`,
                         })
                       }
                     >
-                      <IconEyeOff className="size-4" /> Collapse column
+                      <IconEyeOff className="size-4" /> 열 접기
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -497,7 +498,7 @@ function BoardView({
               className="justify-start text-muted-foreground"
               onClick={() => onAddTask(col.status)}
             >
-              <IconPlus className="size-4" /> Add task
+              <IconPlus className="size-4" /> 작업 추가
             </Button>
           </div>
         );
@@ -537,19 +538,19 @@ function ListView({
             <TableRow className="bg-muted/40">
               <TableHead className="w-10 pl-4">
                 <Checkbox
-                  aria-label="Select all"
+                  aria-label="모두 선택"
                   checked={allChecked}
                   onCheckedChange={(v) =>
                     setChecked(v ? new Set(tasks.map((t) => t.id)) : new Set())
                   }
                 />
               </TableHead>
-              <TableHead>Task</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead>Priority</TableHead>
-              <TableHead>Assignee</TableHead>
-              <TableHead>Due</TableHead>
-              <TableHead className="text-right">Points</TableHead>
+              <TableHead>작업</TableHead>
+              <TableHead>상태</TableHead>
+              <TableHead>우선순위</TableHead>
+              <TableHead>담당자</TableHead>
+              <TableHead>마감일</TableHead>
+              <TableHead className="text-right">포인트</TableHead>
               <TableHead className="w-10 pr-4" />
             </TableRow>
           </TableHeader>
@@ -581,7 +582,7 @@ function ListView({
                     <span
                       className={`size-1.5 rounded-full ${STATUS_DOT[t.status]}`}
                     />
-                    {t.status}
+                    {koreanLabel(t.status)}
                   </Badge>
                 </TableCell>
                 <TableCell>
@@ -589,7 +590,7 @@ function ListView({
                     <IconFlag3Filled
                       className={`size-3 ${PRIORITY_META[t.priority].flag}`}
                     />
-                    {t.priority}
+                    {koreanLabel(t.priority)}
                   </Badge>
                 </TableCell>
                 <TableCell>
@@ -631,9 +632,9 @@ function ListView({
 // ---------------------------------------------------------------------------
 
 const GANTT_MONTHS = [
-  { label: "July", days: 31 },
-  { label: "August", days: 31 },
-  { label: "September", days: 30 },
+  { label: "7월", days: 31 },
+  { label: "8월", days: 31 },
+  { label: "9월", days: 30 },
 ];
 
 function GanttView({ project, tasks }: { project: Project; tasks: Task[] }) {
@@ -660,7 +661,7 @@ function GanttView({ project, tasks }: { project: Project; tasks: Task[] }) {
           {/* Month header */}
           <div className="flex border-b bg-muted/40">
             <div className="w-56 shrink-0 border-r px-4 py-2.5 text-xs font-medium text-muted-foreground">
-              Task
+              작업
             </div>
             <div className="flex flex-1">
               {GANTT_MONTHS.map((m) => (
@@ -679,7 +680,7 @@ function GanttView({ project, tasks }: { project: Project; tasks: Task[] }) {
           {/* Milestone strip */}
           <div className="flex border-b bg-background">
             <div className="w-56 shrink-0 border-r px-4 py-2 text-[11px] font-medium text-muted-foreground">
-              Milestones
+              마일스톤
             </div>
             <div className="relative flex-1">
               {milestones.map((m) => (
@@ -781,16 +782,16 @@ function GanttView({ project, tasks }: { project: Project; tasks: Task[] }) {
             {BOARD_COLUMNS.map((c) => (
               <span key={c.status} className="flex items-center gap-1.5">
                 <span className={`size-2.5 rounded-sm ${c.dot}`} />
-                {c.status}
+                {koreanLabel(c.status)}
               </span>
             ))}
             <span className="flex items-center gap-1.5">
               <span className="size-2.5 rotate-45 rounded-[2px] bg-foreground" />
-              Milestone
+              마일스톤
             </span>
             <span className="flex items-center gap-1.5">
               <span className="h-3 w-0.5 bg-primary/60" />
-              Today
+              오늘
             </span>
           </div>
         </div>
@@ -843,7 +844,7 @@ function MembersView({
                         variant="secondary"
                         className="bg-primary/10 text-primary"
                       >
-                        Lead
+                        담당자
                       </Badge>
                     )}
                   </div>
@@ -870,11 +871,11 @@ function MembersView({
                   <p className="text-lg font-semibold tabular-nums">
                     {assigned.length}
                   </p>
-                  <p className="text-xs text-muted-foreground">Assigned</p>
+                  <p className="text-xs text-muted-foreground">배정됨</p>
                 </div>
                 <div className="rounded-lg bg-muted/50 px-3 py-2">
                   <p className="text-lg font-semibold tabular-nums">{points}</p>
-                  <p className="text-xs text-muted-foreground">Points</p>
+                  <p className="text-xs text-muted-foreground">포인트</p>
                 </div>
               </div>
             </CardContent>
@@ -1021,27 +1022,27 @@ function OverviewView({
   const kpis = [
     {
       icon: IconProgressCheck,
-      label: "Completion",
+      label: "완료율",
       value: `${project.progress}%`,
-      hint: "Overall progress",
+      hint: "전체 진행률",
     },
     {
       icon: IconChecklist,
-      label: "Tasks done",
+      label: "완료한 작업",
       value: `${doneTasks.length}/${tasks.length}`,
       hint: `${tasks.length - doneTasks.length} remaining`,
     },
     {
       icon: IconBolt,
-      label: "Story points",
+      label: "스토리 포인트",
       value: `${donePoints}/${totalPoints}`,
-      hint: "Completed of planned",
+      hint: "계획 대비 완료",
     },
     {
       icon: IconUsers,
-      label: "Team",
+      label: "팀",
       value: String(teamSize),
-      hint: "Contributors",
+      hint: "참여자",
     },
   ];
 
@@ -1057,9 +1058,9 @@ function OverviewView({
         {/* Delivery */}
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle className="text-base">Delivery health</CardTitle>
+            <CardTitle className="text-base">프로젝트 진행 상태</CardTitle>
             <CardDescription>
-              Progress, budget burn and key dates
+              진행률, 예산 사용량 및 주요 일정
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
@@ -1067,7 +1068,7 @@ function OverviewView({
               <div className="flex items-center justify-between text-sm">
                 <span className="flex items-center gap-2 font-medium">
                   <IconTargetArrow className="size-4 text-muted-foreground" />
-                  Progress
+                  진행률
                 </span>
                 <span className="tabular-nums">{project.progress}%</span>
               </div>
@@ -1078,10 +1079,10 @@ function OverviewView({
               <div className="flex items-center justify-between text-sm">
                 <span className="flex items-center gap-2 font-medium">
                   <IconWallet className="size-4 text-muted-foreground" />
-                  Budget spent
+                  사용한 예산
                 </span>
                 <span className="text-muted-foreground tabular-nums">
-                  {currency(project.spent)} of {currency(project.budget)} ·{" "}
+                  {currency(project.spent)} / {currency(project.budget)} ·{" "}
                   {spentPct}%
                 </span>
               </div>
@@ -1094,17 +1095,17 @@ function OverviewView({
             <div className="grid grid-cols-3 gap-3">
               <DateStat
                 icon={IconCalendarDue}
-                label="Start"
+                label="시작일"
                 value={shortDate(project.start)}
               />
               <DateStat
                 icon={IconCalendarDue}
-                label="Due"
+                label="마감일"
                 value={shortDate(project.due)}
               />
               <DateStat
                 icon={IconClock}
-                label="Duration"
+                label="기간"
                 value={`${durationDays}d`}
               />
             </div>
@@ -1114,10 +1115,10 @@ function OverviewView({
         {/* Milestones */}
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Milestones</CardTitle>
+            <CardTitle className="text-base">마일스톤</CardTitle>
             <CardDescription>
-              {project.milestones.filter((m) => m.done).length} of{" "}
-              {project.milestones.length} complete
+              {project.milestones.filter((m) => m.done).length} /{" "}
+              {project.milestones.length} 완료
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -1151,8 +1152,8 @@ function OverviewView({
       <div className="grid gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle className="text-base">Recent activity</CardTitle>
-            <CardDescription>Latest updates on this project</CardDescription>
+            <CardTitle className="text-base">최근 활동</CardTitle>
+            <CardDescription>이 프로젝트의 최신 소식</CardDescription>
           </CardHeader>
           <CardContent>
             <ActivityFeed events={events.slice(0, 5)} />
@@ -1161,8 +1162,8 @@ function OverviewView({
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Team</CardTitle>
-            <CardDescription>Lead and collaborators</CardDescription>
+            <CardTitle className="text-base">팀</CardTitle>
+            <CardDescription>책임자와 참여자</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
             {[project.lead, ...project.members.filter((m) => m.id !== project.lead.id)]
@@ -1220,12 +1221,12 @@ function DateStat({
 // ---------------------------------------------------------------------------
 
 const TABS = [
-  { value: "overview", label: "Overview", icon: IconLayoutDashboard },
-  { value: "board", label: "Board", icon: IconLayoutKanban },
-  { value: "list", label: "List", icon: IconList },
-  { value: "timeline", label: "Timeline", icon: IconTimeline },
-  { value: "members", label: "Members", icon: IconUsers },
-  { value: "activity", label: "Activity", icon: IconActivity },
+  { value: "overview", label: "개요", icon: IconLayoutDashboard },
+  { value: "board", label: "보드", icon: IconLayoutKanban },
+  { value: "list", label: "목록", icon: IconList },
+  { value: "timeline", label: "타임라인", icon: IconTimeline },
+  { value: "members", label: "구성원", icon: IconUsers },
+  { value: "activity", label: "활동", icon: IconActivity },
 ];
 
 export function ProjectWorkspace({
@@ -1272,9 +1273,9 @@ export function ProjectWorkspace({
       <TabsContent value="activity">
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Activity</CardTitle>
+            <CardTitle className="text-base">활동</CardTitle>
             <CardDescription>
-              A complete history of changes on {project.name}
+              {project.name}의 전체 변경 이력
             </CardDescription>
           </CardHeader>
           <CardContent>

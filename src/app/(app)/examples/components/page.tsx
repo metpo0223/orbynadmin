@@ -55,35 +55,35 @@ import {
 } from "@/components/ui/tooltip";
 import { team } from "@/data";
 
-export const metadata = { title: "UI Elements" };
+export const metadata = { title: "UI 요소" };
 
 const statusBadges = [
-  { label: "Active", cls: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" },
-  { label: "Pending", cls: "bg-amber-500/10 text-amber-600 dark:text-amber-400" },
-  { label: "Failed", cls: "bg-rose-500/10 text-rose-600 dark:text-rose-400" },
-  { label: "Info", cls: "bg-blue-500/10 text-blue-600 dark:text-blue-400" },
-  { label: "Beta", cls: "bg-violet-500/10 text-violet-600 dark:text-violet-400" },
-  { label: "Draft", cls: "bg-slate-500/10 text-slate-600 dark:text-slate-400" },
+  { label: "활성", cls: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" },
+  { label: "대기 중", cls: "bg-amber-500/10 text-amber-600 dark:text-amber-400" },
+  { label: "실패", cls: "bg-rose-500/10 text-rose-600 dark:text-rose-400" },
+  { label: "정보", cls: "bg-blue-500/10 text-blue-600 dark:text-blue-400" },
+  { label: "베타", cls: "bg-violet-500/10 text-violet-600 dark:text-violet-400" },
+  { label: "초안", cls: "bg-slate-500/10 text-slate-600 dark:text-slate-400" },
 ];
 
 const progressRows = [
-  { label: "Storage used", value: 72 },
-  { label: "Onboarding", value: 45 },
-  { label: "API quota", value: 91 },
+  { label: "사용 중인 저장 공간", value: 72 },
+  { label: "온보딩", value: 45 },
+  { label: "API 할당량", value: 91 },
 ];
 
 const faqs = [
   {
-    q: "How is billing calculated?",
-    a: "Plans are billed monthly per active seat. Usage above your plan limits is metered and added to the next invoice.",
+    q: "요금은 어떻게 계산하나요?",
+    a: "사용 중인 좌석 수에 따라 매월 요금이 청구됩니다. 요금제의 한도를 초과한 사용량은 측정해 다음 청구서에 반영합니다.",
   },
   {
-    q: "Can I change plans at any time?",
-    a: "Yes. Upgrades take effect immediately and downgrades apply at the start of your next billing cycle, with no penalty.",
+    q: "언제든 요금제를 변경할 수 있나요?",
+    a: "네. 상위 요금제는 즉시 적용되고 하위 요금제로의 변경은 별도 위약금 없이 다음 청구 주기에 적용됩니다.",
   },
   {
-    q: "Do you offer a free trial?",
-    a: "Every workspace starts on a 14-day Pro trial. No credit card is required until you decide to keep the plan.",
+    q: "무료 체험을 제공하나요?",
+    a: "모든 작업 공간은 Pro 요금제의 14일 무료 체험으로 시작합니다. 구독을 결정하기 전까지 카드 등록이 필요 없습니다.",
   },
 ];
 
@@ -91,57 +91,57 @@ export default function ComponentsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="UI Elements"
-        description="A gallery of the building blocks used across this template."
+        title="UI 요소"
+        description="이 템플릿에 사용된 UI 구성 요소를 살펴보세요."
       />
 
       {/* Buttons — full width */}
       <Card>
         <CardHeader>
-          <CardTitle>Buttons</CardTitle>
-          <CardDescription>Variants, sizes, icons and states.</CardDescription>
+          <CardTitle>버튼</CardTitle>
+          <CardDescription>버튼 유형, 크기, 아이콘, 상태를 확인하세요.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-5">
-          <Row label="Variants">
-            <Button>Primary</Button>
-            <Button variant="secondary">Secondary</Button>
-            <Button variant="outline">Outline</Button>
-            <Button variant="ghost">Ghost</Button>
-            <Button variant="destructive">Destructive</Button>
-            <Button variant="link">Link</Button>
+          <Row label="유형">
+            <Button>기본</Button>
+            <Button variant="secondary">보조</Button>
+            <Button variant="outline">윤곽선</Button>
+            <Button variant="ghost">배경 없음</Button>
+            <Button variant="destructive">위험</Button>
+            <Button variant="link">링크</Button>
           </Row>
           <Separator />
-          <Row label="Sizes">
-            <Button size="sm">Small</Button>
-            <Button size="default">Default</Button>
-            <Button size="lg">Large</Button>
-            <Button size="icon" aria-label="Settings">
+          <Row label="크기">
+            <Button size="sm">작게</Button>
+            <Button size="default">기본값</Button>
+            <Button size="lg">크게</Button>
+            <Button size="icon" aria-label="설정">
               <IconSettings />
             </Button>
           </Row>
           <Separator />
-          <Row label="With icons">
+          <Row label="아이콘 포함">
             <Button>
-              <IconPlus className="size-4" /> New project
+              <IconPlus className="size-4" /> 새 프로젝트
             </Button>
             <Button variant="outline">
-              <IconDownload className="size-4" /> Export
+              <IconDownload className="size-4" /> 내보내기
             </Button>
             <Button variant="secondary">
-              Continue <IconArrowRight className="size-4" />
+              계속 <IconArrowRight className="size-4" />
             </Button>
             <Button variant="destructive">
-              <IconTrash className="size-4" /> Delete
+              <IconTrash className="size-4" /> 삭제
             </Button>
           </Row>
           <Separator />
-          <Row label="Disabled">
-            <Button disabled>Primary</Button>
+          <Row label="비활성">
+            <Button disabled>기본</Button>
             <Button variant="outline" disabled>
-              Outline
+              윤곽선
             </Button>
             <Button variant="ghost" disabled>
-              Ghost
+              배경 없음
             </Button>
           </Row>
         </CardContent>
@@ -151,16 +151,16 @@ export default function ComponentsPage() {
         {/* Badges */}
         <Card>
           <CardHeader>
-            <CardTitle>Badges</CardTitle>
-            <CardDescription>Base variants and the status palette.</CardDescription>
+            <CardTitle>배지</CardTitle>
+            <CardDescription>기본 유형과 상태별 색상입니다.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex flex-wrap gap-2">
-              <Badge>Default</Badge>
-              <Badge variant="secondary">Secondary</Badge>
-              <Badge variant="outline">Outline</Badge>
-              <Badge variant="destructive">Destructive</Badge>
-              <Badge variant="ghost">Ghost</Badge>
+              <Badge>기본값</Badge>
+              <Badge variant="secondary">보조</Badge>
+              <Badge variant="outline">윤곽선</Badge>
+              <Badge variant="destructive">위험</Badge>
+              <Badge variant="ghost">배경 없음</Badge>
             </div>
             <Separator />
             <div className="flex flex-wrap gap-2">
@@ -175,7 +175,7 @@ export default function ComponentsPage() {
                 variant="secondary"
                 className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
               >
-                <IconCircleCheck /> Verified
+                <IconCircleCheck /> 인증됨
               </Badge>
               <Badge
                 variant="secondary"
@@ -190,8 +190,8 @@ export default function ComponentsPage() {
         {/* Avatars */}
         <Card>
           <CardHeader>
-            <CardTitle>Avatars</CardTitle>
-            <CardDescription>Sizes, fallbacks and a stacked group.</CardDescription>
+            <CardTitle>아바타</CardTitle>
+            <CardDescription>크기, 대체 표시, 겹쳐 표시하는 그룹의 예입니다.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-5">
             <div className="flex items-center gap-4">
@@ -232,31 +232,29 @@ export default function ComponentsPage() {
         {/* Alerts */}
         <Card>
           <CardHeader>
-            <CardTitle>Alerts</CardTitle>
-            <CardDescription>Informational, success and destructive.</CardDescription>
+            <CardTitle>알림</CardTitle>
+            <CardDescription>정보, 성공, 오류 알림입니다.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
             <Alert>
               <IconInfoCircle />
-              <AlertTitle>Scheduled maintenance</AlertTitle>
+              <AlertTitle>예약된 점검</AlertTitle>
               <AlertDescription>
-                We&apos;ll be performing upgrades on Sunday at 02:00 UTC. Expect
-                brief downtime.
+                일요일 02:00(UTC)에 업그레이드를 진행합니다. 서비스가 잠시 중단될 수 있습니다.
               </AlertDescription>
             </Alert>
             <Alert className="border-emerald-500/30 bg-emerald-500/5 text-emerald-700 dark:text-emerald-400">
               <IconCircleCheck />
-              <AlertTitle>Backup completed</AlertTitle>
+              <AlertTitle>백업 완료</AlertTitle>
               <AlertDescription className="text-emerald-700/80 dark:text-emerald-400/80">
-                All 2,318 records were synced successfully.
+                레코드 2,318개를 모두 동기화했습니다.
               </AlertDescription>
             </Alert>
             <Alert variant="destructive">
               <IconAlertTriangle />
-              <AlertTitle>Payment failed</AlertTitle>
+              <AlertTitle>결제 실패</AlertTitle>
               <AlertDescription>
-                Your card was declined. Update your billing details to keep your
-                subscription active.
+                카드 결제가 거절되었습니다. 구독을 유지하려면 결제 정보를 업데이트하세요.
               </AlertDescription>
             </Alert>
           </CardContent>
@@ -265,8 +263,8 @@ export default function ComponentsPage() {
         {/* Progress */}
         <Card>
           <CardHeader>
-            <CardTitle>Progress</CardTitle>
-            <CardDescription>Determinate bars with labels.</CardDescription>
+            <CardTitle>진행률</CardTitle>
+            <CardDescription>라벨이 있는 진행률 표시줄입니다.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-5 pt-2">
             {progressRows.map((p) => (
@@ -286,27 +284,24 @@ export default function ComponentsPage() {
         {/* Tabs */}
         <Card>
           <CardHeader>
-            <CardTitle>Tabs</CardTitle>
-            <CardDescription>Switch between related views.</CardDescription>
+            <CardTitle>탭</CardTitle>
+            <CardDescription>관련 화면을 전환하세요.</CardDescription>
           </CardHeader>
           <CardContent>
             <Tabs defaultValue="overview">
               <TabsList>
-                <TabsTrigger value="overview">Overview</TabsTrigger>
-                <TabsTrigger value="analytics">Analytics</TabsTrigger>
-                <TabsTrigger value="reports">Reports</TabsTrigger>
+                <TabsTrigger value="overview">개요</TabsTrigger>
+                <TabsTrigger value="analytics">분석</TabsTrigger>
+                <TabsTrigger value="reports">보고서</TabsTrigger>
               </TabsList>
               <TabsContent value="overview" className="pt-4 text-sm text-muted-foreground">
-                A quick summary of workspace health, active members and recent
-                changes across your projects.
+                작업 공간의 상태, 활동 중인 멤버, 프로젝트의 최근 변경 사항을 요약합니다.
               </TabsContent>
               <TabsContent value="analytics" className="pt-4 text-sm text-muted-foreground">
-                Traffic, conversion and retention trends with week-over-week
-                comparisons.
+                트래픽, 전환율, 유지율 추이를 전주와 비교합니다.
               </TabsContent>
               <TabsContent value="reports" className="pt-4 text-sm text-muted-foreground">
-                Export scheduled reports as CSV or PDF and share them with your
-                team.
+                예약된 보고서를 CSV 또는 PDF로 내보내 팀과 공유하세요.
               </TabsContent>
             </Tabs>
           </CardContent>
@@ -315,8 +310,8 @@ export default function ComponentsPage() {
         {/* Accordion */}
         <Card>
           <CardHeader>
-            <CardTitle>Accordion</CardTitle>
-            <CardDescription>Progressive disclosure for FAQs.</CardDescription>
+            <CardTitle>아코디언</CardTitle>
+            <CardDescription>자주 묻는 질문의 답변을 펼쳐 볼 수 있습니다.</CardDescription>
           </CardHeader>
           <CardContent>
             <Accordion type="single" collapsible defaultValue="faq-0">
@@ -335,13 +330,13 @@ export default function ComponentsPage() {
         {/* Form controls */}
         <Card>
           <CardHeader>
-            <CardTitle>Selection controls</CardTitle>
-            <CardDescription>Switch, checkbox and radio group.</CardDescription>
+            <CardTitle>선택 컨트롤</CardTitle>
+            <CardDescription>스위치, 체크박스, 라디오 버튼 그룹입니다.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-5">
             <div className="flex items-center justify-between">
               <Label htmlFor="cmp-switch" className="font-normal">
-                Enable two-factor auth
+                2단계 인증 사용
               </Label>
               <Switch id="cmp-switch" defaultChecked />
             </div>
@@ -350,13 +345,13 @@ export default function ComponentsPage() {
               <div className="flex items-center gap-2.5">
                 <Checkbox id="cmp-chk-1" defaultChecked />
                 <Label htmlFor="cmp-chk-1" className="font-normal">
-                  Send me a weekly digest
+                  주간 요약 받기
                 </Label>
               </div>
               <div className="flex items-center gap-2.5">
                 <Checkbox id="cmp-chk-2" />
                 <Label htmlFor="cmp-chk-2" className="font-normal">
-                  Subscribe to the changelog
+                  변경 내역 구독
                 </Label>
               </div>
             </div>
@@ -365,13 +360,13 @@ export default function ComponentsPage() {
               <div className="flex items-center gap-2.5">
                 <RadioGroupItem id="cmp-rad-1" value="compact" />
                 <Label htmlFor="cmp-rad-1" className="font-normal">
-                  Compact density
+                  촘촘하게 표시
                 </Label>
               </div>
               <div className="flex items-center gap-2.5">
                 <RadioGroupItem id="cmp-rad-2" value="comfortable" />
                 <Label htmlFor="cmp-rad-2" className="font-normal">
-                  Comfortable density
+                  여유 있게 표시
                 </Label>
               </div>
             </RadioGroup>
@@ -381,33 +376,33 @@ export default function ComponentsPage() {
         {/* Tooltip */}
         <Card>
           <CardHeader>
-            <CardTitle>Tooltips</CardTitle>
-            <CardDescription>Contextual hints on hover or focus.</CardDescription>
+            <CardTitle>도움말</CardTitle>
+            <CardDescription>마우스를 올리거나 포커스하면 도움말을 표시합니다.</CardDescription>
           </CardHeader>
           <CardContent>
             <TooltipProvider>
               <div className="flex flex-wrap gap-2">
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="outline">Hover me</Button>
+                    <Button variant="outline">마우스를 올려 보세요</Button>
                   </TooltipTrigger>
-                  <TooltipContent>Opens in a new tab</TooltipContent>
+                  <TooltipContent>새 탭에서 열기</TooltipContent>
                 </Tooltip>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="outline" size="icon" aria-label="Add">
+                    <Button variant="outline" size="icon" aria-label="추가">
                       <IconPlus />
                     </Button>
                   </TooltipTrigger>
-                  <TooltipContent>Create a new item</TooltipContent>
+                  <TooltipContent>새 항목 만들기</TooltipContent>
                 </Tooltip>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="outline" size="icon" aria-label="Delete">
+                    <Button variant="outline" size="icon" aria-label="삭제">
                       <IconTrash />
                     </Button>
                   </TooltipTrigger>
-                  <TooltipContent>Delete permanently</TooltipContent>
+                  <TooltipContent>영구 삭제</TooltipContent>
                 </Tooltip>
               </div>
             </TooltipProvider>
@@ -417,8 +412,8 @@ export default function ComponentsPage() {
         {/* Skeletons */}
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle>Skeletons</CardTitle>
-            <CardDescription>Loading placeholders that match content shape.</CardDescription>
+            <CardTitle>로딩 자리 표시자</CardTitle>
+            <CardDescription>데이터를 불러오는 동안 콘텐츠 형태를 표시합니다.</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

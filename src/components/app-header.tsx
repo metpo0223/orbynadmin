@@ -47,23 +47,34 @@ import {
   CommandList,
 } from "@/components/ui/command";
 
-// Acronyms that shouldn't be title-cased from the URL segment.
-const CRUMB_LABELS: Record<string, string> = {
-  hr: "HR",
-  crm: "CRM",
-  api: "API",
-  otp: "OTP",
-  faq: "FAQ",
-};
+const crumbLabels = new Map<string, string>([
+  ["/apps", "앱"],
+  ["/examples", "UI 예제"],
+  ["/errors", "오류 페이지"],
+  ["/products", "상품"],
+  ["/orders", "주문"],
+  ["/customers", "고객"],
+  ["/invoices", "청구서"],
+  ["/blog", "블로그"],
+]);
+
+for (const group of navGroups) {
+  for (const item of group.items) {
+    for (const entry of item.items ?? [item]) {
+      if (entry.url && !crumbLabels.has(entry.url)) {
+        crumbLabels.set(entry.url, entry.title);
+      }
+    }
+  }
+}
 
 function useBreadcrumb() {
   const pathname = usePathname();
   const segments = pathname.split("/").filter(Boolean);
-  return segments.map(
-    (s) =>
-      CRUMB_LABELS[s] ??
-      s.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())
-  );
+  return segments.map((segment, index) => {
+    const path = "/" + segments.slice(0, index + 1).join("/");
+    return crumbLabels.get(path) ?? (segment === "edit" ? "수정" : segment);
+  });
 }
 
 export function AppHeader() {
@@ -121,7 +132,7 @@ export function AppHeader() {
           onClick={() => setOpen(true)}
         >
           <IconSearch className="size-4" />
-          <span className="text-sm">Search…</span>
+          <span className="text-sm">검색…</span>
           <KbdGroup className="ml-auto">
             <Kbd>{isMac ? "⌘" : "Ctrl"}</Kbd>
             <span className="text-[11px] font-medium text-muted-foreground">+</span>
@@ -132,6 +143,7 @@ export function AppHeader() {
           variant="ghost"
           size="icon"
           className="rounded-full md:hidden"
+          aria-label="검색"
           onClick={() => setOpen(true)}
         >
           <IconSearch className="size-5" />
@@ -145,9 +157,9 @@ export function AppHeader() {
       </div>
 
       <CommandDialog open={open} onOpenChange={setOpen}>
-        <CommandInput placeholder="Type a command or search…" />
+        <CommandInput placeholder="메뉴 이름으로 검색…" />
         <CommandList>
-          <CommandEmpty>No results found.</CommandEmpty>
+          <CommandEmpty>검색 결과가 없습니다.</CommandEmpty>
           {navGroups.map((group) => (
             <CommandGroup key={group.label} heading={group.label}>
               {group.items.flatMap((item) => {
@@ -190,7 +202,7 @@ function NotificationsMenu() {
           variant="ghost"
           size="icon"
           className="relative rounded-full"
-          aria-label="Notifications"
+          aria-label="알림"
         >
           <IconBell className="size-5" />
           <span className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-destructive ring-2 ring-background" />
@@ -198,8 +210,8 @@ function NotificationsMenu() {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-[calc(100vw-1rem)] sm:w-80">
         <div className="flex items-center justify-between px-2 py-1.5">
-          <DropdownMenuLabel className="p-0">Notifications</DropdownMenuLabel>
-          <Badge variant="secondary">3 new</Badge>
+          <DropdownMenuLabel className="p-0">알림</DropdownMenuLabel>
+          <Badge variant="secondary">새 알림 3개</Badge>
         </div>
         <DropdownMenuSeparator />
         {recentActivity.slice(0, 4).map((a) => (
@@ -219,7 +231,7 @@ function NotificationsMenu() {
         ))}
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild className="justify-center text-sm font-medium">
-          <Link href="/notifications">View all notifications</Link>
+          <Link href="/notifications">모든 알림 보기</Link>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -257,24 +269,24 @@ function UserMenu() {
         <DropdownMenuGroup>
           <DropdownMenuItem asChild>
             <Link href="/profile">
-              <IconUserCircle className="size-4" /> Profile
+              <IconUserCircle className="size-4" /> 프로필
             </Link>
           </DropdownMenuItem>
           <DropdownMenuItem asChild>
             <Link href="/settings">
-              <IconSettings className="size-4" /> Settings
+              <IconSettings className="size-4" /> 설정
             </Link>
           </DropdownMenuItem>
           <DropdownMenuItem asChild>
             <Link href="/settings">
-              <IconCreditCard className="size-4" /> Billing
+              <IconCreditCard className="size-4" /> 결제 및 청구
             </Link>
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
           <Link href="/login">
-            <IconLogout className="size-4" /> Log out
+            <IconLogout className="size-4" /> 로그아웃
           </Link>
         </DropdownMenuItem>
       </DropdownMenuContent>

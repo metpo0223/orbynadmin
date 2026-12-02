@@ -57,20 +57,22 @@ const colorPill: Record<EventColor, string> = {
   violet: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
 };
 
+const colorLabels: Record<EventColor, string> = { blue: "파란색", emerald: "초록색", amber: "황색", rose: "분홍색", violet: "보라색" };
+
 const eventColors: EventColor[] = ["blue", "emerald", "amber", "rose", "violet"];
 
 const initialEvents: CalEvent[] = [
-  { day: 3, title: "Design review", time: "10:00 AM", color: "violet" },
-  { day: 7, title: "Sprint planning", time: "9:30 AM", color: "blue" },
-  { day: 9, title: "1:1 with Emma", time: "2:00 PM", color: "emerald" },
-  { day: 14, title: "Product demo", time: "11:00 AM", color: "amber" },
-  { day: 17, title: "Board meeting", time: "3:00 PM", color: "rose" },
-  { day: 17, title: "Team lunch", time: "12:30 PM", color: "emerald" },
-  { day: 22, title: "Release v2.4", time: "All day", color: "blue" },
-  { day: 28, title: "Quarterly review", time: "1:00 PM", color: "violet" },
+  { day: 3, title: "디자인 검토", time: "오전 10:00", color: "violet" },
+  { day: 7, title: "스프린트 계획", time: "오전 9:30", color: "blue" },
+  { day: 9, title: "Emma와 1:1 미팅", time: "오후 2:00", color: "emerald" },
+  { day: 14, title: "제품 시연", time: "오전 11:00", color: "amber" },
+  { day: 17, title: "이사회 회의", time: "오후 3:00", color: "rose" },
+  { day: 17, title: "팀 점심", time: "오후 12:30", color: "emerald" },
+  { day: 22, title: "v2.4 출시", time: "종일", color: "blue" },
+  { day: 28, title: "분기 검토", time: "오후 1:00", color: "violet" },
 ];
 
-const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
 const BASE_YEAR = 2026;
 const BASE_MONTH = 6; // July (0-indexed)
 const TODAY = 17;
@@ -88,7 +90,7 @@ export default function CalendarPage() {
   const [evColor, setEvColor] = useState<EventColor>("blue");
 
   const view = new Date(BASE_YEAR, BASE_MONTH + monthOffset, 1);
-  const monthLabel = view.toLocaleDateString("en-US", {
+  const monthLabel = view.toLocaleDateString("ko-KR", {
     month: "long",
     year: "numeric",
   });
@@ -131,20 +133,20 @@ export default function CalendarPage() {
     const day = Math.min(Math.max(Math.round(evDay) || TODAY, 1), 31);
     setEvents((prev) => [
       ...prev,
-      { day, title: t, time: evTime.trim() || "All day", color: evColor },
+      { day, title: t, time: evTime.trim() || "종일", color: evColor },
     ]);
     setMonthOffset(0); // events live in the base month — jump there so it shows
     setSelected(day);
     setAddOpen(false);
-    toast.success("Event added", { description: `${t} · Jul ${day}` });
+    toast.success("일정을 추가했습니다.", { description: `${t} · 7월 ${day}일` });
   }
 
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Calendar</h1>
-          <p className="text-sm text-muted-foreground">Plan your month at a glance.</p>
+          <h1 className="text-2xl font-semibold tracking-tight">캘린더</h1>
+          <p className="text-sm text-muted-foreground">한 달 일정을 한눈에 확인하세요.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex items-center rounded-md border">
@@ -153,7 +155,7 @@ export default function CalendarPage() {
               size="icon"
               className="rounded-r-none"
               onClick={() => setMonthOffset((o) => o - 1)}
-              aria-label="Previous month"
+              aria-label="이전 달"
             >
               <IconChevronLeft className="size-4" />
             </Button>
@@ -165,16 +167,16 @@ export default function CalendarPage() {
               size="icon"
               className="rounded-l-none"
               onClick={() => setMonthOffset((o) => o + 1)}
-              aria-label="Next month"
+              aria-label="다음 달"
             >
               <IconChevronRight className="size-4" />
             </Button>
           </div>
           <Button variant="outline" onClick={goToday}>
-            Today
+            오늘
           </Button>
           <Button onClick={openAdd}>
-            <IconPlus className="size-4" /> New event
+            <IconPlus className="size-4" /> 새 일정
           </Button>
         </div>
       </div>
@@ -233,7 +235,7 @@ export default function CalendarPage() {
                         ))}
                         {dayEvents.length > 2 && (
                           <span className="px-1 text-[11px] text-muted-foreground">
-                            +{dayEvents.length - 2} more
+                            +{dayEvents.length - 2} 개 더 보기
                           </span>
                         )}
                       </div>
@@ -249,14 +251,14 @@ export default function CalendarPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Upcoming events</CardTitle>
+            <CardTitle className="text-base">예정된 일정</CardTitle>
           </CardHeader>
           <CardContent className="p-0">
             <ScrollArea className="h-[440px]">
               <div className="space-y-1 px-4 pb-4">
                 {upcoming.length === 0 && (
                   <p className="px-2.5 py-6 text-center text-sm text-muted-foreground">
-                    No upcoming events.
+                    예정된 일정이 없습니다.
                   </p>
                 )}
                 {upcoming.map((e, i) => (
@@ -265,7 +267,7 @@ export default function CalendarPage() {
                     className="flex items-start gap-3 rounded-lg p-2.5 transition-colors hover:bg-muted/50"
                   >
                     <div className="flex flex-col items-center rounded-md bg-muted px-2 py-1">
-                      <span className="text-[10px] uppercase text-muted-foreground">Jul</span>
+                      <span className="text-[10px] uppercase text-muted-foreground">7월</span>
                       <span className="text-sm font-semibold tabular-nums">{e.day}</span>
                     </div>
                     <div className="min-w-0 flex-1">
@@ -289,19 +291,19 @@ export default function CalendarPage() {
       <Dialog open={addOpen} onOpenChange={setAddOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>New event</DialogTitle>
+            <DialogTitle>새 일정</DialogTitle>
             <DialogDescription>
-              Add an event to July {BASE_YEAR}.
+              7월에 일정을 추가하세요. {BASE_YEAR}.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="ev-title">Title</Label>
+              <Label htmlFor="ev-title">제목</Label>
               <Input
                 id="ev-title"
                 value={evTitle}
                 onChange={(e) => setEvTitle(e.target.value)}
-                placeholder="What's the occasion?"
+                placeholder="일정 이름을 입력하세요."
                 autoFocus
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && !e.nativeEvent.isComposing) addEvent();
@@ -310,7 +312,7 @@ export default function CalendarPage() {
             </div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div className="space-y-2">
-                <Label htmlFor="ev-day">Day</Label>
+                <Label htmlFor="ev-day">날짜</Label>
                 <Input
                   id="ev-day"
                   type="number"
@@ -321,16 +323,16 @@ export default function CalendarPage() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="ev-time">Time</Label>
+                <Label htmlFor="ev-time">시간</Label>
                 <Input
                   id="ev-time"
                   value={evTime}
                   onChange={(e) => setEvTime(e.target.value)}
-                  placeholder="10:00 AM"
+                  placeholder="오전 10:00"
                 />
               </div>
               <div className="space-y-2">
-                <Label>Color</Label>
+                <Label>색상</Label>
                 <Select value={evColor} onValueChange={(v) => setEvColor(v as EventColor)}>
                   <SelectTrigger className="w-full">
                     <SelectValue />
@@ -340,7 +342,7 @@ export default function CalendarPage() {
                       <SelectItem key={c} value={c}>
                         <span className="flex items-center gap-2">
                           <span className={cn("size-2.5 rounded-full", colorDot[c])} />
-                          <span className="capitalize">{c}</span>
+                          <span>{colorLabels[c]}</span>
                         </span>
                       </SelectItem>
                     ))}
@@ -351,10 +353,10 @@ export default function CalendarPage() {
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setAddOpen(false)}>
-              Cancel
+              취소
             </Button>
             <Button onClick={addEvent} disabled={!evTitle.trim()}>
-              Add event
+              일정 추가
             </Button>
           </DialogFooter>
         </DialogContent>

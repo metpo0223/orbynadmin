@@ -1,5 +1,7 @@
 "use client";
 
+import { commerceLabel } from "@/app/(app)/orders/commerce-labels";
+
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { type ColumnDef } from "@tanstack/react-table";
@@ -61,7 +63,7 @@ export default function ProductsPage() {
   const columns: ColumnDef<Product>[] = [
     {
       accessorKey: "name",
-      header: ({ column }) => <SortableHeader column={column} title="Product" />,
+      header: ({ column }) => <SortableHeader column={column} title="상품" />,
       cell: ({ row }) => {
         const p = row.original;
         return (
@@ -89,19 +91,19 @@ export default function ProductsPage() {
     },
     {
       accessorKey: "category",
-      header: ({ column }) => <SortableHeader column={column} title="Category" />,
+      header: ({ column }) => <SortableHeader column={column} title="카테고리" />,
       cell: ({ row }) => (
         <Badge
           variant="secondary"
           className="bg-blue-500/10 text-blue-600 dark:text-blue-400"
         >
-          {row.original.category}
+          {commerceLabel(row.original.category)}
         </Badge>
       ),
     },
     {
       accessorKey: "price",
-      header: ({ column }) => <SortableHeader column={column} title="Price" />,
+      header: ({ column }) => <SortableHeader column={column} title="가격" />,
       cell: ({ row }) => (
         <span className="tabular-nums">
           ${row.original.price.toLocaleString()}
@@ -110,14 +112,14 @@ export default function ProductsPage() {
     },
     {
       accessorKey: "stock",
-      header: ({ column }) => <SortableHeader column={column} title="Stock" />,
+      header: ({ column }) => <SortableHeader column={column} title="재고" />,
       cell: ({ row }) => (
         <span className="tabular-nums">{row.original.stock}</span>
       ),
     },
     {
       accessorKey: "sold",
-      header: ({ column }) => <SortableHeader column={column} title="Sold" />,
+      header: ({ column }) => <SortableHeader column={column} title="판매 수량" />,
       cell: ({ row }) => (
         <span className="tabular-nums">
           {row.original.sold.toLocaleString()}
@@ -126,10 +128,10 @@ export default function ProductsPage() {
     },
     {
       accessorKey: "status",
-      header: ({ column }) => <SortableHeader column={column} title="Status" />,
+      header: ({ column }) => <SortableHeader column={column} title="상태" />,
       cell: ({ row }) => (
         <Badge variant="secondary" className={statusStyles[row.original.status]}>
-          {row.original.status}
+          {commerceLabel(row.original.status)}
         </Badge>
       ),
     },
@@ -144,18 +146,18 @@ export default function ProductsPage() {
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" className="size-8">
                   <IconDotsVertical className="size-4" />
-                  <span className="sr-only">Product actions</span>
+                  <span className="sr-only">상품 작업</span>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 <DropdownMenuItem asChild>
                   <Link href={`/products/${p.id}`}>
-                    <IconEye className="size-4" /> View
+                    <IconEye className="size-4" /> 보기
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <Link href={`/products/${p.id}/edit`}>
-                    <IconPencil className="size-4" /> Edit
+                    <IconPencil className="size-4" /> 수정
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
@@ -163,7 +165,7 @@ export default function ProductsPage() {
                   variant="destructive"
                   onSelect={() => setDeleteTarget(p)}
                 >
-                  <IconTrash className="size-4" /> Delete
+                  <IconTrash className="size-4" /> 삭제
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -176,26 +178,26 @@ export default function ProductsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Products"
-        description="Manage your product catalog."
+        title="상품"
+        description="상품 카탈로그를 관리하세요."
       >
         <Button variant="outline" asChild>
           <Link href="/storefront">
-            <IconLayoutGrid className="size-4" /> Storefront
+            <IconLayoutGrid className="size-4" /> 스토어
           </Link>
         </Button>
         <Button asChild>
           <Link href="/products/new">
-            <IconPlus className="size-4" /> Add product
+            <IconPlus className="size-4" /> 상품 추가
           </Link>
         </Button>
       </PageHeader>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <SummaryTile label="Total products" value={stats.total.toLocaleString()} />
-        <SummaryTile label="In stock" value={stats.inStock.toLocaleString()} />
-        <SummaryTile label="Low stock" value={stats.lowStock.toLocaleString()} />
-        <SummaryTile label="Units sold" value={stats.unitsSold.toLocaleString()} />
+        <SummaryTile label="전체 상품" value={stats.total.toLocaleString()} />
+        <SummaryTile label="재고 있음" value={stats.inStock.toLocaleString()} />
+        <SummaryTile label="재고 부족" value={stats.lowStock.toLocaleString()} />
+        <SummaryTile label="판매 수량" value={stats.unitsSold.toLocaleString()} />
       </div>
 
       <DataTable
@@ -213,7 +215,7 @@ export default function ProductsPage() {
         name={deleteTarget?.name ?? "product"}
         description={
           deleteTarget
-            ? `This will permanently remove ${deleteTarget.name} (${deleteTarget.id}) from your catalog. This action cannot be undone.`
+            ? `${deleteTarget.name} (${deleteTarget.id}) 상품이 카탈로그에서 영구 삭제됩니다. 이 작업은 되돌릴 수 없습니다.`
             : undefined
         }
         onConfirm={() => {

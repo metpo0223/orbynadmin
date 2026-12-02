@@ -8,6 +8,36 @@ import { customers, team } from "@/data";
 export type TicketPriority = "Low" | "Medium" | "High" | "Urgent";
 export type TicketStatus = "Open" | "Pending" | "Resolved" | "Closed";
 
+export const ticketPriorityLabels: Record<TicketPriority, string> = {
+  Low: "낮음",
+  Medium: "보통",
+  High: "높음",
+  Urgent: "긴급",
+};
+
+export const ticketStatusLabels: Record<TicketStatus, string> = {
+  Open: "접수",
+  Pending: "대기 중",
+  Resolved: "해결 완료",
+  Closed: "종료",
+};
+
+const ticketCategoryLabels = new Map([
+  ["Bug", "오류"],
+  ["Billing", "결제"],
+  ["How-to", "사용 방법"],
+  ["Feature Request", "기능 요청"],
+  ["Account", "계정"],
+  ["API", "API"],
+  ["Performance", "성능"],
+  ["Sales", "영업"],
+  ["General", "일반"],
+]);
+
+export function ticketCategoryLabel(category: string) {
+  return ticketCategoryLabels.get(category) ?? category;
+}
+
 export type TicketMessage = {
   id: string;
   author: string;
@@ -61,7 +91,7 @@ type Raw = {
 const raw: Raw[] = [
   {
     id: "TKT-2048",
-    subject: "Unable to export analytics to CSV",
+    subject: "분석 데이터를 CSV로 내보낼 수 없음",
     requester: customers[0],
     agent: agents.hannah,
     priority: "High",
@@ -73,29 +103,29 @@ const raw: Raw[] = [
     thread: [
       {
         from: "requester",
-        time: "Jul 16, 2026 · 9:12 AM",
-        body: "When I click “Export to CSV” on the Analytics page nothing downloads. The button spins for a second and then goes back to normal. I've tried Chrome and Safari with the same result.",
+        time: "2026년 7월 16일 · 오전 9:12",
+        body: "분석 페이지에서 ‘CSV로 내보내기’를 눌러도 파일이 다운로드되지 않습니다. 버튼이 잠깐 로딩 상태였다가 원래대로 돌아옵니다. Chrome과 Safari에서 모두 같은 증상입니다.",
       },
       {
         from: "agent",
-        time: "Jul 16, 2026 · 9:40 AM",
-        body: "Thanks for the detailed report — sorry for the trouble! Could you let me know roughly how many rows the report contains? We've seen the spinner stall on very large date ranges while the file is being prepared in the background.",
+        time: "2026년 7월 16일 · 오전 9:40",
+        body: "자세히 알려 주셔서 감사합니다. 보고서의 행 수가 대략 얼마인지 알려 주시겠어요? 조회 기간이 아주 길면 백그라운드에서 파일을 준비하는 동안 로딩 표시가 멈추는 경우가 있습니다.",
       },
       {
         from: "requester",
-        time: "Jul 16, 2026 · 10:05 AM",
-        body: "It's the last 90 days, so probably around 40k rows. Narrowing it to 7 days does download fine, so it looks size-related like you said.",
+        time: "2026년 7월 16일 · 오전 10:05",
+        body: "최근 90일 데이터로 약 4만 행 정도입니다. 7일로 줄이면 정상적으로 다운로드되니 말씀하신 대로 데이터 크기와 관련된 것 같습니다.",
       },
       {
         from: "agent",
-        time: "Jul 17, 2026 · 8:22 AM",
-        body: "That's really helpful — I've reproduced it above ~25k rows and passed it to engineering. As a workaround you can export in monthly chunks for now. I'll keep this ticket open and update you the moment the fix ships.",
+        time: "2026년 7월 17일 · 오전 8:22",
+        body: "확인 감사합니다. 약 2만 5천 행이 넘을 때 문제가 재현되어 개발팀에 전달했습니다. 수정 전까지는 월별로 나눠서 내보내 주세요. 문의를 열어 두고 수정 사항이 반영되는 대로 알려 드리겠습니다.",
       },
     ],
   },
   {
     id: "TKT-2049",
-    subject: "Charged twice for the Pro plan this month",
+    subject: "이번 달 Pro 요금이 두 번 청구됨",
     requester: customers[4],
     agent: agents.priya,
     priority: "Urgent",
@@ -107,19 +137,19 @@ const raw: Raw[] = [
     thread: [
       {
         from: "requester",
-        time: "Jul 17, 2026 · 7:48 AM",
-        body: "I was charged $49 twice on the same day for my Pro subscription. My bank statement shows both transactions. Can you please refund the duplicate?",
+        time: "2026년 7월 17일 · 오전 7:48",
+        body: "같은 날 Pro 구독 요금 $49가 두 번 결제되었습니다. 은행 거래 내역에도 두 건이 모두 표시됩니다. 중복 결제 건을 환불해 주실 수 있나요?",
       },
       {
         from: "agent",
-        time: "Jul 17, 2026 · 8:10 AM",
-        body: "I'm sorry about that — I can see the duplicate authorization on your account. I've flagged it for an immediate refund; the second $49 charge will drop off within 3–5 business days. I'll confirm here once it's processed.",
+        time: "2026년 7월 17일 · 오전 8:10",
+        body: "계정에서 중복 결제 승인을 확인해 즉시 환불을 요청했습니다. 두 번째 $49 결제는 영업일 기준 3~5일 내에 취소됩니다. 처리되면 이 문의로 알려 드리겠습니다.",
       },
     ],
   },
   {
     id: "TKT-2050",
-    subject: "How do I invite teammates to my workspace?",
+    subject: "워크스페이스에 팀원을 초대하는 방법",
     requester: customers[8],
     agent: agents.emma,
     priority: "Low",
@@ -131,29 +161,29 @@ const raw: Raw[] = [
     thread: [
       {
         from: "requester",
-        time: "Jul 15, 2026 · 2:31 PM",
-        body: "We just upgraded and I want to add my two colleagues. I can't find where to send invites — could you point me in the right direction?",
+        time: "2026년 7월 15일 · 오후 2:31",
+        body: "최근 요금제를 변경했고 동료 두 명을 추가하려고 합니다. 초대를 보낼 수 있는 메뉴가 어디에 있나요?",
       },
       {
         from: "agent",
-        time: "Jul 15, 2026 · 2:52 PM",
-        body: "Great to have you on the Pro plan! Head to Settings → Members → Invite, then enter their email addresses and pick a role. They'll get an email with a join link that's valid for 7 days.",
+        time: "2026년 7월 15일 · 오후 2:52",
+        body: "Pro 요금제를 이용해 주셔서 감사합니다. 설정에서 ‘팀원’의 ‘초대’를 선택하고 이메일 주소와 역할을 지정하세요. 팀원에게 7일 동안 유효한 가입 링크가 이메일로 발송됩니다.",
       },
       {
         from: "requester",
-        time: "Jul 17, 2026 · 9:05 AM",
-        body: "That did it — both are in now. Thank you for the quick help!",
+        time: "2026년 7월 17일 · 오전 9:05",
+        body: "안내해 주신 대로 하니 두 명 모두 가입했습니다. 빠른 도움 감사합니다!",
       },
       {
         from: "agent",
-        time: "Jul 17, 2026 · 9:11 AM",
-        body: "Wonderful! I'll mark this as resolved, but feel free to reopen it if anything else comes up. Have a great week.",
+        time: "2026년 7월 17일 · 오전 9:11",
+        body: "문의를 해결 완료로 표시하겠습니다. 추가로 문제가 생기면 언제든 문의를 다시 열어 주세요.",
       },
     ],
   },
   {
     id: "TKT-2051",
-    subject: "SSO login gets stuck in a redirect loop",
+    subject: "SSO 로그인 시 리디렉션이 반복됨",
     requester: customers[12],
     agent: agents.marcus,
     priority: "Urgent",
@@ -165,29 +195,29 @@ const raw: Raw[] = [
     thread: [
       {
         from: "requester",
-        time: "Jul 14, 2026 · 11:20 AM",
-        body: "Since this morning our whole team is unable to sign in via Okta SSO. The page keeps bouncing between your login screen and Okta until it errors out with “too many redirects”.",
+        time: "2026년 7월 14일 · 오전 11:20",
+        body: "오늘 아침부터 팀 전체가 Okta SSO로 로그인할 수 없습니다. 로그인 화면과 Okta 사이를 계속 오가다가 리디렉션 횟수가 너무 많다는 오류가 발생합니다.",
       },
       {
         from: "agent",
-        time: "Jul 14, 2026 · 11:44 AM",
-        body: "Thanks for flagging — a redirect loop usually means the ACS URL or clock skew on the IdP is off. Could you confirm the exact ACS URL configured in Okta so I can compare it against what we expect?",
+        time: "2026년 7월 14일 · 오전 11:44",
+        body: "리디렉션이 반복될 때는 ACS URL이나 ID 공급자의 시간 차이를 확인해야 합니다. Okta에 설정된 정확한 ACS URL을 보내 주시면 확인하겠습니다.",
       },
       {
         from: "requester",
-        time: "Jul 15, 2026 · 8:30 AM",
-        body: "Here's the ACS URL from our Okta app: https://app.orbynadmin.com/auth/saml/callback. Let me know if that looks right.",
+        time: "2026년 7월 15일 · 오전 8:30",
+        body: "Okta 앱에 설정된 ACS URL은 https://app.orbynadmin.com/auth/saml/callback 입니다. 올바른 주소인지 확인해 주세요.",
       },
       {
         from: "agent",
-        time: "Jul 16, 2026 · 10:02 AM",
-        body: "That URL is correct. I've pushed a config change on our side to relax the assertion time window — please try again and let me know. I'm keeping this pending on your confirmation.",
+        time: "2026년 7월 16일 · 오전 10:02",
+        body: "주소는 정확합니다. 서버 설정에서 인증 응답의 유효 시간 범위를 넓혔습니다. 다시 시도해 주시겠어요? 확인해 주실 때까지 문의는 대기 상태로 두겠습니다.",
       },
     ],
   },
   {
     id: "TKT-2052",
-    subject: "Feature request: dark mode for exported reports",
+    subject: "기능 요청: 내보낸 보고서의 다크 모드",
     requester: customers[16],
     agent: agents.hannah,
     priority: "Low",
@@ -199,19 +229,19 @@ const raw: Raw[] = [
     thread: [
       {
         from: "requester",
-        time: "Jul 13, 2026 · 4:10 PM",
-        body: "The in-app dark mode is fantastic, but the PDF reports we export are always light. Any chance of a dark theme for exports? We share these in dark-themed decks.",
+        time: "2026년 7월 13일 · 오후 4:10",
+        body: "앱의 다크 모드는 마음에 듭니다. 내보낸 PDF 보고서에도 다크 모드를 적용할 수 있을까요? 어두운 테마의 발표 자료에 보고서를 넣어서 공유하고 있습니다.",
       },
       {
         from: "agent",
-        time: "Jul 15, 2026 · 9:18 AM",
-        body: "Love this idea — thank you! I've added it to our product board and linked your account so you'll be notified if it's picked up. I'll leave the ticket open to track interest.",
+        time: "2026년 7월 15일 · 오전 9:18",
+        body: "제안 감사합니다. 제품 개선 목록에 추가하고, 채택될 경우 안내해 드릴 수 있도록 계정을 연결했습니다. 수요를 확인할 수 있도록 문의는 열어 두겠습니다.",
       },
     ],
   },
   {
     id: "TKT-2053",
-    subject: "Dashboard loads very slowly on mobile data",
+    subject: "모바일 데이터에서 대시보드 로딩이 느림",
     requester: customers[20],
     agent: agents.omar,
     priority: "Medium",
@@ -223,24 +253,24 @@ const raw: Raw[] = [
     thread: [
       {
         from: "requester",
-        time: "Jul 12, 2026 · 1:05 PM",
-        body: "On my phone over 4G the dashboard takes 15+ seconds to load. On desktop wifi it's instant. Is there anything that can be done to speed it up on mobile?",
+        time: "2026년 7월 12일 · 오후 1:05",
+        body: "휴대폰에서 4G로 접속하면 대시보드를 여는 데 15초 이상 걸립니다. 데스크톱에서 Wi-Fi로 접속하면 바로 열립니다. 모바일에서 로딩을 줄일 방법이 있을까요?",
       },
       {
         from: "agent",
-        time: "Jul 12, 2026 · 1:39 PM",
-        body: "Appreciate the report. The dashboard preloads a lot of chart data up front — we're rolling out lazy-loading for below-the-fold widgets. Could you tell me your device model so I can check it against our test matrix?",
+        time: "2026년 7월 12일 · 오후 1:39",
+        body: "제보 감사합니다. 현재 대시보드는 많은 차트 데이터를 처음에 불러옵니다. 화면 아래쪽 위젯은 보일 때 불러오도록 개선하고 있습니다. 테스트 대상 기기인지 확인할 수 있도록 기기 모델을 알려 주시겠어요?",
       },
       {
         from: "requester",
-        time: "Jul 16, 2026 · 8:50 AM",
-        body: "It's an iPhone 14 on iOS 18. Happy to test any beta build you have.",
+        time: "2026년 7월 16일 · 오전 8:50",
+        body: "iOS 18이 설치된 iPhone 14입니다. 베타 버전이 있으면 테스트해 보겠습니다.",
       },
     ],
   },
   {
     id: "TKT-2054",
-    subject: "Password reset email never arrives",
+    subject: "비밀번호 재설정 이메일이 오지 않음",
     requester: customers[24],
     agent: agents.emma,
     priority: "Medium",
@@ -252,24 +282,24 @@ const raw: Raw[] = [
     thread: [
       {
         from: "requester",
-        time: "Jul 15, 2026 · 6:22 PM",
-        body: "I've requested a password reset four times and nothing shows up, not even in spam. I'm locked out of my account.",
+        time: "2026년 7월 15일 · 오후 6:22",
+        body: "비밀번호 재설정을 네 번 요청했지만 스팸함에도 이메일이 없습니다. 계정에 로그인할 수 없습니다.",
       },
       {
         from: "agent",
-        time: "Jul 15, 2026 · 6:40 PM",
-        body: "Sorry about that! Your address was on a temporary suppression list from an earlier bounce. I've cleared it and sent a fresh reset link manually — it should arrive within a minute.",
+        time: "2026년 7월 15일 · 오후 6:40",
+        body: "이전 발송이 반송되면서 이메일 주소가 임시 발송 제외 목록에 들어갔습니다. 목록에서 해제하고 재설정 링크를 다시 보냈으니 1분 안에 도착할 예정입니다.",
       },
       {
         from: "requester",
-        time: "Jul 17, 2026 · 7:15 AM",
-        body: "Got it and I'm back in. Thanks for sorting it out so fast.",
+        time: "2026년 7월 17일 · 오전 7:15",
+        body: "이메일을 받고 다시 로그인했습니다. 빠르게 처리해 주셔서 감사합니다.",
       },
     ],
   },
   {
     id: "TKT-2055",
-    subject: "Invoice PDF shows the wrong tax rate",
+    subject: "청구서 PDF에 잘못된 세율이 표시됨",
     requester: customers[28],
     agent: agents.priya,
     priority: "High",
@@ -281,19 +311,19 @@ const raw: Raw[] = [
     thread: [
       {
         from: "requester",
-        time: "Jul 16, 2026 · 10:48 AM",
-        body: "Our latest invoice lists 8% VAT, but our region should be 20%. Our finance team can't process it until the rate is corrected. Can you reissue it?",
+        time: "2026년 7월 16일 · 오전 10:48",
+        body: "최신 청구서에 부가가치세가 8%로 표시되지만 저희 지역 세율은 20%입니다. 세율이 수정되어야 회계팀에서 처리할 수 있습니다. 청구서를 다시 발행해 주시겠어요?",
       },
       {
         from: "agent",
-        time: "Jul 16, 2026 · 11:20 AM",
-        body: "Thanks for catching this. It looks like the tax region on your billing profile wasn't updated after your address change. I'm correcting it now and will reissue a fresh invoice with the right VAT for you today.",
+        time: "2026년 7월 16일 · 오전 11:20",
+        body: "주소 변경 후 결제 프로필의 세금 적용 지역이 갱신되지 않은 것으로 보입니다. 지금 수정 중이며 오늘 중으로 올바른 세율을 적용한 청구서를 다시 발행하겠습니다.",
       },
     ],
   },
   {
     id: "TKT-2056",
-    subject: "Getting 429 rate-limit errors on the API",
+    subject: "API 호출 시 429 요청 한도 초과 오류",
     requester: customers[32],
     agent: agents.marcus,
     priority: "High",
@@ -305,24 +335,24 @@ const raw: Raw[] = [
     thread: [
       {
         from: "requester",
-        time: "Jul 13, 2026 · 9:02 AM",
-        body: "Our sync job started hitting HTTP 429 responses this week even though our volume hasn't changed. Did the rate limits change recently?",
+        time: "2026년 7월 13일 · 오전 9:02",
+        body: "동기화 작업의 요청량은 그대로인데 이번 주부터 HTTP 429 응답이 발생합니다. 최근에 요청 한도가 변경되었나요?",
       },
       {
         from: "agent",
-        time: "Jul 13, 2026 · 9:35 AM",
-        body: "We did tighten burst limits to protect the platform. Your integration is bursting ~200 requests in under a second on each run. Adding exponential backoff (or spacing calls to ~50/sec) should resolve it — I can share a sample retry snippet.",
+        time: "2026년 7월 13일 · 오전 9:35",
+        body: "서비스 보호를 위해 단시간 요청 한도를 낮췄습니다. 현재 연동 작업은 실행할 때마다 1초 안에 약 200건을 요청합니다. 재시도 간격을 점차 늘리거나 호출을 초당 약 50건으로 분산해 주세요. 재시도 예제 코드도 보내 드릴 수 있습니다.",
       },
       {
         from: "requester",
-        time: "Jul 15, 2026 · 2:14 PM",
-        body: "A snippet would be great, thanks. We use Node on our side.",
+        time: "2026년 7월 15일 · 오후 2:14",
+        body: "예제 코드를 보내 주시면 감사하겠습니다. 저희는 Node를 사용합니다.",
       },
     ],
   },
   {
     id: "TKT-2057",
-    subject: "Need a quote to upgrade to Enterprise",
+    subject: "Enterprise 요금제 변경 견적 요청",
     requester: customers[36],
     agent: agents.hannah,
     priority: "Medium",
@@ -334,23 +364,23 @@ const raw: Raw[] = [
     thread: [
       {
         from: "requester",
-        time: "Jul 10, 2026 · 3:28 PM",
-        body: "We're on Pro with 18 seats and are considering Enterprise for SSO and audit logs. Could you send over pricing for around 40 seats?",
+        time: "2026년 7월 10일 · 오후 3:28",
+        body: "현재 Pro 요금제로 18명이 사용 중입니다. SSO와 감사 로그 때문에 Enterprise로 전환을 검토하고 있습니다. 약 40명 기준의 견적을 보내 주실 수 있나요?",
       },
       {
         from: "agent",
-        time: "Jul 10, 2026 · 4:02 PM",
-        body: "Absolutely — I've put together a 40-seat Enterprise quote including SSO, audit logs and priority support and emailed it over. Happy to jump on a call to walk through it whenever suits you.",
+        time: "2026년 7월 10일 · 오후 4:02",
+        body: "SSO와 감사 로그, 우선 지원이 포함된 Enterprise 40인 견적을 이메일로 보냈습니다. 원하시는 시간에 통화로 설명해 드릴 수 있습니다.",
       },
       {
         from: "requester",
-        time: "Jul 14, 2026 · 11:00 AM",
-        body: "Got the quote and forwarded it to procurement. We'll come back through our account manager to finalize. Thanks!",
+        time: "2026년 7월 14일 · 오전 11:00",
+        body: "견적을 받아 구매팀에 전달했습니다. 계약 확정은 담당 매니저에게 연락해 진행하겠습니다. 감사합니다!",
       },
       {
         from: "agent",
-        time: "Jul 14, 2026 · 11:15 AM",
-        body: "Perfect, sounds good. I'll close this ticket for now — reach out anytime and we'll pick it right back up.",
+        time: "2026년 7월 14일 · 오전 11:15",
+        body: "확인 감사합니다. 이 문의는 우선 종료하겠습니다. 추가로 필요한 사항이 있으면 언제든 연락해 주세요.",
       },
     ],
   },

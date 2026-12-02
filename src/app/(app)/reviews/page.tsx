@@ -1,5 +1,7 @@
 "use client";
 
+import { commerceLabel } from "@/app/(app)/orders/commerce-labels";
+
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import {
@@ -64,98 +66,98 @@ const reviewSeeds: Omit<Review, "id" | "author" | "avatar">[] = [
   {
     product: "Aurora Headphones",
     rating: 5,
-    title: "Best travel companion I've owned",
-    body: "The noise cancellation is genuinely impressive — I wore these on a six-hour flight and barely touched the volume. Battery easily lasts me the whole week between charges.",
+    title: "여행할 때 꼭 챙겨요",
+    body: "소음 차단이 정말 좋아요. 6시간 비행하는 동안 볼륨을 거의 조절하지 않았어요. 한 번 충전하면 일주일은 거뜬해요.",
     date: "2026-07-14",
     status: "Published",
     reply:
-      "So glad they made your flight better! Thanks for the kind words — safe travels.",
+      "비행 중 편하게 사용하셨다니 기쁩니다. 리뷰를 남겨 주셔서 감사하고, 다음 여행도 즐겁게 다녀오세요!",
   },
   {
     product: "Nimbus Keyboard",
     rating: 4,
-    title: "Fantastic typing feel",
-    body: "The switches are satisfyingly tactile and it looks great on my desk. Docked a star only because the software for remapping keys is a little clunky on macOS.",
+    title: "타건감이 훌륭해요",
+    body: "스위치를 누르는 느낌이 좋고 책상 위에도 잘 어울려요. macOS에서 키를 재설정하는 프로그램이 조금 불편해서 별 하나를 뺐어요.",
     date: "2026-07-13",
     status: "Published",
   },
   {
     product: "Pulse Watch",
     rating: 5,
-    title: "Sleep tracking is spot on",
-    body: "Surprisingly accurate sleep and heart-rate data, and the battery comfortably gets me through three full days. The band is comfy enough that I forget I'm wearing it.",
+    title: "수면 기록이 정확해요",
+    body: "수면과 심박수 기록이 놀랄 만큼 정확하고 배터리는 3일은 충분히 가요. 밴드가 편해서 차고 있는 걸 잊을 정도예요.",
     date: "2026-07-12",
     status: "Published",
   },
   {
     product: "Vega Monitor",
     rating: 2,
-    title: "Needed calibration out of the box",
-    body: "Color accuracy was noticeably off and I spent an evening dialing it in. Once calibrated it's sharp, but I expected better at this price point.",
+    title: "처음 사용할 때 보정이 필요했어요",
+    body: "색이 눈에 띄게 달라서 저녁 내내 보정했어요. 보정 후에는 선명하지만 이 가격이라면 처음부터 더 정확했으면 좋겠어요.",
     date: "2026-07-11",
     status: "Pending",
   },
   {
     product: "Orbit Mouse",
     rating: 5,
-    title: "My wrist finally stopped aching",
-    body: "Perfect ergonomics for long editing sessions and the scroll wheel is buttery smooth. Setup was instant on both my laptops.",
+    title: "손목 통증이 사라졌어요",
+    body: "오래 편집해도 손이 편하고 스크롤 휠도 아주 부드러워요. 노트북 두 대 모두 바로 연결됐어요.",
     date: "2026-07-10",
     status: "Published",
   },
   {
     product: "Lumina Lamp",
     rating: 3,
-    title: "Lovely light, twitchy controls",
-    body: "The warm light and smooth dimmer are great, but the touch base is a bit too sensitive — it switches on if you so much as brush past it.",
+    title: "조명은 좋지만 조작이 예민해요",
+    body: "따뜻한 빛과 부드러운 밝기 조절은 좋아요. 다만 터치 버튼이 민감해서 살짝 스치기만 해도 불이 켜져요.",
     date: "2026-07-09",
     status: "Published",
   },
   {
     product: "Echo Speaker",
     rating: 4,
-    title: "Big sound for its size",
-    body: "Room-filling audio and pairing was instant. Bass could be a touch tighter, but for the price I'm very happy with it.",
+    title: "크기에 비해 소리가 풍부해요",
+    body: "방을 채울 만큼 소리가 크고 페어링도 빨랐어요. 저음이 조금 더 깔끔했으면 좋겠지만 가격을 생각하면 만족스러워요.",
     date: "2026-07-08",
     status: "Published",
   },
   {
     product: "Zephyr Drone",
     rating: 1,
-    title: "Connection kept dropping",
-    body: "Lost the signal twice in the first week and the return-to-home failed once over water. Support was slow to reply. Can't recommend it in its current state.",
+    title: "연결이 계속 끊겼어요",
+    body: "첫 주에 신호가 두 번 끊겼고 물 위에서 자동 복귀가 한 번 실패했어요. 고객 지원 답변도 늦어서 지금 상태로는 추천하기 어려워요.",
     date: "2026-07-07",
     status: "Flagged",
   },
   {
     product: "Cobalt Charger",
     rating: 5,
-    title: "Charges everything at once",
-    body: "Powers my phone and laptop simultaneously without breaking a sweat, and it's compact enough to live in my bag permanently. Exactly what I wanted.",
+    title: "모든 기기를 한 번에 충전할 수 있어요",
+    body: "휴대전화와 노트북을 동시에 충전할 수 있고 크기가 작아서 늘 가방에 넣어 다녀요. 딱 원하던 제품이에요.",
     date: "2026-07-06",
     status: "Published",
   },
   {
     product: "Terra Backpack",
     rating: 4,
-    title: "Thoughtfully designed",
-    body: "Well built with smart compartments and a properly padded laptop sleeve. My only wish is that the water-bottle pocket was a touch deeper.",
+    title: "세심하게 설계된 제품이에요",
+    body: "수납 구성이 좋고 노트북 칸의 완충재도 충분해요. 물병 주머니가 조금 더 깊었다면 좋겠어요.",
     date: "2026-07-05",
     status: "Pending",
   },
   {
     product: "Aurora Headphones",
     rating: 4,
-    title: "Warm, detailed sound",
-    body: "A great daily driver — audio is warm and detailed. The ear cushions get a little warm after a couple of hours, but nothing dealbreaking.",
+    title: "따뜻하고 섬세한 소리예요",
+    body: "매일 쓰기 좋아요. 소리가 따뜻하고 디테일도 잘 들려요. 두 시간쯤 지나면 이어패드가 조금 더워지지만 크게 불편하진 않아요.",
     date: "2026-07-04",
     status: "Published",
   },
   {
     product: "Pulse Watch",
     rating: 3,
-    title: "Good, improving with updates",
-    body: "Strong fitness features, though notifications are occasionally delayed. Firmware updates have steadily made it better, so I'm optimistic.",
+    title: "업데이트 후 더 좋아졌어요",
+    body: "운동 기능이 좋지만 알림이 가끔 늦어요. 펌웨어 업데이트 때마다 개선되고 있어서 앞으로가 기대돼요.",
     date: "2026-07-03",
     status: "Published",
   },
@@ -182,7 +184,7 @@ type TabValue = (typeof TABS)[number];
 
 function Stars({ rating, className }: { rating: number; className?: string }) {
   return (
-    <span className="inline-flex items-center gap-0.5" aria-label={`${rating} out of 5`}>
+    <span className="inline-flex items-center gap-0.5" aria-label={`5점 만점에 ${rating}점`}>
       {[1, 2, 3, 4, 5].map((i) =>
         i <= rating ? (
           <IconStarFilled
@@ -201,7 +203,7 @@ function Stars({ rating, className }: { rating: number; className?: string }) {
 }
 
 function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-US", {
+  return new Date(iso).toLocaleDateString("ko-KR", {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -247,14 +249,14 @@ export default function ReviewsPage() {
     setRows((prev) =>
       prev.map((r) => (r.id === id ? { ...r, status: "Published" } : r))
     );
-    toast.success("Review published", { description: "It's now visible on the storefront." });
+    toast.success("리뷰를 공개했습니다", { description: "이제 스토어에서 볼 수 있습니다." });
   }
 
   function flag(id: string) {
     setRows((prev) =>
       prev.map((r) => (r.id === id ? { ...r, status: "Flagged" } : r))
     );
-    toast("Review flagged", { description: "Hidden pending moderation." });
+    toast("리뷰에 검토 표시를 추가했습니다", { description: "검토가 끝날 때까지 숨김 처리됩니다." });
   }
 
   function openReply(review: Review) {
@@ -268,21 +270,21 @@ export default function ReviewsPage() {
     setRows((prev) => prev.map((r) => (r.id === id ? { ...r, reply: text } : r)));
     setReplyingId(null);
     setReplyText("");
-    toast.success("Reply posted", { description: "Your response is now public." });
+    toast.success("답변을 등록했습니다", { description: "고객에게 답변이 공개되었습니다." });
   }
 
   const tiles = [
-    { label: "Total", value: summary.total },
-    { label: "Published", value: summary.published },
-    { label: "Pending", value: summary.pending },
-    { label: "Flagged", value: summary.flagged },
+    { label: "합계", value: summary.total },
+    { label: "공개", value: summary.published },
+    { label: "대기 중", value: summary.pending },
+    { label: "검토 필요", value: summary.flagged },
   ];
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Reviews"
-        description="Moderate customer feedback and respond to shoppers."
+        title="리뷰"
+        description="고객 리뷰를 검토하고 답변을 남기세요."
       />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -304,8 +306,8 @@ export default function ReviewsPage() {
         {/* Rating summary */}
         <Card className="lg:col-span-1 lg:self-start">
           <CardHeader>
-            <CardTitle className="text-base">Rating summary</CardTitle>
-            <CardDescription>Across all products</CardDescription>
+            <CardTitle className="text-base">평점 요약</CardTitle>
+            <CardDescription>전체 상품 기준</CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             <div className="flex flex-col items-center gap-1.5 text-center">
@@ -314,7 +316,7 @@ export default function ReviewsPage() {
               </span>
               <Stars rating={Math.round(summary.avg)} className="size-5" />
               <p className="text-sm text-muted-foreground">
-                Based on {summary.total} review{summary.total === 1 ? "" : "s"}
+                리뷰 {summary.total}개 기준
               </p>
             </div>
             <div className="space-y-2.5">
@@ -346,7 +348,7 @@ export default function ReviewsPage() {
                 <TabsList>
                   {TABS.map((t) => (
                     <TabsTrigger key={t} value={t}>
-                      {t}
+                      {commerceLabel(t)}
                     </TabsTrigger>
                   ))}
                 </TabsList>
@@ -356,7 +358,7 @@ export default function ReviewsPage() {
                 <Input
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search reviews…"
+                  placeholder="리뷰 검색…"
                   className="pl-9"
                 />
               </div>
@@ -374,13 +376,13 @@ export default function ReviewsPage() {
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                       <span className="font-medium">{r.author}</span>
                       <span className="text-xs text-muted-foreground">
-                        on {r.product}
+                        상품: {r.product}
                       </span>
                       <Badge
                         variant="secondary"
                         className={cn("ml-auto", statusStyles[r.status])}
                       >
-                        {r.status}
+                        {commerceLabel(r.status)}
                       </Badge>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
@@ -395,7 +397,7 @@ export default function ReviewsPage() {
                     {r.reply && replyingId !== r.id && (
                       <div className="mt-3 rounded-lg border bg-muted/40 p-3">
                         <p className="mb-1 flex items-center gap-1.5 text-xs font-medium">
-                          <IconMessage2 className="size-3.5" /> Store response
+                          <IconMessage2 className="size-3.5" /> 판매자 답변
                         </p>
                         <p className="text-sm text-muted-foreground">{r.reply}</p>
                       </div>
@@ -406,12 +408,12 @@ export default function ReviewsPage() {
                         <Textarea
                           value={replyText}
                           onChange={(e) => setReplyText(e.target.value)}
-                          placeholder={`Reply to ${r.author}…`}
+                          placeholder={`${r.author}님에게 답변을 작성하세요.`}
                           rows={3}
                         />
                         <div className="flex items-center gap-2">
                           <Button size="sm" onClick={() => sendReply(r.id)}>
-                            <IconSend className="size-4" /> Post reply
+                            <IconSend className="size-4" /> 답변 등록
                           </Button>
                           <Button
                             size="sm"
@@ -421,7 +423,7 @@ export default function ReviewsPage() {
                               setReplyText("");
                             }}
                           >
-                            Cancel
+                            취소
                           </Button>
                         </div>
                       </div>
@@ -434,7 +436,7 @@ export default function ReviewsPage() {
                           variant="outline"
                           onClick={() => approve(r.id)}
                         >
-                          <IconCircleCheck className="size-4" /> Approve
+                          <IconCircleCheck className="size-4" /> 승인
                         </Button>
                       )}
                       <Button
@@ -443,13 +445,13 @@ export default function ReviewsPage() {
                         onClick={() => openReply(r)}
                       >
                         <IconMessageReply className="size-4" />
-                        {r.reply ? "Edit reply" : "Reply"}
+                        {r.reply ? "답변 수정" : "답변"}
                       </Button>
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                           <Button variant="ghost" size="icon" className="size-8">
                             <IconDotsVertical className="size-4" />
-                            <span className="sr-only">More actions</span>
+                            <span className="sr-only">추가 작업</span>
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
@@ -457,20 +459,20 @@ export default function ReviewsPage() {
                             disabled={r.status === "Published"}
                             onSelect={() => approve(r.id)}
                           >
-                            <IconCircleCheck className="size-4" /> Approve
+                            <IconCircleCheck className="size-4" /> 승인
                           </DropdownMenuItem>
                           <DropdownMenuItem
                             disabled={r.status === "Flagged"}
                             onSelect={() => flag(r.id)}
                           >
-                            <IconFlag className="size-4" /> Flag
+                            <IconFlag className="size-4" /> 검토 표시
                           </DropdownMenuItem>
                           <DropdownMenuSeparator />
                           <DropdownMenuItem
                             variant="destructive"
                             onSelect={() => setDeleteId(r.id)}
                           >
-                            <IconTrash className="size-4" /> Delete
+                            <IconTrash className="size-4" /> 삭제
                           </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
@@ -483,7 +485,7 @@ export default function ReviewsPage() {
             {filtered.length === 0 && (
               <div className="py-14 text-center text-muted-foreground">
                 <IconMessage2 className="mx-auto mb-2 size-6 opacity-50" />
-                No reviews match your filters.
+                조건에 맞는 리뷰가 없습니다.
               </div>
             )}
           </CardContent>
@@ -493,7 +495,7 @@ export default function ReviewsPage() {
       <DeleteDialog
         open={!!deleteId}
         onOpenChange={() => setDeleteId(null)}
-        name={deleting ? `${deleting.author}'s review` : "review"}
+        name={deleting ? `${deleting.author}님의 리뷰` : "리뷰"}
         onConfirm={() => setRows((prev) => prev.filter((r) => r.id !== deleteId))}
       />
     </div>

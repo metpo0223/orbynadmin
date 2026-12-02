@@ -1,3 +1,5 @@
+import { commerceLabel } from "@/app/(app)/orders/commerce-labels";
+
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { IconArrowLeft, IconFileInvoice } from "@tabler/icons-react";
@@ -36,7 +38,7 @@ const usd = (n: number) =>
   });
 
 const longDate = (iso: string) =>
-  new Date(iso).toLocaleDateString("en-US", {
+  new Date(iso).toLocaleDateString("ko-KR", {
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -57,7 +59,7 @@ export default async function InvoiceDetailPage({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <Button variant="outline" size="icon" asChild>
-            <Link href="/invoices" aria-label="Back to invoices">
+            <Link href="/invoices" aria-label="청구서 목록으로">
               <IconArrowLeft className="size-4" />
             </Link>
           </Button>
@@ -70,11 +72,11 @@ export default async function InvoiceDetailPage({
                 variant="secondary"
                 className={statusStyles[invoice.status]}
               >
-                {invoice.status}
+                {commerceLabel(invoice.status)}
               </Badge>
             </div>
             <p className="text-sm text-muted-foreground">
-              Issued {longDate(invoice.issued)} · Due {longDate(invoice.due)}
+              발행 완료 {longDate(invoice.issued)} · 납부 기한 {longDate(invoice.due)}
             </p>
           </div>
         </div>
@@ -109,27 +111,27 @@ export default async function InvoiceDetailPage({
 
             <div className="sm:text-right">
               <p className="text-3xl font-semibold uppercase tracking-tight">
-                Invoice
+                청구서
               </p>
               <p className="mt-1 font-medium tabular-nums text-muted-foreground">
                 {invoice.number}
               </p>
               <div className="mt-4 space-y-1 text-sm">
                 <div className="flex justify-between gap-8 sm:justify-end">
-                  <span className="text-muted-foreground">Issue date</span>
+                  <span className="text-muted-foreground">발행일</span>
                   <span className="font-medium tabular-nums">
                     {longDate(invoice.issued)}
                   </span>
                 </div>
                 <div className="flex justify-between gap-8 sm:justify-end">
-                  <span className="text-muted-foreground">Due date</span>
+                  <span className="text-muted-foreground">납부 기한</span>
                   <span className="font-medium tabular-nums">
                     {longDate(invoice.due)}
                   </span>
                 </div>
                 <div className="flex justify-between gap-8 sm:justify-end">
-                  <span className="text-muted-foreground">Status</span>
-                  <span className="font-medium">{invoice.status}</span>
+                  <span className="text-muted-foreground">상태</span>
+                  <span className="font-medium">{commerceLabel(invoice.status)}</span>
                 </div>
               </div>
             </div>
@@ -141,7 +143,7 @@ export default async function InvoiceDetailPage({
           <div className="grid gap-6 sm:grid-cols-2">
             <div>
               <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                Bill to
+                청구 대상
               </p>
               <p className="mt-2 font-semibold">{invoice.client}</p>
               <p className="text-sm text-muted-foreground">{invoice.company}</p>
@@ -151,11 +153,11 @@ export default async function InvoiceDetailPage({
             </div>
             <div className="sm:text-right">
               <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                From
+                발신
               </p>
               <p className="mt-2 font-semibold">{company.name}</p>
               <p className="text-sm text-muted-foreground">
-                Tax ID {company.taxId}
+                납세자 번호 {company.taxId}
               </p>
               <p className="text-sm text-muted-foreground">{company.email}</p>
             </div>
@@ -166,10 +168,10 @@ export default async function InvoiceDetailPage({
             <Table>
               <TableHeader>
                 <TableRow className="hover:bg-transparent">
-                  <TableHead className="h-9">Description</TableHead>
-                  <TableHead className="h-9 text-right">Qty</TableHead>
-                  <TableHead className="h-9 text-right">Unit price</TableHead>
-                  <TableHead className="h-9 text-right">Amount</TableHead>
+                  <TableHead className="h-9">설명</TableHead>
+                  <TableHead className="h-9 text-right">수량</TableHead>
+                  <TableHead className="h-9 text-right">단가</TableHead>
+                  <TableHead className="h-9 text-right">금액</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -197,20 +199,20 @@ export default async function InvoiceDetailPage({
           <div className="flex justify-end">
             <div className="w-full max-w-xs space-y-2 text-sm">
               <div className="flex justify-between">
-                <span className="text-muted-foreground">Subtotal</span>
+                <span className="text-muted-foreground">소계</span>
                 <span className="font-medium tabular-nums">
                   {usd(invoice.subtotal)}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-muted-foreground">Tax (8%)</span>
+                <span className="text-muted-foreground">세금(8%)</span>
                 <span className="font-medium tabular-nums">
                   {usd(invoice.tax)}
                 </span>
               </div>
               <Separator />
               <div className="flex items-center justify-between">
-                <span className="font-semibold">Total due</span>
+                <span className="font-semibold">납부할 금액</span>
                 <span className="text-xl font-semibold tracking-tight tabular-nums">
                   {usd(invoice.amount)}
                 </span>
@@ -222,15 +224,12 @@ export default async function InvoiceDetailPage({
 
           {/* Footer notes */}
           <div className="space-y-1 text-sm text-muted-foreground">
-            <p className="font-medium text-foreground">Payment terms</p>
+            <p className="font-medium text-foreground">결제 조건</p>
             <p>
-              Payment is due within 30 days of the issue date. Please reference
-              invoice {invoice.number} with your payment. Late payments may be
-              subject to a 1.5% monthly service charge.
+              발행일로부터 30일 이내에 납부해 주세요. 납부 시 청구서 번호 {invoice.number}를 기재해 주세요. 기한이 지나면 월 1.5%의 연체료가 부과될 수 있습니다.
             </p>
             <p className="pt-2">
-              Thank you for your business — we appreciate working with{" "}
-              {invoice.company}.
+              {invoice.company} 고객님, 이용해 주셔서 감사합니다.
             </p>
           </div>
         </CardContent>

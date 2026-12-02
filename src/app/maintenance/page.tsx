@@ -17,16 +17,16 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 
 export const metadata: Metadata = {
-  title: "We'll be right back",
+  title: "곧 돌아오겠습니다",
   description:
-    "OrbynAdmin is undergoing scheduled maintenance and will be back shortly.",
+    "OrbynAdmin의 정기 점검이 진행 중입니다. 잠시 후 다시 이용하실 수 있습니다.",
 };
 
 const social = [
   { icon: IconBrandGithub, label: "GitHub", href: "#" },
   { icon: IconBrandX, label: "X", href: "#" },
   { icon: IconBrandDiscord, label: "Discord", href: "#" },
-  { icon: IconMail, label: "Email", href: "#" },
+  { icon: IconMail, label: "이메일", href: "#" },
 ];
 
 export default function MaintenancePage() {
@@ -57,7 +57,7 @@ export default function MaintenancePage() {
           className="gap-1.5 bg-amber-500/10 text-amber-600 dark:text-amber-400"
         >
           <IconPointFilled className="size-3 animate-pulse" />
-          Maintenance in progress
+          서비스 점검 중
         </Badge>
       </header>
 
@@ -73,15 +73,14 @@ export default function MaintenancePage() {
             className="mt-8 gap-1.5 bg-sky-500/10 text-sky-600 dark:text-sky-400"
           >
             <IconClock className="size-3.5" />
-            Estimated downtime — about 45 minutes
+            예상 점검 시간 약 45분
           </Badge>
 
           <h1 className="mt-6 text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
-            We&apos;ll be right back
+            곧 돌아오겠습니다
           </h1>
           <p className="mx-auto mt-4 max-w-md text-balance text-lg text-muted-foreground">
-            OrbynAdmin is getting a quick tune-up. We&apos;re rolling out improvements
-            and will be back online shortly. Thanks for your patience.
+            OrbynAdmin을 개선하기 위해 잠시 서비스를 점검하고 있습니다. 기다려 주셔서 감사합니다.
           </p>
 
           {/* Subscribe */}
@@ -89,16 +88,16 @@ export default function MaintenancePage() {
             <Input
               type="email"
               placeholder="you@company.com"
-              aria-label="Email address"
+              aria-label="이메일 주소"
               defaultValue=""
               className="h-11 flex-1"
             />
             <Button type="submit" size="lg" className="h-11 gap-2 px-5 text-sm">
-              Notify me <IconArrowRight className="size-4" />
+              알림 받기 <IconArrowRight className="size-4" />
             </Button>
           </form>
           <p className="mt-3 text-xs text-muted-foreground">
-            We&apos;ll email you the moment we&apos;re back. No spam, ever.
+            서비스가 재개되면 이메일로 한 번만 알려드립니다.
           </p>
 
           {/* Status + social */}
@@ -111,7 +110,7 @@ export default function MaintenancePage() {
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60" />
                 <span className="relative inline-flex size-2.5 rounded-full bg-emerald-500" />
               </span>
-              All systems on status page
+              전체 시스템 상태 보기
               <IconArrowRight className="size-3.5 text-muted-foreground" />
             </Link>
 
@@ -133,7 +132,7 @@ export default function MaintenancePage() {
 
       {/* Footer */}
       <footer className="px-6 py-6 text-center text-sm text-muted-foreground">
-        © {new Date().getFullYear()} OrbynAdmin. All rights reserved.
+        © {new Date().getFullYear()} OrbynAdmin. 모든 권리 보유.
       </footer>
     </div>
   );

@@ -86,7 +86,7 @@ export function NavUser() {
                   variant="secondary"
                   className="bg-emerald-500/10 text-[10px] text-emerald-600 dark:text-emerald-400"
                 >
-                  Free
+                  무료
                 </Badge>
               </div>
             </DropdownMenuLabel>
@@ -94,22 +94,22 @@ export function NavUser() {
             <DropdownMenuGroup>
               <DropdownMenuItem asChild>
                 <Link href="/profile">
-                  <IconUserCircle className="size-4" /> Account
+                  <IconUserCircle className="size-4" /> 계정
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
                 <Link href="/settings">
-                  <IconCreditCard className="size-4" /> Billing
+                  <IconCreditCard className="size-4" /> 결제 및 청구
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
                 <Link href="/notifications">
-                  <IconBell className="size-4" /> Notifications
+                  <IconBell className="size-4" /> 알림
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
                 <Link href="/settings">
-                  <IconSettings className="size-4" /> Settings
+                  <IconSettings className="size-4" /> 설정
                 </Link>
               </DropdownMenuItem>
             </DropdownMenuGroup>
@@ -124,20 +124,20 @@ export function NavUser() {
               ) : (
                 <IconMoon className="size-4" />
               )}
-              Toggle theme
+              테마 전환
             </DropdownMenuItem>
             <DropdownMenuItem asChild>
               <a href="https://github.com" target="_blank" rel="noreferrer">
-                <IconBrandGithub className="size-4" /> Star on GitHub
+                <IconBrandGithub className="size-4" /> GitHub에서 별표 추가
               </a>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem
-              onClick={() => toast.success("Signed out", { description: "See you soon!" })}
+              onClick={() => toast.success("로그아웃했습니다.", { description: "다음에 또 만나요!" })}
               asChild
             >
               <Link href="/login">
-                <IconLogout className="size-4" /> Log out
+                <IconLogout className="size-4" /> 로그아웃
               </Link>
             </DropdownMenuItem>
           </DropdownMenuContent>

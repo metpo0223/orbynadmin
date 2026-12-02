@@ -1,3 +1,5 @@
+import { commerceLabel } from "@/app/(app)/orders/commerce-labels";
+
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -51,7 +53,7 @@ import {
 } from "@/data";
 import { CustomerActions } from "./customer-actions";
 
-export const metadata = { title: "Customer" };
+export const metadata = { title: "고객" };
 
 const statusStyles: Record<Customer["status"], string> = {
   Active: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
@@ -77,7 +79,7 @@ function currency(n: number) {
 }
 
 function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-US", {
+  return new Date(iso).toLocaleDateString("ko-KR", {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -104,7 +106,7 @@ export default async function CustomerDetailPage({
   const avgOrder = Math.round(totalSpent / orderCount);
   const lifetimeValue = Math.round(totalSpent * 1.35 + 480);
   const first = customer.name.split(" ")[0];
-  const role = ["Billing Owner", "Account Admin", "Procurement Lead", "Founder"][
+  const role = ["청구 담당자", "계정 관리자", "구매 책임자", "창업자"][
     num % 4
   ];
   const phone = `+1 (415) 555-0${(100 + (num % 800)).toString()}`;
@@ -127,13 +129,13 @@ export default async function CustomerDetailPage({
   const notes = [
     {
       author: "Alex Morgan",
-      time: "3 days ago",
-      body: `Renewal call went well — ${first} is happy with the onboarding and is evaluating additional seats for Q3.`,
+      time: "3일 전",
+      body: `계약 갱신 상담을 마쳤습니다. ${first} 고객은 초기 설정 지원에 만족했으며 3분기 이용 인원 확대를 검토하고 있습니다.`,
     },
     {
       author: "Priya Nair",
-      time: "2 weeks ago",
-      body: "Flagged a billing address update. Verified with finance and updated the account record.",
+      time: "2주 전",
+      body: "재무팀과 새 청구 주소를 확인한 뒤 계정 정보를 수정했습니다.",
     },
   ];
 
@@ -145,27 +147,27 @@ export default async function CustomerDetailPage({
 
   const tiles = [
     {
-      label: "Total spent",
+      label: "총 구매액",
       value: currency(totalSpent),
-      hint: "Lifetime to date",
+      hint: "현재까지 누적",
       icon: IconWallet,
     },
     {
-      label: "Orders",
+      label: "주문",
       value: orderCount.toLocaleString("en-US"),
-      hint: "All time",
+      hint: "전체 기간",
       icon: IconShoppingBag,
     },
     {
-      label: "Avg. order",
+      label: "평균 주문액",
       value: currency(avgOrder),
-      hint: "Per transaction",
+      hint: "거래당",
       icon: IconCreditCard,
     },
     {
-      label: "Lifetime value",
+      label: "누적 구매액",
       value: currency(lifetimeValue),
-      hint: "Projected",
+      hint: "예상",
       icon: IconReceipt,
     },
   ];
@@ -178,7 +180,7 @@ export default async function CustomerDetailPage({
           <Button variant="ghost" size="icon" className="size-9 shrink-0" asChild>
             <Link href="/customers">
               <IconArrowLeft className="size-4" />
-              <span className="sr-only">Back to customers</span>
+              <span className="sr-only">고객 목록으로</span>
             </Link>
           </Button>
           <div className="space-y-1.5">
@@ -187,14 +189,14 @@ export default async function CustomerDetailPage({
                 {customer.name}
               </h1>
               <Badge variant="secondary" className={statusStyles[customer.status]}>
-                {customer.status}
+                {commerceLabel(customer.status)}
               </Badge>
               <Badge variant="secondary" className={planStyles[customer.plan]}>
-                {customer.plan}
+                {commerceLabel(customer.plan)}
               </Badge>
             </div>
             <p className="text-sm text-muted-foreground">
-              {customer.company} · Customer since {formatDate(customer.joined)}
+              {customer.company} · 가입일 {formatDate(customer.joined)}
             </p>
           </div>
         </div>
@@ -236,26 +238,26 @@ export default async function CustomerDetailPage({
               <Separator />
 
               <dl className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
-                <MetaRow icon={IconMail} label="Email" value={customer.email} />
-                <MetaRow icon={IconPhone} label="Phone" value={phone} />
+                <MetaRow icon={IconMail} label="이메일" value={customer.email} />
+                <MetaRow icon={IconPhone} label="전화번호" value={phone} />
                 <MetaRow
                   icon={IconBuilding}
-                  label="Company"
+                  label="회사"
                   value={customer.company}
                 />
                 <MetaRow
                   icon={IconMapPin}
-                  label="Location"
-                  value={customer.location}
+                  label="지역"
+                  value={commerceLabel(customer.location)}
                 />
                 <MetaRow
                   icon={IconCalendar}
-                  label="Joined"
+                  label="가입일"
                   value={formatDate(customer.joined)}
                 />
                 <MetaRow
                   icon={IconId}
-                  label="Customer ID"
+                  label="고객 ID"
                   value={customer.id}
                   mono
                 />
@@ -268,54 +270,54 @@ export default async function CustomerDetailPage({
             <CardContent>
               <Tabs defaultValue="overview">
                 <TabsList>
-                  <TabsTrigger value="overview">Overview</TabsTrigger>
-                  <TabsTrigger value="orders">Orders</TabsTrigger>
-                  <TabsTrigger value="activity">Activity</TabsTrigger>
+                  <TabsTrigger value="overview">개요</TabsTrigger>
+                  <TabsTrigger value="orders">주문</TabsTrigger>
+                  <TabsTrigger value="activity">활동 내역</TabsTrigger>
                 </TabsList>
 
                 {/* Overview */}
                 <TabsContent value="overview" className="mt-6 space-y-6">
                   <div className="grid gap-6 sm:grid-cols-2">
                     <div className="space-y-3">
-                      <p className="text-sm font-medium">Contact details</p>
+                      <p className="text-sm font-medium">연락처 정보</p>
                       <dl className="space-y-3">
-                        <DetailLine label="Full name" value={customer.name} />
-                        <DetailLine label="Email" value={customer.email} />
-                        <DetailLine label="Phone" value={phone} />
+                        <DetailLine label="이름" value={customer.name} />
+                        <DetailLine label="이메일" value={customer.email} />
+                        <DetailLine label="전화번호" value={phone} />
                         <DetailLine
-                          label="Location"
+                          label="지역"
                           value={customer.location}
                         />
                       </dl>
                     </div>
                     <div className="space-y-3">
-                      <p className="text-sm font-medium">Account details</p>
+                      <p className="text-sm font-medium">계정 정보</p>
                       <dl className="space-y-3">
                         <DetailLine
-                          label="Plan"
+                          label="요금제"
                           value={
                             <Badge
                               variant="secondary"
                               className={planStyles[customer.plan]}
                             >
-                              {customer.plan}
+                              {commerceLabel(customer.plan)}
                             </Badge>
                           }
                         />
                         <DetailLine
-                          label="Status"
+                          label="상태"
                           value={
                             <Badge
                               variant="secondary"
                               className={statusStyles[customer.status]}
                             >
-                              {customer.status}
+                              {commerceLabel(customer.status)}
                             </Badge>
                           }
                         />
-                        <DetailLine label="Role" value={role} />
+                        <DetailLine label="역할" value={role} />
                         <DetailLine
-                          label="Member since"
+                          label="가입일"
                           value={formatDate(customer.joined)}
                         />
                       </dl>
@@ -329,11 +331,11 @@ export default async function CustomerDetailPage({
                     <Table>
                       <TableHeader>
                         <TableRow>
-                          <TableHead>Order</TableHead>
-                          <TableHead>Product</TableHead>
-                          <TableHead>Date</TableHead>
-                          <TableHead>Status</TableHead>
-                          <TableHead className="text-right">Amount</TableHead>
+                          <TableHead>주문</TableHead>
+                          <TableHead>상품</TableHead>
+                          <TableHead>날짜</TableHead>
+                          <TableHead>상태</TableHead>
+                          <TableHead className="text-right">금액</TableHead>
                         </TableRow>
                       </TableHeader>
                       <TableBody>
@@ -353,7 +355,7 @@ export default async function CustomerDetailPage({
                                 variant="secondary"
                                 className={orderStatusStyles[o.status]}
                               >
-                                {o.status}
+                                {commerceLabel(o.status)}
                               </Badge>
                             </TableCell>
                             <TableCell className="text-right font-medium tabular-nums">
@@ -420,9 +422,9 @@ export default async function CustomerDetailPage({
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <IconActivity className="size-4" /> Recent orders
+                <IconActivity className="size-4" /> 최근 주문
               </CardTitle>
-              <CardDescription>Latest activity for this account</CardDescription>
+              <CardDescription>이 계정의 최근 활동</CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
               {customerOrders.slice(0, 3).map((o) => (
@@ -441,7 +443,7 @@ export default async function CustomerDetailPage({
               ))}
               <Button variant="ghost" size="sm" className="w-full" asChild>
                 <Link href="/orders">
-                  View all orders <IconArrowUpRight className="size-4" />
+                  주문 전체 보기 <IconArrowUpRight className="size-4" />
                 </Link>
               </Button>
             </CardContent>
@@ -449,8 +451,8 @@ export default async function CustomerDetailPage({
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Notes</CardTitle>
-              <CardDescription>Internal notes, visible to your team</CardDescription>
+              <CardTitle className="text-base">메모</CardTitle>
+              <CardDescription>팀원만 볼 수 있는 내부 메모</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               {notes.map((n, i) => (

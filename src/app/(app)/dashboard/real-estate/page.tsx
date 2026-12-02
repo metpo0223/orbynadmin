@@ -1,5 +1,6 @@
 "use client";
 
+import { koreanLabel } from "@/app/(app)/dashboard/labels";
 import { useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import {
@@ -192,11 +193,11 @@ const TYPE_DEFAULTS: Record<PropertyType, { beds: number; baths: number }> = {
 // --- helpers ---------------------------------------------------------------
 
 const salesConfig = {
-  value: { label: "Sales", color: "var(--chart-1)" },
+  value: { label: "매출", color: "var(--chart-1)" },
 } satisfies ChartConfig;
 
 const typeConfig = {
-  value: { label: "Listings" },
+  value: { label: "매물" },
 } satisfies ChartConfig;
 
 const avatarUrl = (seed: string) =>
@@ -255,32 +256,32 @@ export default function RealEstatePage() {
 
   const stats = [
     {
-      label: "Active Listings",
+      label: "등록 중인 매물",
       value: String(activeCount),
       change: 6.4,
       trend: "up" as const,
-      hint: "currently on market",
+      hint: "현재 시장에 등록됨",
     },
     {
-      label: "Under Offer",
+      label: "협상 중",
       value: String(underOfferCount),
       change: 3.1,
       trend: "up" as const,
-      hint: "in negotiation",
+      hint: "협상 중",
     },
     {
-      label: "Avg. Price",
+      label: "평균 가격",
       value: fmtCompact(avgPrice),
       change: 2.8,
       trend: "up" as const,
-      hint: "across all listings",
+      hint: "전체 매물 기준",
     },
     {
-      label: "Sales (this month)",
+      label: "이번 달 매출",
       value: fmtCompact(salesThisMonth),
       change: 11.2,
       trend: "up" as const,
-      hint: "July 2026",
+      hint: "2026년 7월",
     },
   ];
 
@@ -301,8 +302,8 @@ export default function RealEstatePage() {
     e.preventDefault();
     const addr = address.trim();
     const value = Math.max(0, Number(price) || 0);
-    if (!addr) return toast.error("Enter a property address");
-    if (value <= 0) return toast.error("Enter an asking price");
+    if (!addr) return toast.error("매물 주소를 입력하세요");
+    if (value <= 0) return toast.error("판매 희망 가격을 입력하세요");
     const defaults = TYPE_DEFAULTS[ptype];
     const listing: Listing = {
       id: `L-N${nextId.current++}`,
@@ -318,28 +319,28 @@ export default function RealEstatePage() {
     };
     setListings((prev) => [listing, ...prev]);
     setAddOpen(false);
-    toast.success("Listing added", {
-      description: `${addr} listed at ${fmtFull(value)}.`,
+    toast.success("매물을 추가했습니다", {
+      description: `${addr} · 등록 가격 ${fmtFull(value)}`,
     });
   }
 
   function handleExport() {
-    toast.success("Export started", {
-      description: `Preparing ${listings.length} listings as CSV.`,
+    toast.success("내보내기를 시작했습니다", {
+      description: `매물 ${listings.length}건을 CSV 파일로 준비하고 있습니다.`,
     });
   }
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Real Estate"
-        description="Listings, deals and agent performance."
+        title="부동산"
+        description="매물, 거래 및 중개 실적을 확인하세요."
       >
         <Button variant="outline" size="sm" onClick={handleExport}>
-          <IconDownload className="size-4" /> Export
+          <IconDownload className="size-4" /> 내보내기
         </Button>
         <Button size="sm" onClick={openAdd}>
-          <IconPlus className="size-4" /> Add listing
+          <IconPlus className="size-4" /> 매물 추가
         </Button>
       </PageHeader>
 
@@ -353,8 +354,8 @@ export default function RealEstatePage() {
         {/* Sales volume trend */}
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle>Sales Volume</CardTitle>
-            <CardDescription>Closed deal value by month, 2026</CardDescription>
+            <CardTitle>거래액</CardTitle>
+            <CardDescription>2026년 월별 계약 완료 금액</CardDescription>
             <CardAction>
               <span className="inline-flex items-center gap-1 text-sm font-medium text-emerald-600 tabular-nums dark:text-emerald-400">
                 <IconArrowUpRight className="size-3.5" /> 11.2%
@@ -412,8 +413,8 @@ export default function RealEstatePage() {
         {/* Listings by type donut */}
         <Card>
           <CardHeader>
-            <CardTitle>Listings by Type</CardTitle>
-            <CardDescription>Portfolio mix</CardDescription>
+            <CardTitle>유형별 매물</CardTitle>
+            <CardDescription>매물 유형별 구성</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <ChartContainer
@@ -461,7 +462,7 @@ export default function RealEstatePage() {
                               y={(viewBox.cy || 0) + 20}
                               className="fill-muted-foreground text-xs"
                             >
-                              Listings
+                              매물
                             </tspan>
                           </text>
                         );
@@ -478,7 +479,7 @@ export default function RealEstatePage() {
                     className="size-2.5 shrink-0 rounded-full"
                     style={{ backgroundColor: t.fill }}
                   />
-                  <span className="font-medium">{t.name}</span>
+                  <span className="font-medium">{koreanLabel(t.name)}</span>
                   <span className="ms-auto text-muted-foreground tabular-nums">
                     {((t.value / listings.length) * 100).toFixed(0)}%
                   </span>
@@ -495,19 +496,19 @@ export default function RealEstatePage() {
       {/* Listings table */}
       <Card>
         <CardHeader>
-          <CardTitle>Listings</CardTitle>
-          <CardDescription>{listings.length} properties on the books</CardDescription>
+          <CardTitle>매물</CardTitle>
+          <CardDescription>{listings.length} 등록된 매물</CardDescription>
           <CardAction>
             <Button
               variant="ghost"
               size="sm"
               onClick={() =>
-                toast.success("Listings refreshed", {
-                  description: "Showing the latest market data.",
+                toast.success("매물 목록을 새로고침했습니다", {
+                  description: "최신 시장 데이터를 표시했습니다.",
                 })
               }
             >
-              <IconRefresh className="size-4" /> Refresh
+              <IconRefresh className="size-4" /> 새로고침
             </Button>
           </CardAction>
         </CardHeader>
@@ -515,12 +516,12 @@ export default function RealEstatePage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="pl-6">Property</TableHead>
-                <TableHead>Type</TableHead>
-                <TableHead className="text-right">Price</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Agent</TableHead>
-                <TableHead className="text-right">Beds / Baths</TableHead>
+                <TableHead className="pl-6">매물</TableHead>
+                <TableHead>유형</TableHead>
+                <TableHead className="text-right">가격</TableHead>
+                <TableHead>상태</TableHead>
+                <TableHead>중개인</TableHead>
+                <TableHead className="text-right">침실 / 욕실</TableHead>
                 <TableHead className="pr-6" />
               </TableRow>
             </TableHeader>
@@ -552,7 +553,7 @@ export default function RealEstatePage() {
                         variant="secondary"
                         className="bg-slate-500/10 text-slate-600 dark:text-slate-400"
                       >
-                        {l.type}
+                        {koreanLabel(l.type)}
                       </Badge>
                     </TableCell>
                     <TableCell className="text-right font-medium tabular-nums whitespace-nowrap">
@@ -563,7 +564,7 @@ export default function RealEstatePage() {
                         variant="secondary"
                         className={STATUS_BADGE[l.status]}
                       >
-                        {l.status}
+                        {koreanLabel(l.status)}
                       </Badge>
                     </TableCell>
                     <TableCell>
@@ -582,7 +583,7 @@ export default function RealEstatePage() {
                     </TableCell>
                     <TableCell className="text-right tabular-nums whitespace-nowrap">
                       {l.type === "Land" ? (
-                        <span className="text-muted-foreground">n/a</span>
+                        <span className="text-muted-foreground">해당 없음</span>
                       ) : (
                         <span className="inline-flex items-center justify-end gap-2.5 text-muted-foreground">
                           <span className="inline-flex items-center gap-1">
@@ -599,37 +600,37 @@ export default function RealEstatePage() {
                         <DropdownMenuTrigger asChild>
                           <Button variant="ghost" size="icon">
                             <IconDotsVertical className="size-4" />
-                            <span className="sr-only">{l.address} actions</span>
+                            <span className="sr-only">{l.address} 작업 메뉴</span>
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
                           <DropdownMenuItem
                             onSelect={() =>
-                              toast("Opening listing", {
+                              toast("매물 열기", {
                                 description: l.address,
                               })
                             }
                           >
-                            <IconEye className="size-4" /> View
+                            <IconEye className="size-4" /> 보기
                           </DropdownMenuItem>
                           <DropdownMenuItem
                             onSelect={() =>
-                              toast("Editing listing", {
+                              toast("매물 수정", {
                                 description: `${l.address} · ${fmtFull(l.price)}`,
                               })
                             }
                           >
-                            <IconPencil className="size-4" /> Edit
+                            <IconPencil className="size-4" /> 수정
                           </DropdownMenuItem>
                           <DropdownMenuSeparator />
                           <DropdownMenuItem
                             onSelect={() =>
-                              toast.success("Viewing scheduled", {
-                                description: `Book a tour for ${l.address}.`,
+                              toast.success("매물 방문을 예약했습니다", {
+                                description: `방문할 매물은 ${l.address}입니다.`,
                               })
                             }
                           >
-                            <IconCalendarEvent className="size-4" /> Schedule viewing
+                            <IconCalendarEvent className="size-4" /> 매물 방문 예약
                           </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
@@ -646,8 +647,8 @@ export default function RealEstatePage() {
         {/* Top agents */}
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle>Top Agents</CardTitle>
-            <CardDescription>Ranked by closed volume this quarter</CardDescription>
+            <CardTitle>실적 상위 중개인</CardTitle>
+            <CardDescription>이번 분기 계약 완료 금액 기준</CardDescription>
           </CardHeader>
           <CardContent className="space-y-1">
             {AGENTS.map((a, i) => (
@@ -671,7 +672,7 @@ export default function RealEstatePage() {
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium">{a.name}</p>
                   <p className="truncate text-xs text-muted-foreground tabular-nums">
-                    {a.deals} deals closed
+                    {a.deals} 건 계약 완료
                   </p>
                 </div>
                 <span className="shrink-0 text-right text-sm font-medium tabular-nums">
@@ -685,8 +686,8 @@ export default function RealEstatePage() {
         {/* Upcoming viewings */}
         <Card>
           <CardHeader>
-            <CardTitle>Upcoming Viewings</CardTitle>
-            <CardDescription>Scheduled property tours</CardDescription>
+            <CardTitle>예정된 매물 방문</CardTitle>
+            <CardDescription>예약된 매물 방문 일정</CardDescription>
           </CardHeader>
           <CardContent className="space-y-1">
             {INITIAL_VIEWINGS.map((v, i) => (
@@ -695,7 +696,7 @@ export default function RealEstatePage() {
                 <button
                   type="button"
                   onClick={() =>
-                    toast("Viewing details", {
+                    toast("상세 정보 보기", {
                       description: `${v.property} · ${v.client}`,
                     })
                   }
@@ -730,14 +731,14 @@ export default function RealEstatePage() {
         <DialogContent>
           <form onSubmit={handleAdd}>
             <DialogHeader>
-              <DialogTitle>Add listing</DialogTitle>
+              <DialogTitle>매물 추가</DialogTitle>
               <DialogDescription>
-                List a new property on the market. It will appear as For Sale.
+                새 매물을 등록하면 판매 중으로 표시됩니다.
               </DialogDescription>
             </DialogHeader>
             <div className="grid gap-4 py-4">
               <div className="space-y-2">
-                <Label htmlFor="add-address">Address</Label>
+                <Label htmlFor="add-address">주소</Label>
                 <Input
                   id="add-address"
                   value={address}
@@ -747,7 +748,7 @@ export default function RealEstatePage() {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="add-type">Type</Label>
+                  <Label htmlFor="add-type">유형</Label>
                   <Select
                     value={ptype}
                     onValueChange={(v) => setPtype(v as PropertyType)}
@@ -758,14 +759,14 @@ export default function RealEstatePage() {
                     <SelectContent>
                       {PROPERTY_TYPES.map((t) => (
                         <SelectItem key={t} value={t}>
-                          {t}
+                          {koreanLabel(t)}
                         </SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="add-price">Price (USD)</Label>
+                  <Label htmlFor="add-price">가격(USD)</Label>
                   <Input
                     id="add-price"
                     type="number"
@@ -778,7 +779,7 @@ export default function RealEstatePage() {
                 </div>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="add-agent">Listing agent</Label>
+                <Label htmlFor="add-agent">담당 중개인</Label>
                 <Select value={agent} onValueChange={setAgent}>
                   <SelectTrigger id="add-agent" className="w-full">
                     <SelectValue />
@@ -796,11 +797,11 @@ export default function RealEstatePage() {
             <DialogFooter>
               <DialogClose asChild>
                 <Button type="button" variant="outline">
-                  Cancel
+                  취소
                 </Button>
               </DialogClose>
               <Button type="submit">
-                <IconPlus className="size-4" /> Add listing
+                <IconPlus className="size-4" /> 매물 추가
               </Button>
             </DialogFooter>
           </form>

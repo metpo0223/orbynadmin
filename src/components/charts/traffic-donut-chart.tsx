@@ -11,12 +11,12 @@ import {
 import { trafficSources } from "@/data";
 
 const config = {
-  value: { label: "Visitors" },
-  Organic: { label: "Organic", color: "var(--chart-1)" },
-  Direct: { label: "Direct", color: "var(--chart-2)" },
-  Referral: { label: "Referral", color: "var(--chart-3)" },
-  Social: { label: "Social", color: "var(--chart-4)" },
-  Email: { label: "Email", color: "var(--chart-5)" },
+  value: { label: "방문자" },
+  "자연 검색": { label: "자연 검색", color: "var(--chart-1)" },
+  "직접 방문": { label: "직접 방문", color: "var(--chart-2)" },
+  "외부 링크": { label: "외부 링크", color: "var(--chart-3)" },
+  "소셜 미디어": { label: "소셜 미디어", color: "var(--chart-4)" },
+  이메일: { label: "이메일", color: "var(--chart-5)" },
 } satisfies ChartConfig;
 
 export function TrafficDonutChart() {
@@ -53,7 +53,7 @@ export function TrafficDonutChart() {
                       y={(viewBox.cy || 0) + 20}
                       className="fill-muted-foreground text-xs"
                     >
-                      Visitors
+                      방문자
                     </tspan>
                   </text>
                 );

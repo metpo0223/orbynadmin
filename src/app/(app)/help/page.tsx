@@ -20,47 +20,47 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { HelpSearch, ClickToast, SupportButtons } from "./help-actions";
 
-export const metadata = { title: "Help Center" };
+export const metadata = { title: "도움말 센터" };
 
 const categories = [
   {
-    title: "Getting Started",
-    desc: "Set up your workspace and learn the basics.",
+    title: "시작하기",
+    desc: "워크스페이스 설정과 기본 사용법을 알아보세요.",
     count: 24,
     icon: IconRocket,
     color: "text-blue-600 dark:text-blue-400 bg-blue-500/10",
   },
   {
-    title: "Billing",
-    desc: "Plans, invoices, payments and refunds.",
+    title: "결제",
+    desc: "요금제, 청구서, 결제 및 환불",
     count: 18,
     icon: IconCreditCard,
     color: "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10",
   },
   {
-    title: "Account",
-    desc: "Profile, security and team management.",
+    title: "계정",
+    desc: "프로필, 보안 및 팀 관리",
     count: 31,
     icon: IconUserCircle,
     color: "text-violet-600 dark:text-violet-400 bg-violet-500/10",
   },
   {
-    title: "Integrations",
-    desc: "Connect your favorite tools and apps.",
+    title: "연동",
+    desc: "자주 사용하는 도구와 앱을 연결하세요.",
     count: 15,
     icon: IconPlug,
     color: "text-amber-600 dark:text-amber-400 bg-amber-500/10",
   },
   {
     title: "API",
-    desc: "Developer docs, keys and webhooks.",
+    desc: "개발자 문서, API 키 및 웹훅",
     count: 42,
     icon: IconCode,
     color: "text-rose-600 dark:text-rose-400 bg-rose-500/10",
   },
   {
-    title: "Security",
-    desc: "2FA, sessions and data protection.",
+    title: "보안",
+    desc: "2단계 인증, 세션 및 데이터 보호",
     count: 12,
     icon: IconShieldLock,
     color: "text-sky-600 dark:text-sky-400 bg-sky-500/10",
@@ -69,29 +69,29 @@ const categories = [
 
 const popular = [
   {
-    title: "How to invite team members to your workspace",
-    category: "Account",
-    read: "3 min read",
+    title: "워크스페이스에 팀원 초대하기",
+    category: "계정",
+    read: "3분 분량",
   },
   {
-    title: "Setting up two-factor authentication",
-    category: "Security",
-    read: "4 min read",
+    title: "2단계 인증 설정하기",
+    category: "보안",
+    read: "4분 분량",
   },
   {
-    title: "Understanding your billing cycle and invoices",
-    category: "Billing",
-    read: "5 min read",
+    title: "청구 주기와 청구서 확인하기",
+    category: "결제",
+    read: "5분 분량",
   },
   {
-    title: "Connecting Slack for real-time notifications",
-    category: "Integrations",
-    read: "2 min read",
+    title: "Slack을 연결해 실시간 알림 받기",
+    category: "연동",
+    read: "2분 분량",
   },
   {
-    title: "Generating and rotating your API keys",
+    title: "API 키 생성 및 교체하기",
     category: "API",
-    read: "6 min read",
+    read: "6분 분량",
   },
 ];
 
@@ -102,13 +102,13 @@ export default function HelpPage() {
         <div className="bg-gradient-to-br from-[var(--chart-1)]/12 via-[var(--chart-3)]/8 to-[var(--chart-5)]/12">
           <CardContent className="mx-auto max-w-2xl space-y-4 py-12 text-center">
             <Badge variant="secondary" className="bg-primary/10 text-primary">
-              <IconBook className="size-3.5" /> Help Center
+              <IconBook className="size-3.5" /> 도움말 센터
             </Badge>
             <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-              How can we help?
+              무엇을 도와드릴까요?
             </h1>
             <p className="text-muted-foreground">
-              Search our knowledge base or browse categories below.
+              도움말을 검색하거나 아래에서 주제를 선택하세요.
             </p>
             <HelpSearch />
           </CardContent>
@@ -120,7 +120,7 @@ export default function HelpPage() {
           <ClickToast
             key={cat.title}
             message={`${cat.title}`}
-            description={`${cat.count} articles · ${cat.desc}`}
+            description={`문서 ${cat.count}개 · ${cat.desc}`}
             className="group text-left"
           >
             <Card className="h-full transition-colors hover:border-primary/40 hover:bg-muted/40">
@@ -146,8 +146,8 @@ export default function HelpPage() {
       <div className="grid gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle>Popular articles</CardTitle>
-            <CardDescription>Most viewed guides this week</CardDescription>
+            <CardTitle>인기 도움말</CardTitle>
+            <CardDescription>이번 주에 가장 많이 본 가이드</CardDescription>
           </CardHeader>
           <CardContent className="divide-y">
             {popular.map((a) => (
@@ -179,10 +179,10 @@ export default function HelpPage() {
             </span>
             <div className="space-y-1">
               <h3 className="font-semibold tracking-tight">
-                Still need help?
+                도움이 더 필요하신가요?
               </h3>
               <p className="text-sm text-muted-foreground">
-                Our support team is here for you 24/7.
+                고객 지원팀에 24시간 언제든 문의할 수 있습니다.
               </p>
             </div>
             <SupportButtons />

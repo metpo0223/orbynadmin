@@ -1,5 +1,7 @@
 "use client";
 
+import { commerceLabel } from "@/app/(app)/orders/commerce-labels";
+
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -110,12 +112,12 @@ export default function EditOrderPage() {
   if (!order) {
     return (
       <div className="mx-auto max-w-md space-y-4 py-20 text-center">
-        <h1 className="text-2xl font-semibold tracking-tight">Order not found</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">주문을 찾을 수 없습니다</h1>
         <p className="text-sm text-muted-foreground">
-          We couldn&apos;t find that order. It may have been removed.
+          해당 주문을 찾을 수 없습니다. 삭제되었을 수 있습니다.
         </p>
         <Button asChild>
-          <Link href="/orders">Back to orders</Link>
+          <Link href="/orders">주문 목록으로</Link>
         </Button>
       </div>
     );
@@ -123,8 +125,8 @@ export default function EditOrderPage() {
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    toast.success("Order updated", {
-      description: `${order!.id} was saved with a total of ${usd(total)}.`,
+    toast.success("주문을 수정했습니다", {
+      description: `${order!.id} 주문을 총 ${usd(total)}로 저장했습니다.`,
     });
     router.push(backHref);
   }
@@ -138,7 +140,7 @@ export default function EditOrderPage() {
           className="-ml-2 gap-2 text-muted-foreground"
         >
           <Link href={backHref}>
-            <IconArrowLeft className="size-4" /> Back to order
+            <IconArrowLeft className="size-4" /> 주문 상세로
           </Link>
         </Button>
       </div>
@@ -146,18 +148,18 @@ export default function EditOrderPage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
           <h1 className="text-2xl font-semibold tracking-tight">
-            Edit Order {order.id}
+            주문 수정 {order.id}
           </h1>
           <p className="text-sm text-muted-foreground">
-            Update the customer, line items, status and shipping details.
+            고객, 주문 상품, 상태 및 배송지 정보를 수정하세요.
           </p>
         </div>
         <div className="flex items-center gap-2">
           <Button variant="outline" asChild>
-            <Link href={backHref}>Cancel</Link>
+            <Link href={backHref}>취소</Link>
           </Button>
           <Button type="submit" className="gap-2">
-            <IconDeviceFloppy className="size-4" /> Save changes
+            <IconDeviceFloppy className="size-4" /> 변경 사항 저장
           </Button>
         </div>
       </div>
@@ -166,14 +168,14 @@ export default function EditOrderPage() {
         <div className="space-y-6 lg:col-span-2">
           <Card>
             <CardHeader>
-              <CardTitle>Customer</CardTitle>
-              <CardDescription>Who is this order for?</CardDescription>
+              <CardTitle>고객</CardTitle>
+              <CardDescription>주문할 고객을 선택하세요.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-2">
-              <Label htmlFor="customer">Customer</Label>
+              <Label htmlFor="customer">고객</Label>
               <Select value={customer} onValueChange={setCustomer}>
                 <SelectTrigger id="customer" className="w-full">
-                  <SelectValue placeholder="Select a customer" />
+                  <SelectValue placeholder="고객 선택" />
                 </SelectTrigger>
                 <SelectContent>
                   {customerOptions.map((c) => (
@@ -188,14 +190,14 @@ export default function EditOrderPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Line items</CardTitle>
-              <CardDescription>Products included in this order.</CardDescription>
+              <CardTitle>청구 항목</CardTitle>
+              <CardDescription>이 주문에 포함된 상품입니다.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="hidden gap-3 sm:grid sm:grid-cols-[1fr_5rem_7rem_2.25rem]">
-                <Label className="text-xs text-muted-foreground">Product</Label>
-                <Label className="text-xs text-muted-foreground">Qty</Label>
-                <Label className="text-xs text-muted-foreground">Unit price</Label>
+                <Label className="text-xs text-muted-foreground">상품</Label>
+                <Label className="text-xs text-muted-foreground">수량</Label>
+                <Label className="text-xs text-muted-foreground">단가</Label>
                 <span />
               </div>
 
@@ -205,13 +207,13 @@ export default function EditOrderPage() {
                   className="grid gap-3 sm:grid-cols-[1fr_5rem_7rem_2.25rem] sm:items-center"
                 >
                   <div className="space-y-1.5">
-                    <Label className="sm:hidden">Product</Label>
+                    <Label className="sm:hidden">상품</Label>
                     <Select
                       value={it.productId}
                       onValueChange={(v) => onProductChange(it.key, v)}
                     >
                       <SelectTrigger className="w-full">
-                        <SelectValue placeholder="Select a product" />
+                        <SelectValue placeholder="상품 선택" />
                       </SelectTrigger>
                       <SelectContent>
                         {productList.map((p) => (
@@ -223,18 +225,18 @@ export default function EditOrderPage() {
                     </Select>
                   </div>
                   <div className="space-y-1.5">
-                    <Label className="sm:hidden">Qty</Label>
+                    <Label className="sm:hidden">수량</Label>
                     <Input
                       type="number"
                       min="1"
                       value={it.qty}
                       onChange={(e) => updateItem(it.key, { qty: e.target.value })}
                       className="tabular-nums"
-                      aria-label="Quantity"
+                      aria-label="수량"
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <Label className="sm:hidden">Unit price</Label>
+                    <Label className="sm:hidden">단가</Label>
                     <div className="relative">
                       <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
                         $
@@ -247,7 +249,7 @@ export default function EditOrderPage() {
                         onChange={(e) => updateItem(it.key, { price: e.target.value })}
                         placeholder="0.00"
                         className="pl-7 tabular-nums"
-                        aria-label="Unit price"
+                        aria-label="단가"
                       />
                     </div>
                   </div>
@@ -258,7 +260,7 @@ export default function EditOrderPage() {
                     className="size-9 justify-self-end text-muted-foreground hover:text-foreground"
                     onClick={() => removeItem(it.key)}
                     disabled={items.length === 1}
-                    aria-label="Remove item"
+                    aria-label="항목 삭제"
                   >
                     <IconTrash className="size-4" />
                   </Button>
@@ -266,7 +268,7 @@ export default function EditOrderPage() {
               ))}
 
               <Button type="button" variant="outline" onClick={addItem} className="gap-2">
-                <IconPlus className="size-4" /> Add item
+                <IconPlus className="size-4" /> 항목 추가
               </Button>
             </CardContent>
           </Card>
@@ -275,12 +277,12 @@ export default function EditOrderPage() {
         <div className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>Status & payment</CardTitle>
-              <CardDescription>Fulfilment and billing.</CardDescription>
+              <CardTitle>상태 및 결제</CardTitle>
+              <CardDescription>배송 및 청구 정보입니다.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="status">Order status</Label>
+                <Label htmlFor="status">주문 상태</Label>
                 <Select value={status} onValueChange={(v) => setStatus(v as typeof status)}>
                   <SelectTrigger id="status" className="w-full">
                     <SelectValue />
@@ -288,14 +290,14 @@ export default function EditOrderPage() {
                   <SelectContent>
                     {statuses.map((s) => (
                       <SelectItem key={s} value={s}>
-                        {s}
+                        {commerceLabel(s)}
                       </SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="method">Payment method</Label>
+                <Label htmlFor="method">결제 수단</Label>
                 <Select value={method} onValueChange={setMethod}>
                   <SelectTrigger id="method" className="w-full">
                     <SelectValue />
@@ -315,33 +317,33 @@ export default function EditOrderPage() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <IconShoppingBag className="size-4" /> Order summary
+                <IconShoppingBag className="size-4" /> 주문 요약
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-2 text-sm">
               <div className="flex justify-between">
-                <span className="text-muted-foreground">Subtotal</span>
+                <span className="text-muted-foreground">소계</span>
                 <span className="font-medium tabular-nums">{usd(subtotal)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-muted-foreground">Shipping</span>
+                <span className="text-muted-foreground">배송</span>
                 <span className="font-medium tabular-nums">
-                  {shipping === 0 ? "Free" : usd(shipping)}
+                  {shipping === 0 ? "무료" : usd(shipping)}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-muted-foreground">Tax (8%)</span>
+                <span className="text-muted-foreground">세금(8%)</span>
                 <span className="font-medium tabular-nums">{usd(tax)}</span>
               </div>
               <Separator />
               <div className="flex items-center justify-between">
-                <span className="font-semibold">Total</span>
+                <span className="font-semibold">합계</span>
                 <span className="text-xl font-semibold tracking-tight tabular-nums">
                   {usd(total)}
                 </span>
               </div>
               <Button type="submit" className="mt-2 w-full gap-2">
-                <IconDeviceFloppy className="size-4" /> Save changes
+                <IconDeviceFloppy className="size-4" /> 변경 사항 저장
               </Button>
             </CardContent>
           </Card>

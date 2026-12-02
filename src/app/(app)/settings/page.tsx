@@ -51,37 +51,37 @@ import { currentUser } from "@/data";
 const notificationPrefs = [
   {
     id: "email-activity",
-    title: "Account activity",
-    desc: "Get emails about your account sign-ins and security.",
-    channel: "Email",
+    title: "계정 활동",
+    desc: "계정 로그인 및 보안 관련 소식을 이메일로 받습니다.",
+    channel: "이메일",
     on: true,
   },
   {
     id: "email-product",
-    title: "Product updates",
-    desc: "News about features and improvements.",
-    channel: "Email",
+    title: "제품 업데이트",
+    desc: "새로운 기능과 개선 사항을 알려 드립니다.",
+    channel: "이메일",
     on: true,
   },
   {
     id: "push-mentions",
-    title: "Mentions & comments",
-    desc: "Push notifications when someone mentions you.",
-    channel: "Push",
+    title: "멘션 및 댓글",
+    desc: "다른 사용자가 나를 멘션하면 푸시 알림을 받습니다.",
+    channel: "푸시",
     on: true,
   },
   {
     id: "push-orders",
-    title: "New orders",
-    desc: "Get notified the moment a new order comes in.",
-    channel: "Push",
+    title: "새 주문",
+    desc: "새 주문이 들어오면 즉시 알림을 받습니다.",
+    channel: "푸시",
     on: false,
   },
   {
     id: "marketing",
-    title: "Marketing emails",
-    desc: "Tips, offers and occasional surveys.",
-    channel: "Email",
+    title: "마케팅 이메일",
+    desc: "활용 팁, 혜택 및 설문 소식을 받습니다.",
+    channel: "이메일",
     on: false,
   },
 ];
@@ -90,33 +90,33 @@ const sessions = [
   {
     id: "s1",
     device: "MacBook Pro · Chrome",
-    location: "San Francisco, US",
-    last: "Active now",
+    location: "미국 샌프란시스코",
+    last: "현재 사용 중",
     current: true,
     icon: IconDeviceLaptop,
   },
   {
     id: "s2",
     device: "iPhone 15 · Safari",
-    location: "San Francisco, US",
-    last: "2 hours ago",
+    location: "미국 샌프란시스코",
+    last: "2시간 전",
     current: false,
     icon: IconDeviceMobile,
   },
   {
     id: "s3",
     device: "Windows PC · Edge",
-    location: "London, UK",
-    last: "Yesterday",
+    location: "영국 런던",
+    last: "어제",
     current: false,
     icon: IconDeviceLaptop,
   },
 ];
 
 const invoices = [
-  { id: "INV-2041", date: "Jul 1, 2026", amount: "$49.00" },
-  { id: "INV-2019", date: "Jun 1, 2026", amount: "$49.00" },
-  { id: "INV-1998", date: "May 1, 2026", amount: "$49.00" },
+  { id: "INV-2041", date: "2026년 7월 1일", amount: "$49.00" },
+  { id: "INV-2019", date: "2026년 6월 1일", amount: "$49.00" },
+  { id: "INV-1998", date: "2026년 5월 1일", amount: "$49.00" },
 ];
 
 export default function SettingsPage() {
@@ -131,33 +131,33 @@ export default function SettingsPage() {
 
   const revokeSession = (id: string, device: string) => {
     setSessionList((prev) => prev.filter((s) => s.id !== id));
-    toast.success("Session revoked", { description: device });
+    toast.success("세션이 종료되었습니다", { description: device });
   };
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Settings"
-        description="Manage your account, preferences and billing."
+        title="설정"
+        description="계정과 환경설정, 결제 정보를 관리하세요."
       />
 
       <Tabs defaultValue="general" className="gap-6">
         <div className="overflow-x-auto">
           <TabsList>
           <TabsTrigger value="general">
-            <IconUser className="size-4" /> General
+            <IconUser className="size-4" /> 일반
           </TabsTrigger>
           <TabsTrigger value="notifications">
-            <IconBell className="size-4" /> Notifications
+            <IconBell className="size-4" /> 알림
           </TabsTrigger>
           <TabsTrigger value="security">
-            <IconShieldLock className="size-4" /> Security
+            <IconShieldLock className="size-4" /> 보안
           </TabsTrigger>
           <TabsTrigger value="appearance">
-            <IconPalette className="size-4" /> Appearance
+            <IconPalette className="size-4" /> 화면 설정
           </TabsTrigger>
           <TabsTrigger value="billing">
-            <IconCreditCard className="size-4" /> Billing
+            <IconCreditCard className="size-4" /> 결제
           </TabsTrigger>
           </TabsList>
         </div>
@@ -166,9 +166,9 @@ export default function SettingsPage() {
         <TabsContent value="general" className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>Profile</CardTitle>
+              <CardTitle>프로필</CardTitle>
               <CardDescription>
-                This information will be displayed on your public profile.
+                이 정보는 공개 프로필에 표시됩니다.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -181,31 +181,31 @@ export default function SettingsPage() {
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={saved("Avatar updated", "Your new photo has been saved.")}
+                    onClick={saved("프로필 사진이 변경되었습니다", "새 프로필 사진을 저장했습니다.")}
                   >
-                    <IconUpload className="size-4" /> Upload
+                    <IconUpload className="size-4" /> 업로드
                   </Button>
                   <Button
                     variant="ghost"
                     size="sm"
-                    onClick={saved("Avatar removed")}
+                    onClick={saved("프로필 사진이 삭제되었습니다")}
                   >
-                    Remove
+                    삭제
                   </Button>
                 </div>
               </div>
               <Separator />
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <Label htmlFor="name">Full name</Label>
+                  <Label htmlFor="name">이름</Label>
                   <Input id="name" defaultValue={currentUser.name} />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="username">Username</Label>
+                  <Label htmlFor="username">사용자 이름</Label>
                   <Input id="username" defaultValue="alexmorgan" />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="email">Email</Label>
+                  <Label htmlFor="email">이메일</Label>
                   <Input
                     id="email"
                     type="email"
@@ -213,39 +213,39 @@ export default function SettingsPage() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="role">Role</Label>
+                  <Label htmlFor="role">역할</Label>
                   <Select defaultValue="admin">
                     <SelectTrigger id="role" className="w-full">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="admin">Administrator</SelectItem>
-                      <SelectItem value="editor">Editor</SelectItem>
-                      <SelectItem value="viewer">Viewer</SelectItem>
+                      <SelectItem value="admin">관리자</SelectItem>
+                      <SelectItem value="editor">편집자</SelectItem>
+                      <SelectItem value="viewer">뷰어</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="bio">Bio</Label>
+                <Label htmlFor="bio">자기소개</Label>
                 <Textarea
                   id="bio"
                   rows={4}
-                  defaultValue="Product leader focused on building delightful, data-driven experiences."
+                  defaultValue="데이터를 바탕으로 사용하기 좋은 제품을 만드는 제품 책임자입니다."
                 />
                 <p className="text-xs text-muted-foreground">
-                  Brief description for your profile. Max 200 characters.
+                  프로필에 표시할 짧은 소개를 입력하세요. 최대 200자까지 입력할 수 있습니다.
                 </p>
               </div>
             </CardContent>
             <CardFooter className="justify-end gap-2 border-t">
-              <Button variant="ghost" onClick={saved("Changes discarded")}>
-                Cancel
+              <Button variant="ghost" onClick={saved("변경 사항을 취소했습니다")}>
+                취소
               </Button>
               <Button
-                onClick={saved("Profile saved", "Your changes have been saved.")}
+                onClick={saved("프로필을 저장했습니다", "변경 사항을 저장했습니다.")}
               >
-                Save changes
+                변경 사항 저장
               </Button>
             </CardFooter>
           </Card>
@@ -255,9 +255,9 @@ export default function SettingsPage() {
         <TabsContent value="notifications" className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>Notifications</CardTitle>
+              <CardTitle>알림</CardTitle>
               <CardDescription>
-                Choose how and when you want to be notified.
+                알림을 받을 상황과 방법을 선택하세요.
               </CardDescription>
             </CardHeader>
             <CardContent className="divide-y">
@@ -288,11 +288,11 @@ export default function SettingsPage() {
             <CardFooter className="justify-end border-t">
               <Button
                 onClick={saved(
-                  "Preferences saved",
-                  "Your notification preferences have been updated."
+                  "환경설정을 저장했습니다",
+                  "알림 설정을 변경했습니다."
                 )}
               >
-                Save preferences
+                설정 저장
               </Button>
             </CardFooter>
           </Card>
@@ -302,49 +302,49 @@ export default function SettingsPage() {
         <TabsContent value="security" className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>Change password</CardTitle>
+              <CardTitle>비밀번호 변경</CardTitle>
               <CardDescription>
-                Use a strong password you don&apos;t reuse elsewhere.
+                다른 곳에서 사용하지 않는 안전한 비밀번호를 설정하세요.
               </CardDescription>
             </CardHeader>
             <CardContent className="grid gap-4 sm:max-w-md">
               <div className="space-y-2">
-                <Label htmlFor="current">Current password</Label>
+                <Label htmlFor="current">현재 비밀번호</Label>
                 <Input id="current" type="password" />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="new">New password</Label>
+                <Label htmlFor="new">새 비밀번호</Label>
                 <Input id="new" type="password" />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="confirm">Confirm new password</Label>
+                <Label htmlFor="confirm">새 비밀번호 확인</Label>
                 <Input id="confirm" type="password" />
               </div>
             </CardContent>
             <CardFooter className="justify-end border-t">
               <Button
                 onClick={saved(
-                  "Password updated",
-                  "Use your new password next time you sign in."
+                  "비밀번호를 변경했습니다",
+                  "다음 로그인부터 새 비밀번호를 사용하세요."
                 )}
               >
-                Update password
+                비밀번호 변경
               </Button>
             </CardFooter>
           </Card>
 
           <Card>
             <CardHeader>
-              <CardTitle>Two-factor authentication</CardTitle>
+              <CardTitle>2단계 인증</CardTitle>
               <CardDescription>
-                Add an extra layer of security to your account.
+                계정 보안을 강화하세요.
               </CardDescription>
             </CardHeader>
             <CardContent className="flex items-center justify-between">
               <div className="space-y-0.5">
-                <Label htmlFor="2fa">Authenticator app</Label>
+                <Label htmlFor="2fa">인증 앱</Label>
                 <p className="text-sm text-muted-foreground">
-                  Require a verification code at sign-in.
+                  로그인할 때 인증 코드 입력이 필요합니다.
                 </p>
               </div>
               <Switch
@@ -357,9 +357,9 @@ export default function SettingsPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Active sessions</CardTitle>
+              <CardTitle>활성 세션</CardTitle>
               <CardDescription>
-                Devices currently signed in to your account.
+                현재 계정에 로그인된 기기입니다.
               </CardDescription>
             </CardHeader>
             <CardContent className="divide-y">
@@ -379,7 +379,7 @@ export default function SettingsPage() {
                           variant="secondary"
                           className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
                         >
-                          This device
+                          이 기기
                         </Badge>
                       )}
                     </div>
@@ -394,7 +394,7 @@ export default function SettingsPage() {
                       className="ml-auto"
                       onClick={() => revokeSession(s.id, s.device)}
                     >
-                      Revoke
+                      로그아웃
                     </Button>
                   )}
                 </div>
@@ -407,49 +407,49 @@ export default function SettingsPage() {
         <TabsContent value="appearance" className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>Appearance</CardTitle>
+              <CardTitle>화면 설정</CardTitle>
               <CardDescription>
-                Customize how the dashboard looks for you.
+                대시보드 화면을 원하는 대로 설정하세요.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="flex items-center justify-between">
                 <div className="space-y-0.5">
-                  <Label>Theme</Label>
+                  <Label>테마</Label>
                   <p className="text-sm text-muted-foreground">
-                    Toggle light or dark mode from the header. Your choice is
-                    remembered on this device.
+                    상단 메뉴에서 라이트 모드와 다크 모드를 전환할 수 있습니다.
+                    선택한 모드는 이 기기에 저장됩니다.
                   </p>
                 </div>
-                <Badge variant="outline">System</Badge>
+                <Badge variant="outline">시스템 설정</Badge>
               </div>
               <Separator />
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <Label htmlFor="lang">Language</Label>
+                  <Label htmlFor="lang">언어</Label>
                   <Select defaultValue="en">
                     <SelectTrigger id="lang" className="w-full">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="en">English (US)</SelectItem>
-                      <SelectItem value="fr">Français</SelectItem>
-                      <SelectItem value="de">Deutsch</SelectItem>
+                      <SelectItem value="en">영어 (미국)</SelectItem>
+                      <SelectItem value="fr">프랑스어</SelectItem>
+                      <SelectItem value="de">독일어</SelectItem>
                       <SelectItem value="ja">日本語</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="tz">Timezone</Label>
+                  <Label htmlFor="tz">시간대</Label>
                   <Select defaultValue="pt">
                     <SelectTrigger id="tz" className="w-full">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="pt">Pacific Time (PT)</SelectItem>
-                      <SelectItem value="et">Eastern Time (ET)</SelectItem>
-                      <SelectItem value="gmt">London (GMT)</SelectItem>
-                      <SelectItem value="cet">Central Europe (CET)</SelectItem>
+                      <SelectItem value="pt">태평양 시간 (PT)</SelectItem>
+                      <SelectItem value="et">동부 시간 (ET)</SelectItem>
+                      <SelectItem value="gmt">런던 (GMT)</SelectItem>
+                      <SelectItem value="cet">중앙유럽 (CET)</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -458,11 +458,11 @@ export default function SettingsPage() {
             <CardFooter className="justify-end border-t">
               <Button
                 onClick={saved(
-                  "Preferences saved",
-                  "Your appearance settings have been updated."
+                  "환경설정을 저장했습니다",
+                  "화면 설정을 변경했습니다."
                 )}
               >
-                Save changes
+                변경 사항 저장
               </Button>
             </CardFooter>
           </Card>
@@ -472,9 +472,9 @@ export default function SettingsPage() {
         <TabsContent value="billing" className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>Current plan</CardTitle>
+              <CardTitle>현재 요금제</CardTitle>
               <CardDescription>
-                You are currently on the Pro plan.
+                현재 Pro 요금제를 이용 중입니다.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -486,11 +486,11 @@ export default function SettingsPage() {
                       variant="secondary"
                       className="bg-blue-500/10 text-blue-600 dark:text-blue-400"
                     >
-                      Active
+                      이용 중
                     </Badge>
                   </div>
                   <p className="text-sm text-muted-foreground">
-                    Renews on Aug 1, 2026
+                    2026년 8월 1일에 갱신
                   </p>
                 </div>
                 <div className="text-right">
@@ -505,11 +505,11 @@ export default function SettingsPage() {
                     size="sm"
                     className="mt-2"
                     onClick={saved(
-                      "Plan options",
-                      "Compare plans and upgrade anytime."
+                      "요금제 옵션",
+                      "요금제를 비교하고 언제든 상위 요금제로 변경할 수 있습니다."
                     )}
                   >
-                    Change plan
+                    요금제 변경
                   </Button>
                 </div>
               </div>
@@ -518,9 +518,9 @@ export default function SettingsPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Payment method</CardTitle>
+              <CardTitle>결제 수단</CardTitle>
               <CardDescription>
-                Your default card for subscriptions.
+                구독 요금이 결제되는 기본 카드입니다.
               </CardDescription>
             </CardHeader>
             <CardContent className="flex items-center gap-4">
@@ -528,27 +528,27 @@ export default function SettingsPage() {
                 <IconCreditCard className="size-5 text-muted-foreground" />
               </span>
               <div className="space-y-0.5">
-                <p className="text-sm font-medium">Visa ending in 4242</p>
-                <p className="text-xs text-muted-foreground">Expires 08/2028</p>
+                <p className="text-sm font-medium">Visa 카드 (끝자리 4242)</p>
+                <p className="text-xs text-muted-foreground">유효 기간 2028년 8월</p>
               </div>
               <Button
                 variant="ghost"
                 size="sm"
                 className="ml-auto"
                 onClick={saved(
-                  "Update payment method",
-                  "Add or change your default card."
+                  "결제 수단 변경",
+                  "기본 결제 카드를 추가하거나 변경하세요."
                 )}
               >
-                Update
+                변경
               </Button>
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader>
-              <CardTitle>Invoices</CardTitle>
-              <CardDescription>Download past invoices.</CardDescription>
+              <CardTitle>청구서</CardTitle>
+              <CardDescription>이전 청구서를 다운로드하세요.</CardDescription>
             </CardHeader>
             <CardContent className="divide-y">
               {invoices.map((inv) => (
@@ -565,9 +565,9 @@ export default function SettingsPage() {
                   <Button
                     variant="ghost"
                     size="sm"
-                    onClick={saved("Downloading invoice", `${inv.id} · ${inv.amount}`)}
+                    onClick={saved("청구서 다운로드 중", `${inv.id} · ${inv.amount}`)}
                   >
-                    Download
+                    다운로드
                   </Button>
                 </div>
               ))}
@@ -575,7 +575,7 @@ export default function SettingsPage() {
             <CardFooter className="justify-end border-t">
               <Button variant="ghost" size="sm" asChild>
                 <Link href="/invoices">
-                  View all invoices <IconArrowUpRight className="size-4" />
+                  전체 청구서 보기 <IconArrowUpRight className="size-4" />
                 </Link>
               </Button>
             </CardFooter>

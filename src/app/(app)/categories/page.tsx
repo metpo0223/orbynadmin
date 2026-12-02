@@ -1,5 +1,7 @@
 "use client";
 
+import { commerceLabel } from "@/app/(app)/orders/commerce-labels";
+
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import {
@@ -101,56 +103,56 @@ const categorySeed: Omit<Category, "products">[] = [
   {
     id: "CAT-01",
     name: "Electronics",
-    description: "Phones, laptops, audio and smart home devices.",
+    description: "휴대전화, 노트북, 오디오 및 스마트홈 기기",
     icon: IconDeviceLaptop,
     color: "blue",
   },
   {
     id: "CAT-02",
     name: "Apparel",
-    description: "Clothing, footwear and everyday accessories.",
+    description: "의류, 신발, 일상 액세서리",
     icon: IconShirt,
     color: "violet",
   },
   {
     id: "CAT-03",
     name: "Home",
-    description: "Furniture, decor and kitchen essentials.",
+    description: "가구, 인테리어 소품, 주방용품",
     icon: IconHome,
     color: "amber",
   },
   {
     id: "CAT-04",
     name: "Beauty",
-    description: "Skincare, makeup and fragrance.",
+    description: "스킨케어, 메이크업, 향수",
     icon: IconSparkles,
     color: "rose",
   },
   {
     id: "CAT-05",
     name: "Sports",
-    description: "Fitness gear, apparel and outdoor equipment.",
+    description: "운동용품, 스포츠 의류, 야외 활동용 장비",
     icon: IconBallFootball,
     color: "emerald",
   },
   {
     id: "CAT-06",
     name: "Garden",
-    description: "Plants, tools and outdoor living.",
+    description: "식물, 원예 도구, 야외용품",
     icon: IconPlant2,
     color: "teal",
   },
   {
     id: "CAT-07",
     name: "Toys & Games",
-    description: "Toys, board games and hobby kits.",
+    description: "장난감, 보드게임, 취미용 키트",
     icon: IconGift,
     color: "sky",
   },
   {
     id: "CAT-08",
     name: "Wellness",
-    description: "Supplements, self-care and recovery.",
+    description: "건강 보조제, 셀프케어 및 회복용품",
     icon: IconHeart,
     color: "orange",
   },
@@ -233,7 +235,7 @@ export default function CategoriesPage() {
           c.id === editing.id ? { ...c, name, description } : c
         )
       );
-      toast.success("Category updated", { description: name });
+      toast.success("카테고리를 수정했습니다", { description: name });
     } else {
       setCats((prev) => {
         const color = colorCycle[prev.length % colorCycle.length];
@@ -249,7 +251,7 @@ export default function CategoriesPage() {
         };
         return [...prev, next];
       });
-      toast.success("Category created", { description: name });
+      toast.success("카테고리를 만들었습니다", { description: name });
     }
     setDialogOpen(false);
     setEditing(null);
@@ -258,8 +260,8 @@ export default function CategoriesPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Categories"
-        description="Organize your catalog into browsable collections."
+        title="카테고리"
+        description="상품을 카테고리별로 분류하세요."
       >
         <div className="hidden items-center rounded-lg border p-0.5 sm:flex">
           <Button
@@ -267,7 +269,7 @@ export default function CategoriesPage() {
             size="icon"
             className="size-8"
             onClick={() => setView("grid")}
-            aria-label="Grid view"
+            aria-label="격자 보기"
           >
             <IconLayoutGrid className="size-4" />
           </Button>
@@ -276,34 +278,34 @@ export default function CategoriesPage() {
             size="icon"
             className="size-8"
             onClick={() => setView("list")}
-            aria-label="List view"
+            aria-label="목록 보기"
           >
             <IconList className="size-4" />
           </Button>
         </div>
         <Button onClick={openAdd}>
-          <IconPlus className="size-4" /> Add category
+          <IconPlus className="size-4" /> 카테고리 추가
         </Button>
       </PageHeader>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatTile
-          label="Total categories"
+          label="전체 카테고리"
           value={stats.totalCats.toLocaleString()}
           icon={IconCategory}
         />
         <StatTile
-          label="Total products"
+          label="전체 상품"
           value={stats.totalProducts.toLocaleString()}
           icon={IconPackage}
         />
         <StatTile
-          label="Largest category"
+          label="상품이 가장 많은 카테고리"
           value={stats.largest?.name ?? "—"}
           icon={IconArrowUpRight}
         />
         <StatTile
-          label="Avg. per category"
+          label="카테고리당 평균"
           value={stats.avg.toLocaleString()}
           icon={IconLayoutGrid}
         />
@@ -331,24 +333,24 @@ export default function CategoriesPage() {
                         className="size-8 text-muted-foreground"
                       >
                         <IconDotsVertical className="size-4" />
-                        <span className="sr-only">Category actions</span>
+                        <span className="sr-only">카테고리 작업</span>
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
                       <DropdownMenuItem onSelect={() => openEdit(cat)}>
-                        <IconPencil className="size-4" /> Edit
+                        <IconPencil className="size-4" /> 수정
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem
                         variant="destructive"
                         onSelect={() => setDeleteTarget(cat)}
                       >
-                        <IconTrash className="size-4" /> Delete
+                        <IconTrash className="size-4" /> 삭제
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </div>
-                <CardTitle className="pt-2 text-base">{cat.name}</CardTitle>
+                <CardTitle className="pt-2 text-base">{commerceLabel(cat.name)}</CardTitle>
                 <p className="line-clamp-2 text-sm text-muted-foreground">
                   {cat.description}
                 </p>
@@ -358,10 +360,10 @@ export default function CategoriesPage() {
                   <span className="font-medium text-foreground tabular-nums">
                     {cat.products.toLocaleString()}
                   </span>{" "}
-                  product{cat.products === 1 ? "" : "s"}
+                  개 상품
                 </span>
                 <Button variant="ghost" size="sm" onClick={() => openEdit(cat)}>
-                  Manage <IconArrowUpRight className="size-4" />
+                  관리 <IconArrowUpRight className="size-4" />
                 </Button>
               </CardContent>
             </Card>
@@ -374,9 +376,9 @@ export default function CategoriesPage() {
               <Table className="min-w-[720px]">
                 <TableHeader>
                   <TableRow>
-                    <TableHead className="pl-6">Category</TableHead>
-                    <TableHead>Description</TableHead>
-                    <TableHead className="text-right">Products</TableHead>
+                    <TableHead className="pl-6">카테고리</TableHead>
+                    <TableHead>설명</TableHead>
+                    <TableHead className="text-right">상품</TableHead>
                     <TableHead className="w-10 pr-6" />
                   </TableRow>
                 </TableHeader>
@@ -393,7 +395,7 @@ export default function CategoriesPage() {
                           >
                             <cat.icon className="size-4" />
                           </span>
-                          <span className="font-medium">{cat.name}</span>
+                          <span className="font-medium">{commerceLabel(cat.name)}</span>
                         </div>
                       </TableCell>
                       <TableCell className="max-w-sm text-muted-foreground">
@@ -411,19 +413,19 @@ export default function CategoriesPage() {
                               className="size-8"
                             >
                               <IconDotsVertical className="size-4" />
-                              <span className="sr-only">Category actions</span>
+                              <span className="sr-only">카테고리 작업</span>
                             </Button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end">
                             <DropdownMenuItem onSelect={() => openEdit(cat)}>
-                              <IconPencil className="size-4" /> Edit
+                              <IconPencil className="size-4" /> 수정
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem
                               variant="destructive"
                               onSelect={() => setDeleteTarget(cat)}
                             >
-                              <IconTrash className="size-4" /> Delete
+                              <IconTrash className="size-4" /> 삭제
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
@@ -449,48 +451,48 @@ export default function CategoriesPage() {
           <form key={editing?.id ?? "new"} onSubmit={handleSubmit}>
             <DialogHeader>
               <DialogTitle>
-                {editing ? "Edit category" : "Add category"}
+                {editing ? "카테고리 수정" : "카테고리 추가"}
               </DialogTitle>
               <DialogDescription>
                 {editing
-                  ? "Update the details for this category."
-                  : "Create a new collection to group your products."}
+                  ? "카테고리 정보를 수정하세요."
+                  : "상품을 분류할 새 카테고리를 만드세요."}
               </DialogDescription>
             </DialogHeader>
             <div className="grid gap-4 py-4">
               <div className="space-y-2">
-                <Label htmlFor="cat-name">Name</Label>
+                <Label htmlFor="cat-name">이름</Label>
                 <Input
                   id="cat-name"
                   name="name"
-                  placeholder="e.g. Electronics"
+                  placeholder="예: 전자제품"
                   defaultValue={editing?.name ?? ""}
                   required
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="cat-description">Description</Label>
+                <Label htmlFor="cat-description">설명</Label>
                 <Textarea
                   id="cat-description"
                   name="description"
-                  placeholder="A short summary of what belongs in this category."
+                  placeholder="이 카테고리에 포함할 상품을 간단히 설명하세요."
                   defaultValue={editing?.description ?? ""}
                   rows={3}
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="cat-parent">Parent category</Label>
+                <Label htmlFor="cat-parent">상위 카테고리</Label>
                 <Select name="parent" defaultValue="none">
                   <SelectTrigger id="cat-parent" className="w-full">
-                    <SelectValue placeholder="Select a parent" />
+                    <SelectValue placeholder="상위 카테고리 선택" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="none">None (top level)</SelectItem>
+                    <SelectItem value="none">없음(최상위)</SelectItem>
                     {cats
                       .filter((c) => c.id !== editing?.id)
                       .map((c) => (
                         <SelectItem key={c.id} value={c.id}>
-                          {c.name}
+                          {commerceLabel(c.name)}
                         </SelectItem>
                       ))}
                   </SelectContent>
@@ -500,11 +502,11 @@ export default function CategoriesPage() {
             <DialogFooter>
               <DialogClose asChild>
                 <Button type="button" variant="outline">
-                  Cancel
+                  취소
                 </Button>
               </DialogClose>
               <Button type="submit">
-                {editing ? "Save changes" : "Create category"}
+                {editing ? "변경 사항 저장" : "카테고리 만들기"}
               </Button>
             </DialogFooter>
           </form>
@@ -519,7 +521,7 @@ export default function CategoriesPage() {
         name={deleteTarget?.name ?? "category"}
         description={
           deleteTarget
-            ? `This will permanently remove the ${deleteTarget.name} category (${deleteTarget.products} products will be uncategorized). This action cannot be undone.`
+            ? `${deleteTarget.name} 카테고리가 영구 삭제되며 상품 ${deleteTarget.products}개는 미분류 상태가 됩니다. 이 작업은 되돌릴 수 없습니다.`
             : undefined
         }
         onConfirm={() => {

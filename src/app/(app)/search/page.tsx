@@ -43,6 +43,7 @@ type Result = {
   key: string;
   type: ResultType;
   title: string;
+  keywords?: string;
   subtitle: string;
   href: string;
   avatar?: string;
@@ -59,43 +60,43 @@ const typeMeta: Record<
   }
 > = {
   customer: {
-    label: "Customer",
-    plural: "Customers",
+    label: "고객",
+    plural: "고객",
     icon: IconUser,
     tone: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
   },
   order: {
-    label: "Order",
-    plural: "Orders",
+    label: "주문",
+    plural: "주문",
     icon: IconShoppingCart,
     tone: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
   },
   product: {
-    label: "Product",
-    plural: "Products",
+    label: "상품",
+    plural: "상품",
     icon: IconPackage,
     tone: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
   },
   page: {
-    label: "Page",
-    plural: "Pages",
+    label: "페이지",
+    plural: "페이지",
     icon: IconFileDescription,
     tone: "bg-slate-500/10 text-slate-600 dark:text-slate-400",
   },
 };
 
 const navPages = [
-  { title: "Dashboard", path: "/dashboard", icon: IconLayoutDashboard },
-  { title: "Customers", path: "/customers", icon: IconUsers },
-  { title: "Orders", path: "/orders", icon: IconShoppingCart },
-  { title: "Products", path: "/products", icon: IconPackage },
-  { title: "Reports", path: "/reports", icon: IconReportAnalytics },
-  { title: "Roles & Permissions", path: "/roles", icon: IconShieldLock },
-  { title: "Team", path: "/team", icon: IconUsersGroup },
-  { title: "Integrations", path: "/integrations", icon: IconPlugConnected },
-  { title: "Invoices", path: "/invoices", icon: IconReceipt2 },
-  { title: "Notifications", path: "/notifications", icon: IconBell },
-  { title: "Settings", path: "/settings", icon: IconSettings },
+  { title: "Dashboard", localizedTitle: "대시보드", path: "/dashboard", icon: IconLayoutDashboard },
+  { title: "Customers", localizedTitle: "고객", path: "/customers", icon: IconUsers },
+  { title: "Orders", localizedTitle: "주문", path: "/orders", icon: IconShoppingCart },
+  { title: "Products", localizedTitle: "상품", path: "/products", icon: IconPackage },
+  { title: "Reports", localizedTitle: "보고서", path: "/reports", icon: IconReportAnalytics },
+  { title: "Roles & Permissions", localizedTitle: "역할 및 권한", path: "/roles", icon: IconShieldLock },
+  { title: "Team", localizedTitle: "팀", path: "/team", icon: IconUsersGroup },
+  { title: "Integrations", localizedTitle: "연동", path: "/integrations", icon: IconPlugConnected },
+  { title: "Invoices", localizedTitle: "청구서", path: "/invoices", icon: IconReceipt2 },
+  { title: "Notifications", localizedTitle: "알림", path: "/notifications", icon: IconBell },
+  { title: "Settings", localizedTitle: "설정", path: "/settings", icon: IconSettings },
 ];
 
 // Unified, deterministic index across the data sources.
@@ -127,8 +128,9 @@ const allResults: Result[] = [
   ...navPages.map((p) => ({
     key: `n-${p.path}`,
     type: "page" as const,
-    title: p.title,
+    title: p.localizedTitle,
     subtitle: p.path,
+    keywords: p.title,
     href: p.path,
   })),
 ];
@@ -186,7 +188,7 @@ export default function SearchPage() {
   const filtered = useMemo(() => {
     if (!q) return allResults;
     return allResults.filter((r) =>
-      `${r.title} ${r.subtitle}`.toLowerCase().includes(q)
+      `${r.title} ${r.subtitle} ${r.keywords ?? ""}`.toLowerCase().includes(q)
     );
   }, [q]);
 
@@ -208,18 +210,18 @@ export default function SearchPage() {
   );
 
   const tabs: { value: string; label: string }[] = [
-    { value: "all", label: "All" },
-    { value: "customer", label: "Customers" },
-    { value: "order", label: "Orders" },
-    { value: "product", label: "Products" },
-    { value: "page", label: "Pages" },
+    { value: "all", label: "전체" },
+    { value: "customer", label: "고객" },
+    { value: "order", label: "주문" },
+    { value: "product", label: "상품" },
+    { value: "page", label: "페이지" },
   ];
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Search results"
-        description="Find customers, orders, products and pages across the workspace."
+        title="검색 결과"
+        description="워크스페이스에서 고객, 주문, 상품, 페이지를 검색하세요."
       />
 
       <div className="relative">
@@ -227,8 +229,8 @@ export default function SearchPage() {
         <Input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search everything…"
-          aria-label="Search"
+          placeholder="전체 검색…"
+          aria-label="검색"
           className="h-12 pr-24 pl-12 text-base"
         />
         <div className="absolute right-3 top-1/2 flex -translate-y-1/2 items-center gap-2">
@@ -237,7 +239,7 @@ export default function SearchPage() {
               type="button"
               onClick={() => setQuery("")}
               className="flex size-6 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-              aria-label="Clear search"
+              aria-label="검색어 지우기"
             >
               <IconX className="size-4" />
             </button>
@@ -266,12 +268,11 @@ export default function SearchPage() {
             </TabsList>
           </div>
           <p className="text-sm text-muted-foreground">
-            {filtered.length.toLocaleString()} result
-            {filtered.length === 1 ? "" : "s"}
+            검색 결과 {filtered.length.toLocaleString()}건
             {q && (
               <>
                 {" "}
-                for <span className="font-medium text-foreground">“{query}”</span>
+                · 검색어 <span className="font-medium text-foreground">{query}</span>
               </>
             )}
           </p>
@@ -308,7 +309,7 @@ export default function SearchPage() {
                             onClick={() => setTab(type)}
                             className="mt-1 w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-primary transition-colors hover:bg-muted/50"
                           >
-                            Show {extra} more {meta.plural.toLowerCase()}
+                            {meta.plural} {extra}건 더 보기
                           </button>
                         )}
                       </CardContent>
@@ -339,11 +340,11 @@ function EmptyState({ query }: { query: string }) {
         <span className="mb-4 flex size-12 items-center justify-center rounded-full bg-muted text-muted-foreground">
           <IconSearch className="size-6" />
         </span>
-        <p className="text-base font-medium">No results found</p>
+        <p className="text-base font-medium">검색 결과가 없습니다</p>
         <p className="mt-1 max-w-sm text-sm text-muted-foreground">
           {query.trim()
-            ? `We couldn't find anything matching “${query.trim()}”. Try a different term or check your spelling.`
-            : "Start typing to search across customers, orders, products and pages."}
+            ? `‘${query.trim()}’에 해당하는 결과가 없습니다. 검색어 또는 철자를 확인해 주세요.`
+            : "고객, 주문, 상품 또는 페이지를 찾으려면 검색어를 입력하세요."}
         </p>
       </CardContent>
     </Card>

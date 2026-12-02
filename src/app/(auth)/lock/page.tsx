@@ -41,18 +41,18 @@ export default function LockPage() {
         <div className="space-y-1.5">
           <p className="font-medium">{currentUser.name}</p>
           <h1 className="text-2xl font-semibold tracking-tight">
-            Your session is locked
+            화면이 잠겼습니다
           </h1>
           <p className="text-sm text-muted-foreground">
-            Welcome back, {firstName}. Enter your password to unlock and pick up
-            right where you left off.
+            {firstName}님, 다시 오셨군요. 비밀번호를 입력해 잠금을 해제하고
+            이어서 작업하세요.
           </p>
         </div>
       </div>
 
       <form className="space-y-4">
         <div className="space-y-2">
-          <Label htmlFor="lock-password">Password</Label>
+          <Label htmlFor="lock-password">비밀번호</Label>
           <div className="relative">
             <Input
               id="lock-password"
@@ -65,7 +65,7 @@ export default function LockPage() {
               type="button"
               onClick={() => setShow((s) => !s)}
               className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground transition-colors hover:text-foreground"
-              aria-label={show ? "Hide password" : "Show password"}
+              aria-label={show ? "비밀번호 숨기기" : "비밀번호 보기"}
             >
               {show ? (
                 <IconEyeOff className="size-4" />
@@ -77,18 +77,18 @@ export default function LockPage() {
         </div>
         <Button asChild className="w-full">
           <Link href="/dashboard">
-            Unlock <IconArrowRight className="size-4" />
+            잠금 해제 <IconArrowRight className="size-4" />
           </Link>
         </Button>
       </form>
 
       <p className="text-center text-sm text-muted-foreground">
-        Not you?{" "}
+        계정이 다르신가요?{" "}
         <Link
           href="/login"
           className="font-medium text-foreground hover:underline"
         >
-          Sign in as a different user
+          다른 계정으로 로그인
         </Link>
       </p>
     </div>

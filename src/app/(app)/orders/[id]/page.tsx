@@ -1,3 +1,5 @@
+import { commerceLabel } from "@/app/(app)/orders/commerce-labels";
+
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -40,7 +42,7 @@ import { cn } from "@/lib/utils";
 import { orders, getOrderById, type Order } from "@/data";
 import { OrderActions } from "./order-actions";
 
-export const metadata = { title: "Order" };
+export const metadata = { title: "주문" };
 
 export function generateStaticParams() {
   return orders.map((o) => ({ id: o.id.replace("#", "") }));
@@ -61,7 +63,7 @@ const usd = (n: number) =>
   });
 
 const longDate = (d: Date | string) =>
-  new Date(d).toLocaleDateString("en-US", {
+  new Date(d).toLocaleDateString("ko-KR", {
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -101,20 +103,20 @@ const cities = [
 ];
 
 const accessoryCatalog = [
-  { name: "Extended warranty (2 yr)", unitPrice: 39 },
-  { name: "Express delivery upgrade", unitPrice: 18 },
-  { name: "Gift wrapping", unitPrice: 9 },
-  { name: "USB-C charging cable", unitPrice: 15 },
-  { name: "Protective carry case", unitPrice: 24 },
-  { name: "Setup & installation", unitPrice: 45 },
+  { name: "보증 연장(2년)", unitPrice: 39 },
+  { name: "특급 배송으로 변경", unitPrice: 18 },
+  { name: "선물 포장", unitPrice: 9 },
+  { name: "USB-C 충전 케이블", unitPrice: 15 },
+  { name: "휴대용 보호 케이스", unitPrice: 24 },
+  { name: "설정 및 설치", unitPrice: 45 },
 ];
 
 const timelineSteps = [
-  { label: "Order placed", desc: "We received the order", offset: 0, icon: IconShoppingBag },
-  { label: "Payment confirmed", desc: "Payment authorized", offset: 0, icon: IconCreditCard },
-  { label: "Processing", desc: "Preparing your items", offset: 1, icon: IconPackage },
-  { label: "Shipped", desc: "Handed to the carrier", offset: 2, icon: IconTruck },
-  { label: "Delivered", desc: "Arrived at destination", offset: 4, icon: IconCheck },
+  { label: "주문 완료", desc: "주문이 접수되었습니다", offset: 0, icon: IconShoppingBag },
+  { label: "결제 확인", desc: "결제가 승인되었습니다", offset: 0, icon: IconCreditCard },
+  { label: "처리 중", desc: "상품을 준비하고 있습니다", offset: 1, icon: IconPackage },
+  { label: "발송 완료", desc: "배송사에 상품을 인계했습니다", offset: 2, icon: IconTruck },
+  { label: "배송 완료", desc: "배송지에 도착했습니다", offset: 4, icon: IconCheck },
 ] as const;
 
 // How many steps are complete for each order status.
@@ -190,10 +192,10 @@ export default async function OrderDetailPage({
   const stage = stageByStatus[order.status];
 
   const tiles = [
-    { label: "Order total", value: usd(amount), hint: "Incl. tax & shipping", icon: IconReceipt },
-    { label: "Items", value: totalQty.toLocaleString("en-US"), hint: `${lineItems.length} product line${lineItems.length === 1 ? "" : "s"}`, icon: IconShoppingBag },
-    { label: "Payment", value: order.method, hint: isCard ? `•••• ${last4}` : "Linked account", icon: IconCreditCard },
-    { label: "Placed", value: longDate(order.date), hint: "Order date", icon: IconCalendar },
+    { label: "주문 합계", value: usd(amount), hint: "세금 및 배송비 포함", icon: IconReceipt },
+    { label: "상품", value: totalQty.toLocaleString("en-US"), hint: `상품 ${lineItems.length}종`, icon: IconShoppingBag },
+    { label: "결제", value: order.method, hint: isCard ? `•••• ${last4}` : "연결 계정", icon: IconCreditCard },
+    { label: "주문 접수", value: longDate(order.date), hint: "주문일", icon: IconCalendar },
   ];
 
   return (
@@ -204,7 +206,7 @@ export default async function OrderDetailPage({
           <Button variant="ghost" size="icon" className="size-9 shrink-0" asChild>
             <Link href="/orders">
               <IconArrowLeft className="size-4" />
-              <span className="sr-only">Back to orders</span>
+              <span className="sr-only">주문 목록으로</span>
             </Link>
           </Button>
           <div className="space-y-1.5">
@@ -213,11 +215,11 @@ export default async function OrderDetailPage({
                 {order.id}
               </h1>
               <Badge variant="secondary" className={orderStatusStyles[order.status]}>
-                {order.status}
+                {commerceLabel(order.status)}
               </Badge>
             </div>
             <p className="text-sm text-muted-foreground">
-              Placed {longDate(order.date)} · {totalQty} item{totalQty === 1 ? "" : "s"} · {usd(amount)}
+              주문 접수 {longDate(order.date)} · {totalQty}개 · {usd(amount)}
             </p>
           </div>
         </div>
@@ -248,10 +250,10 @@ export default async function OrderDetailPage({
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <IconShoppingBag className="size-4" /> Items
+                <IconShoppingBag className="size-4" /> 상품
               </CardTitle>
               <CardDescription>
-                {lineItems.length} product line{lineItems.length === 1 ? "" : "s"} in this order
+                이 주문에 포함된 상품 {lineItems.length}종
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -259,10 +261,10 @@ export default async function OrderDetailPage({
                 <Table>
                   <TableHeader>
                     <TableRow className="hover:bg-transparent">
-                      <TableHead className="h-9">Product</TableHead>
-                      <TableHead className="h-9 text-right">Qty</TableHead>
-                      <TableHead className="h-9 text-right">Unit price</TableHead>
-                      <TableHead className="h-9 text-right">Total</TableHead>
+                      <TableHead className="h-9">상품</TableHead>
+                      <TableHead className="h-9 text-right">수량</TableHead>
+                      <TableHead className="h-9 text-right">단가</TableHead>
+                      <TableHead className="h-9 text-right">합계</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -299,22 +301,22 @@ export default async function OrderDetailPage({
               <div className="flex justify-end">
                 <div className="w-full max-w-xs space-y-2 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Subtotal</span>
+                    <span className="text-muted-foreground">소계</span>
                     <span className="font-medium tabular-nums">{usd(subtotal)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Shipping</span>
+                    <span className="text-muted-foreground">배송</span>
                     <span className="font-medium tabular-nums">
-                      {shipping === 0 ? "Free" : usd(shipping)}
+                      {shipping === 0 ? "무료" : usd(shipping)}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Tax (8%)</span>
+                    <span className="text-muted-foreground">세금(8%)</span>
                     <span className="font-medium tabular-nums">{usd(tax)}</span>
                   </div>
                   <Separator />
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold">Total</span>
+                    <span className="font-semibold">합계</span>
                     <span className="text-xl font-semibold tracking-tight tabular-nums">
                       {usd(amount)}
                     </span>
@@ -330,7 +332,7 @@ export default async function OrderDetailPage({
           {/* Customer */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Customer</CardTitle>
+              <CardTitle className="text-base">고객</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-center gap-3">
@@ -362,7 +364,7 @@ export default async function OrderDetailPage({
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <IconMapPin className="size-4" /> Shipping address
+                <IconMapPin className="size-4" /> 배송지
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-1 text-sm">
@@ -374,7 +376,7 @@ export default async function OrderDetailPage({
               <p className="text-muted-foreground">
                 {place.city}, {place.state} {place.zip}
               </p>
-              <p className="text-muted-foreground">United States</p>
+              <p className="text-muted-foreground">미국</p>
             </CardContent>
           </Card>
 
@@ -382,7 +384,7 @@ export default async function OrderDetailPage({
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <IconCreditCard className="size-4" /> Payment
+                <IconCreditCard className="size-4" /> 결제
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -400,13 +402,13 @@ export default async function OrderDetailPage({
                   <p className="font-medium">{order.method}</p>
                   {isCard ? (
                     <p className="text-sm text-muted-foreground tabular-nums">
-                      •••• •••• •••• {last4} · Exp {expMonth}/27
+                      •••• •••• •••• {last4} · 만료 {expMonth}/27
                     </p>
                   ) : order.method === "PayPal" ? (
                     <p className="truncate text-sm text-muted-foreground">{email}</p>
                   ) : (
                     <p className="text-sm text-muted-foreground tabular-nums">
-                      Device account · •••• {last4}
+                      기기 계정 · •••• {last4}
                     </p>
                   )}
                 </div>
@@ -417,8 +419,8 @@ export default async function OrderDetailPage({
           {/* Timeline */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Timeline</CardTitle>
-              <CardDescription>Fulfilment progress for this order</CardDescription>
+              <CardTitle className="text-base">진행 내역</CardTitle>
+              <CardDescription>이 주문의 출고·배송 진행 상황</CardDescription>
             </CardHeader>
             <CardContent>
               <ol>
@@ -452,16 +454,16 @@ export default async function OrderDetailPage({
 
                   const rightText =
                     state === "failed"
-                      ? "Payment failed"
+                      ? "결제 실패"
                       : state === "pending"
-                        ? "Awaiting payment"
+                        ? "결제 대기"
                         : state === "done"
                           ? longDate(addDays(order.date, step.offset))
                           : state === "current"
                             ? i === timelineSteps.length - 1
-                              ? `Est. ${longDate(addDays(order.date, step.offset))}`
-                              : "In progress"
-                            : "Pending";
+                              ? `예정일 ${longDate(addDays(order.date, step.offset))}`
+                              : "진행 중"
+                            : "대기 중";
 
                   return (
                     <li key={step.label} className="relative flex gap-4 pb-6 last:pb-0">
@@ -497,12 +499,12 @@ export default async function OrderDetailPage({
 
               {order.status === "Refunded" && (
                 <div className="mt-1 rounded-md bg-slate-500/10 px-3 py-2 text-xs text-slate-600 dark:text-slate-400">
-                  Refunded {longDate(addDays(order.date, 6))} · {usd(amount)} returned to {order.method}.
+                  환불 완료 {longDate(addDays(order.date, 6))} · {order.method} 결제 수단으로 {usd(amount)} 환불
                 </div>
               )}
               {order.status === "Failed" && (
                 <div className="mt-1 rounded-md bg-rose-500/10 px-3 py-2 text-xs text-rose-600 dark:text-rose-400">
-                  Payment was declined. Ask the customer to retry with another method.
+                  결제가 거절되었습니다. 고객에게 다른 결제 수단을 사용하도록 안내하세요.
                 </div>
               )}
             </CardContent>

@@ -29,11 +29,14 @@ import {
   tickets,
   getTicketById,
   type TicketPriority,
+  ticketPriorityLabels,
+  ticketStatusLabels,
+  ticketCategoryLabel,
   type TicketStatus,
 } from "../tickets-data";
 import { ReplyBox } from "./reply-box";
 
-export const metadata = { title: "Ticket" };
+export const metadata = { title: "문의" };
 
 const priorityStyles: Record<TicketPriority, string> = {
   Low: "bg-slate-500/10 text-slate-600 dark:text-slate-400",
@@ -50,7 +53,7 @@ const statusStyles: Record<TicketStatus, string> = {
 };
 
 function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-US", {
+  return new Date(iso).toLocaleDateString("ko-KR", {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -77,32 +80,32 @@ export default async function TicketDetailPage({
   }[] = [
     {
       icon: IconFlag,
-      label: "Priority",
+      label: "우선순위",
       value: (
         <Badge variant="secondary" className={priorityStyles[ticket.priority]}>
-          {ticket.priority}
+          {ticketPriorityLabels[ticket.priority]}
         </Badge>
       ),
     },
     {
       icon: IconProgress,
-      label: "Status",
+      label: "상태",
       value: (
         <Badge variant="secondary" className={statusStyles[ticket.status]}>
-          {ticket.status}
+          {ticketStatusLabels[ticket.status]}
         </Badge>
       ),
     },
-    { icon: IconCategory, label: "Category", value: ticket.category },
-    { icon: IconUser, label: "Assignee", value: ticket.assignee },
+    { icon: IconCategory, label: "분류", value: ticketCategoryLabel(ticket.category) },
+    { icon: IconUser, label: "담당자", value: ticket.assignee },
     {
       icon: IconCalendarPlus,
-      label: "Created",
+      label: "등록일",
       value: formatDate(ticket.created),
     },
     {
       icon: IconClockHour4,
-      label: "Last updated",
+      label: "최근 업데이트",
       value: formatDate(ticket.updated),
     },
   ];
@@ -112,7 +115,7 @@ export default async function TicketDetailPage({
       {/* Back link */}
       <Button variant="ghost" size="sm" className="-ml-2 w-fit" asChild>
         <Link href="/support">
-          <IconArrowLeft className="size-4" /> Back to support
+          <IconArrowLeft className="size-4" /> 고객 지원으로 돌아가기
         </Link>
       </Button>
 
@@ -124,15 +127,15 @@ export default async function TicketDetailPage({
               {ticket.subject}
             </h1>
             <Badge variant="secondary" className={priorityStyles[ticket.priority]}>
-              {ticket.priority}
+              {ticketPriorityLabels[ticket.priority]}
             </Badge>
             <Badge variant="secondary" className={statusStyles[ticket.status]}>
-              {ticket.status}
+              {ticketStatusLabels[ticket.status]}
             </Badge>
           </div>
           <p className="text-sm text-muted-foreground tabular-nums">
-            {ticket.id} · Opened {formatDate(ticket.created)} ·{" "}
-            {ticket.category}
+            {ticket.id} · 등록일 {formatDate(ticket.created)} ·{" "}
+            {ticketCategoryLabel(ticket.category)}
           </p>
         </div>
       </div>
@@ -143,9 +146,9 @@ export default async function TicketDetailPage({
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <IconMessageCircle className="size-4" /> Conversation
+                <IconMessageCircle className="size-4" /> 대화
                 <span className="text-sm font-normal text-muted-foreground">
-                  · {ticket.messages.length} messages
+                  · 메시지 {ticket.messages.length}개
                 </span>
               </CardTitle>
             </CardHeader>
@@ -181,7 +184,7 @@ export default async function TicketDetailPage({
                               : "bg-slate-500/10 text-slate-600 dark:text-slate-400"
                           )}
                         >
-                          {isAgent ? "Agent" : "Customer"}
+                          {isAgent ? "상담원" : "고객"}
                         </Badge>
                         <span className="text-xs text-muted-foreground">
                           {m.time}
@@ -207,7 +210,7 @@ export default async function TicketDetailPage({
           <ReplyBox
             ticketId={ticket.id}
             agentName={
-              ticket.assignee === "Unassigned" ? "Support" : ticket.assignee
+              ticket.assignee === "미배정" ? "Support" : ticket.assignee
             }
             agentAvatar={ticket.assigneeAvatar}
           />
@@ -218,7 +221,7 @@ export default async function TicketDetailPage({
           {/* Requester */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Requester</CardTitle>
+              <CardTitle className="text-base">요청자</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-center gap-3">
@@ -249,7 +252,7 @@ export default async function TicketDetailPage({
               </div>
               <Button variant="outline" size="sm" className="w-full" asChild>
                 <a href={`mailto:${ticket.requesterEmail}`}>
-                  <IconMail className="size-4" /> Email customer
+                  <IconMail className="size-4" /> 고객에게 이메일 보내기
                 </a>
               </Button>
             </CardContent>
@@ -258,7 +261,7 @@ export default async function TicketDetailPage({
           {/* Details */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Details</CardTitle>
+              <CardTitle className="text-base">세부 정보</CardTitle>
             </CardHeader>
             <CardContent>
               <dl className="space-y-3.5">
@@ -281,7 +284,7 @@ export default async function TicketDetailPage({
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <IconTag className="size-4" /> Tags
+                <IconTag className="size-4" /> 태그
               </CardTitle>
             </CardHeader>
             <CardContent className="flex flex-wrap gap-2">

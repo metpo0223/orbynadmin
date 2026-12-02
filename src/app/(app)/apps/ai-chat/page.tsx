@@ -57,107 +57,96 @@ type Message = { id: string; role: Role; content: string };
 const firstName = currentUser.name.split(" ")[0];
 
 const MODELS = [
-  { id: "gpt-4o", name: "GPT-4o", tag: "OpenAI", hint: "Fast, great all-rounder" },
-  { id: "claude-3.5", name: "Claude 3.5 Sonnet", tag: "Anthropic", hint: "Best for writing & code" },
-  { id: "gemini", name: "Gemini 1.5 Pro", tag: "Google", hint: "Huge context window" },
+  { id: "gpt-4o", name: "GPT-4o", tag: "OpenAI", hint: "빠르고 다양한 용도에 적합" },
+  { id: "claude-3.5", name: "Claude 3.5 Sonnet", tag: "Anthropic", hint: "글쓰기와 코딩에 적합" },
+  { id: "gemini", name: "Gemini 1.5 Pro", tag: "Google", hint: "긴 문맥 처리" },
 ] as const;
 
 const SUGGESTIONS = [
   {
     icon: IconBulb,
-    title: "Brainstorm ideas",
-    prompt: "Give me 5 fresh growth ideas for a B2B SaaS onboarding flow.",
+    title: "아이디어 구상",
+    prompt: "B2B SaaS 온보딩에 활용할 새로운 성장 아이디어 5가지를 제안해 주세요.",
   },
   {
     icon: IconCode,
-    title: "Write some code",
-    prompt: "Write a typed useDebounce hook in React with proper cleanup on unmount.",
+    title: "코드 작성",
+    prompt: "타입이 지정되고 언마운트 시 정리 작업을 수행하는 React useDebounce 훅을 작성해 주세요.",
   },
   {
     icon: IconChartBar,
-    title: "Analyze the numbers",
-    prompt: "Summarize the key trends in our Q3 revenue and flag anything worth watching.",
+    title: "데이터 분석",
+    prompt: "3분기 매출의 주요 추이를 요약하고 주목할 점을 알려 주세요.",
   },
   {
     icon: IconPencil,
-    title: "Draft an email",
-    prompt: "Draft a warm, low-pressure follow-up email to a customer whose trial just expired.",
+    title: "이메일 초안 작성",
+    prompt: "체험 기간이 끝난 고객에게 보낼 친근하고 부담 없는 후속 이메일을 작성해 주세요.",
   },
 ] as const;
 
 const HISTORY: { label: string; items: string[] }[] = [
   {
-    label: "Today",
+    label: "오늘",
     items: [
-      "Refactor auth middleware",
-      "Q3 marketing copy directions",
-      "Explain vector databases simply",
+      "인증 미들웨어 리팩터링",
+      "3분기 마케팅 문구 방향",
+      "벡터 데이터베이스 쉽게 설명하기",
     ],
   },
   {
-    label: "Yesterday",
+    label: "어제",
     items: [
-      "SQL query optimization pass",
-      "Onboarding email sequence",
-      "React state management patterns",
+      "SQL 쿼리 최적화",
+      "온보딩 이메일 시리즈",
+      "React 상태 관리 패턴",
     ],
   },
   {
-    label: "Previous 7 days",
+    label: "최근 7일",
     items: [
-      "Trip itinerary — Kyoto in spring",
-      "Docker Compose for local dev",
-      "Feedback on my résumé draft",
+      "봄 교토 여행 일정",
+      "로컬 개발용 Docker Compose",
+      "이력서 초안 피드백",
     ],
   },
 ];
 
 // Canned, believable multi-paragraph replies. Cycled deterministically.
 const REPLIES: string[] = [
-  `Great question — here's how I'd approach it.
+  `목표부터 정리하고 작은 단위로 검증해 보세요.
 
-It helps to break this into a few clear stages so nothing slips through the cracks:
+1. **목표를 정의하세요.** 가장 먼저 달성해야 할 결과 하나를 적습니다.
+2. **제약을 확인하세요.** 마감일, API, 데이터 구조처럼 고정된 조건과 조정할 수 있는 조건을 구분합니다.
+3. **가장 작은 버전을 만드세요.** 아이디어가 처음부터 끝까지 작동하는지 확인할 수 있는 범위만 구현합니다.
 
-1. **Clarify the goal.** Write down the single outcome you actually want before touching anything else.
-2. **Map the constraints.** Note what's fixed — deadlines, APIs, data shape — versus what's still flexible.
-3. **Sketch the smallest version.** Build the thinnest slice that proves the idea works end to end.
+그다음에는 짧게 반복하면서 결과를 측정하세요.
 
-Once you have that foundation, iterate in short loops and measure as you go. A few things I'd keep an eye on:
+- 한 번에 검토할 수 있을 만큼 변경 범위를 작게 유지하세요.
+- 가정을 기록해 나중에 다시 확인하세요.
+- 실제 사용자에게 일찍 공개하고 응답을 다음 작업에 반영하세요.
 
-- Keep each change small enough to reason about in one sitting
-- Write assumptions down so you can revisit them later
-- Ship early to real users and let their feedback steer the next step
+현재 상황에 맞춰 구체적인 계획으로 정리해 드릴까요?`,
+  `바로 적용할 수 있는 형태로 정리했습니다.
 
-Want me to turn this into a concrete plan for your specific case?`,
+부수 효과를 줄이고 로직을 독립적으로 테스트할 수 있도록 **동작을 예측하기 쉽게** 구성했습니다. 빈 입력, 빠른 연속 업데이트, 언마운트 시 정리도 처리했습니다.
 
-  `Absolutely — here's a clean, production-ready version you can drop in.
+- 대부분의 앱에서는 코드를 읽기 쉽게 유지하는 편이 좋습니다.
+- 실행 빈도가 높다면 매 렌더링에서 다시 계산하지 않도록 결과를 메모이제이션할 수 있습니다.
 
-The key idea is to keep the logic **pure and predictable**: no hidden side effects, and everything is easy to test in isolation. I've also handled the edge cases you'll actually hit in practice — empty inputs, rapid updates, and cleanup on unmount.
+사용 중인 프레임워크를 알려 주시면 환경에 맞춰 조정해 드리겠습니다.`,
+  `**요약:** 성장세가 빨라지고 있지만, 성과는 일부 세그먼트에 집중되어 있습니다.
 
-A couple of notes on the tradeoffs:
+- **매출**은 기존 고객의 사용 확대에 힘입어 전 분기보다 크게 늘었습니다.
+- **신규 고객 수**는 안정적입니다. 유입 규모가 유지되는 가운데 수익성이 개선되고 있습니다.
+- **이탈률**은 소폭 하락했습니다. 최근 고객 유지 활동의 효과가 나타나고 있습니다.
 
-- It favors readability over micro-optimizations, which is the right call for the vast majority of apps.
-- If this ends up in a hot path, you can memoize the result so it isn't recomputed on every render.
+매출 증가가 소수 계정에 집중되어 있다면 한 곳의 이탈만으로도 분기 실적이 크게 변할 수 있습니다. 필요하시면 이런 시나리오를 따로 분석해 드리겠습니다.`,
+  `바로 보내거나 수정해 사용할 수 있는 이메일 초안을 작성했습니다.
 
-Tell me which framework you're on and I'll tailor it exactly to your setup.`,
+친근하고 부담 없는 말투로 고객이 얻을 수 있는 이점을 먼저 설명한 뒤, 간단한 다음 단계를 안내했습니다. 받는 사람이 바로 답할 수 있도록 요청 사항을 구체적으로 담았습니다.
 
-  `Here's the short version first, then the detail.
-
-**In one line:** the trend is healthy and accelerating, but the growth is concentrated in a handful of segments rather than spread evenly.
-
-Breaking it down:
-
-- **Revenue** is up meaningfully quarter over quarter, driven mostly by expansion inside existing accounts.
-- **New customer volume** is steady, which suggests your top-of-funnel is stable while monetization is improving.
-- **Churn** ticked down slightly — a good sign that recent retention work is starting to pay off.
-
-The one thing I'd watch is concentration risk: if a small number of accounts drive most of the upside, a single churn event could swing the whole quarter. Happy to model that scenario if it's useful.`,
-
-  `Done — here's a draft you can send as-is or tweak.
-
-I kept the tone **warm and low-pressure**, led with value rather than a hard ask, and gave them one clear, easy next step. People respond far better to a specific, small request than to an open-ended one.
-
-If you'd like, I can produce two more variants — a shorter one for busy readers and a slightly more formal one — so you can A/B test which lands best.`,
+원하시면 바쁜 독자를 위한 짧은 버전과 조금 더 격식 있는 버전을 각각 만들어 비교할 수 있습니다.`,
 ];
 
 // ---------------------------------------------------------------------------
@@ -352,15 +341,15 @@ export default function AiChatPage() {
   function copy(text: string) {
     navigator.clipboard
       ?.writeText(text)
-      .then(() => toast.success("Copied to clipboard"))
-      .catch(() => toast.error("Couldn't copy"));
+      .then(() => toast.success("클립보드에 복사했습니다."))
+      .catch(() => toast.error("복사하지 못했습니다."));
   }
 
   function shareChat() {
     navigator.clipboard
       ?.writeText("https://orbynadmin.com/ai/share/demo")
-      .then(() => toast.success("Share link copied to clipboard"))
-      .catch(() => toast.error("Couldn't copy"));
+      .then(() => toast.success("공유 링크를 클립보드에 복사했습니다."))
+      .catch(() => toast.error("복사하지 못했습니다."));
   }
 
   return (
@@ -369,7 +358,7 @@ export default function AiChatPage() {
         {/* Mobile backdrop for the history rail (fades in/out) */}
         <button
           type="button"
-          aria-label="Close history"
+          aria-label="대화 기록 닫기"
           className={cn(
             "absolute inset-0 z-10 bg-black/40 transition-opacity duration-300 md:hidden",
             railOpen ? "opacity-100" : "pointer-events-none opacity-0"
@@ -393,7 +382,7 @@ export default function AiChatPage() {
                 OrbynAdmin AI
               </p>
               <p className="truncate text-[11px] text-muted-foreground">
-                Assistant workspace
+                AI 도우미 작업 공간
               </p>
             </div>
           </div>
@@ -404,7 +393,7 @@ export default function AiChatPage() {
               className="w-full gap-2"
               variant="outline"
             >
-              <IconPlus className="size-4" /> New chat
+              <IconPlus className="size-4" /> 새 대화
             </Button>
           </div>
 
@@ -421,13 +410,13 @@ export default function AiChatPage() {
                       type="button"
                       onClick={() => {
                         setRailOpen(false);
-                        toast(`Opened “${title}”`, {
-                          description: "Saved chats aren't persisted in the demo.",
+                        toast(`‘${title}’ 대화를 열었습니다.`, {
+                          description: "데모에서는 대화 기록이 저장되지 않습니다.",
                         });
                       }}
                       className={cn(
                         "group flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm transition-colors hover:bg-muted",
-                        group.label === "Today" &&
+                        group.label === "오늘" &&
                           i === 0 &&
                           "bg-muted font-medium",
                       )}
@@ -450,14 +439,14 @@ export default function AiChatPage() {
             <div className="min-w-0 flex-1 leading-tight">
               <p className="truncate text-sm font-medium">{currentUser.name}</p>
               <p className="truncate text-[11px] text-muted-foreground">
-                Free plan
+                무료 요금제
               </p>
             </div>
             <Badge
               variant="secondary"
               className="bg-emerald-500/10 text-[11px] text-emerald-600 dark:text-emerald-400"
             >
-              Free
+              무료
             </Badge>
           </div>
         </aside>
@@ -473,13 +462,13 @@ export default function AiChatPage() {
               size="icon"
               className="md:hidden"
               onClick={() => setRailOpen(true)}
-              aria-label="Chat history"
+              aria-label="대화 기록"
             >
               <IconMenu2 className="size-4" />
             </Button>
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-medium tracking-tight">
-                {hasMessages ? messages[0].content : "New conversation"}
+                {hasMessages ? messages[0].content : "새 대화"}
               </p>
               <p className="truncate text-xs text-muted-foreground">
                 {activeModel.name}
@@ -490,7 +479,7 @@ export default function AiChatPage() {
               className="hidden gap-1 bg-emerald-500/10 text-emerald-600 sm:flex dark:text-emerald-400"
             >
               <span className="size-1.5 rounded-full bg-emerald-500" />
-              Online
+              온라인
             </Badge>
             <Button
               variant="ghost"
@@ -499,7 +488,7 @@ export default function AiChatPage() {
               onClick={shareChat}
             >
               <IconShare3 className="size-4" />
-              <span className="hidden sm:inline">Share</span>
+              <span className="hidden sm:inline">공유</span>
             </Button>
           </div>
 
@@ -521,26 +510,26 @@ export default function AiChatPage() {
                         <RichText text={m.content} />
                         <div className="-ml-1.5 flex items-center gap-0.5">
                           <IconAction
-                            label="Copy"
+                            label="복사"
                             icon={IconCopy}
                             onClick={() => copy(m.content)}
                           />
                           <IconAction
-                            label="Good response"
+                            label="좋은 답변"
                             icon={IconThumbUp}
-                            onClick={() => toast.success("Thanks for the feedback")}
+                            onClick={() => toast.success("의견을 보내 주셔서 감사합니다.")}
                           />
                           <IconAction
-                            label="Bad response"
+                            label="아쉬운 답변"
                             icon={IconThumbDown}
                             onClick={() =>
-                              toast("Feedback noted", {
-                                description: "We'll use it to improve replies.",
+                              toast("의견을 받았습니다.", {
+                                description: "보내 주신 의견을 답변 개선에 반영하겠습니다.",
                               })
                             }
                           />
                           <IconAction
-                            label="Regenerate"
+                            label="다시 생성"
                             icon={IconRefresh}
                             onClick={() => regenerate(m.id)}
                           />
@@ -567,10 +556,10 @@ export default function AiChatPage() {
               <div className="m-auto flex w-full max-w-2xl flex-col items-center px-4 py-8 text-center">
                 <AiAvatar className="mb-5 size-14 rounded-2xl [&_svg]:size-7" />
                 <h1 className="text-3xl font-semibold tracking-tight">
-                  How can I help you, {firstName}?
+                  무엇을 도와드릴까요, {firstName}?
                 </h1>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  Ask anything, or start with one of these.
+                  무엇이든 질문하거나 아래 예시에서 시작하세요.
                 </p>
 
                 <div className="mt-8 grid w-full grid-cols-1 gap-3 sm:grid-cols-2">
@@ -613,7 +602,7 @@ export default function AiChatPage() {
                       send(input);
                     }
                   }}
-                  placeholder={`Message ${activeModel.name}…`}
+                  placeholder={`${activeModel.name}에 메시지 보내기…`}
                   rows={1}
                   className="max-h-44 min-h-11 resize-none border-0 bg-transparent px-4 py-3 text-sm shadow-none focus-visible:ring-0 dark:bg-transparent"
                 />
@@ -625,16 +614,16 @@ export default function AiChatPage() {
                         size="icon"
                         className="size-8 text-muted-foreground"
                         onClick={() =>
-                          toast("Attach a file", {
-                            description: "File uploads aren't available in the demo.",
+                          toast("파일 첨부", {
+                            description: "데모에서는 파일을 업로드할 수 없습니다.",
                           })
                         }
                       >
                         <IconPaperclip className="size-4" />
-                        <span className="sr-only">Attach file</span>
+                        <span className="sr-only">파일 첨부</span>
                       </Button>
                     </TooltipTrigger>
-                    <TooltipContent>Attach file</TooltipContent>
+                    <TooltipContent>파일 첨부</TooltipContent>
                   </Tooltip>
                   <Tooltip>
                     <TooltipTrigger asChild>
@@ -643,16 +632,16 @@ export default function AiChatPage() {
                         size="icon"
                         className="size-8 text-muted-foreground"
                         onClick={() =>
-                          toast("Add an image", {
-                            description: "Image uploads aren't available in the demo.",
+                          toast("이미지 추가", {
+                            description: "데모에서는 이미지를 업로드할 수 없습니다.",
                           })
                         }
                       >
                         <IconPhoto className="size-4" />
-                        <span className="sr-only">Add image</span>
+                        <span className="sr-only">이미지 추가</span>
                       </Button>
                     </TooltipTrigger>
-                    <TooltipContent>Add image</TooltipContent>
+                    <TooltipContent>이미지 추가</TooltipContent>
                   </Tooltip>
 
                   {/* Model selector */}
@@ -672,7 +661,7 @@ export default function AiChatPage() {
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="start" className="w-64">
                       <DropdownMenuLabel className="flex items-center gap-2 text-xs text-muted-foreground">
-                        <IconWorld className="size-3.5" /> Choose a model
+                        <IconWorld className="size-3.5" /> 모델 선택
                       </DropdownMenuLabel>
                       <DropdownMenuSeparator />
                       {MODELS.map((m) => (
@@ -713,14 +702,13 @@ export default function AiChatPage() {
                       onClick={() => send(input)}
                     >
                       <IconArrowUp className="size-4" />
-                      <span className="sr-only">Send</span>
+                      <span className="sr-only">보내기</span>
                     </Button>
                   </div>
                 </div>
               </div>
               <p className="mt-2 text-center text-xs text-muted-foreground">
-                OrbynAdmin AI can make mistakes. Check important info before relying on
-                it.
+                OrbynAdmin AI의 답변에는 오류가 있을 수 있습니다. 중요한 정보는 다시 확인하세요.
               </p>
             </div>
           </div>

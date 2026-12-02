@@ -32,11 +32,11 @@ export default function AuthLayout({
           <div />
           <blockquote className="space-y-4">
             <p className="text-2xl font-medium leading-snug tracking-tight">
-              “OrbynAdmin has completely transformed how our team ships. The analytics
-              alone paid for itself in the first month.”
+              “OrbynAdmin을 도입한 뒤 팀이 제품을 출시하는 방식이 완전히 달라졌어요.
+              분석 기능만으로도 첫 달에 도입 비용을 회수했습니다.”
             </p>
             <footer className="text-sm text-white/70">
-              Sofia Rossi — Head of Growth, Northwind
+              Sofia Rossi, Northwind 성장 전략 책임자
             </footer>
           </blockquote>
           <div className="flex gap-8 border-t border-white/15 pt-6 text-sm text-white/70">
@@ -45,7 +45,7 @@ export default function AuthLayout({
                 <div className="text-2xl font-semibold text-white tabular-nums">
                   {(t.value / 1000).toFixed(1)}k
                 </div>
-                {t.source} users
+                {t.source} 유입 사용자
               </div>
             ))}
           </div>

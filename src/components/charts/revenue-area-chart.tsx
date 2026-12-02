@@ -10,8 +10,8 @@ import {
 import { revenueByMonth } from "@/data";
 
 const config = {
-  revenue: { label: "Revenue", color: "var(--chart-1)" },
-  profit: { label: "Profit", color: "var(--chart-2)" },
+  revenue: { label: "매출", color: "var(--chart-1)" },
+  profit: { label: "이익", color: "var(--chart-2)" },
 } satisfies ChartConfig;
 
 export function RevenueAreaChart() {

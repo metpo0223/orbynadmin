@@ -15,10 +15,10 @@ import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 
 const rules = [
-  { label: "At least 8 characters", test: (v: string) => v.length >= 8 },
-  { label: "One uppercase letter", test: (v: string) => /[A-Z]/.test(v) },
-  { label: "One number", test: (v: string) => /[0-9]/.test(v) },
-  { label: "One symbol", test: (v: string) => /[^A-Za-z0-9]/.test(v) },
+  { label: "8자 이상", test: (v: string) => v.length >= 8 },
+  { label: "영문 대문자 포함", test: (v: string) => /[A-Z]/.test(v) },
+  { label: "숫자 포함", test: (v: string) => /[0-9]/.test(v) },
+  { label: "특수 문자 포함", test: (v: string) => /[^A-Za-z0-9]/.test(v) },
 ];
 
 export default function ResetPasswordPage() {
@@ -36,29 +36,29 @@ export default function ResetPasswordPage() {
         <div className="mb-3 flex size-11 items-center justify-center rounded-xl border bg-card">
           <IconLock className="size-5" />
         </div>
-        <h1 className="text-2xl font-semibold tracking-tight">Set a new password</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">새 비밀번호 설정</h1>
         <p className="text-sm text-muted-foreground">
-          Your new password must be different from previously used passwords.
+          이전에 사용하지 않은 새 비밀번호를 입력하세요.
         </p>
       </div>
 
       <form className="space-y-4">
         <div className="space-y-2">
-          <Label htmlFor="password">New password</Label>
+          <Label htmlFor="password">새 비밀번호</Label>
           <div className="relative">
             <Input
               id="password"
               type={show ? "text" : "password"}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter a new password"
+              placeholder="새 비밀번호를 입력하세요"
               className="pr-10"
             />
             <button
               type="button"
               onClick={() => setShow((s) => !s)}
               className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-              aria-label={show ? "Hide password" : "Show password"}
+              aria-label={show ? "비밀번호 숨기기" : "비밀번호 보기"}
             >
               {show ? <IconEyeOff className="size-4" /> : <IconEye className="size-4" />}
             </button>
@@ -110,16 +110,16 @@ export default function ResetPasswordPage() {
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="confirm">Confirm password</Label>
+          <Label htmlFor="confirm">비밀번호 확인</Label>
           <Input
             id="confirm"
             type={show ? "text" : "password"}
             value={confirm}
             onChange={(e) => setConfirm(e.target.value)}
-            placeholder="Re-enter your password"
+            placeholder="비밀번호를 다시 입력하세요"
           />
           {confirm.length > 0 && !match && (
-            <p className="text-xs text-destructive">Passwords do not match.</p>
+            <p className="text-xs text-destructive">비밀번호가 일치하지 않습니다.</p>
           )}
         </div>
 
@@ -128,7 +128,7 @@ export default function ResetPasswordPage() {
           className="w-full"
           disabled={strength < 100 || !match}
         >
-          <Link href="/login">Reset password</Link>
+          <Link href="/login">비밀번호 재설정</Link>
         </Button>
       </form>
 
@@ -136,7 +136,7 @@ export default function ResetPasswordPage() {
         href="/login"
         className="flex items-center justify-center gap-2 text-sm text-muted-foreground hover:text-foreground"
       >
-        <IconArrowLeft className="size-4" /> Back to sign in
+        <IconArrowLeft className="size-4" /> 로그인으로 돌아가기
       </Link>
     </div>
   );

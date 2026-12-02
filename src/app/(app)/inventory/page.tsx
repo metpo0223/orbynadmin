@@ -1,5 +1,7 @@
 "use client";
 
+import { commerceLabel } from "@/app/(app)/orders/commerce-labels";
+
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import {
@@ -127,13 +129,13 @@ function AdjustStock({
     >
       <PopoverTrigger asChild>
         <Button variant="outline" size="sm">
-          <IconAdjustments className="size-4" /> Adjust
+          <IconAdjustments className="size-4" /> 조정
         </Button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-64">
         <div className="space-y-3">
           <div className="space-y-0.5">
-            <p className="font-medium">Adjust stock</p>
+            <p className="font-medium">재고 조정</p>
             <p className="truncate text-xs text-muted-foreground">{name}</p>
           </div>
           <div className="flex items-center gap-2">
@@ -142,7 +144,7 @@ function AdjustStock({
               size="icon"
               className="size-9 shrink-0"
               onClick={() => setDraft((d) => Math.max(0, d - 1))}
-              aria-label="Decrease stock"
+              aria-label="재고 줄이기"
             >
               <IconMinus className="size-4" />
             </Button>
@@ -160,31 +162,31 @@ function AdjustStock({
               size="icon"
               className="size-9 shrink-0"
               onClick={() => setDraft((d) => d + 1)}
-              aria-label="Increase stock"
+              aria-label="재고 늘리기"
             >
               <IconPlus className="size-4" />
             </Button>
           </div>
           <p className="text-xs text-muted-foreground tabular-nums">
             {delta === 0
-              ? "No change"
+              ? "변경 없음"
               : delta > 0
-                ? `+${delta} units`
-                : `${delta} units`}{" "}
-            · new level {draft}
+                ? `+${delta}개`
+                : `${delta}개`}{" "}
+            · 변경 후 재고 {draft}
           </p>
           <Button
             size="sm"
             className="w-full"
             onClick={() => {
               onApply(draft);
-              toast.success("Stock updated", {
-                description: `${name} set to ${draft} units.`,
+              toast.success("재고를 수정했습니다", {
+                description: `${name}의 재고를 ${draft}개로 설정했습니다.`,
               });
               setOpen(false);
             }}
           >
-            Update stock
+            재고 수정
           </Button>
         </div>
       </PopoverContent>
@@ -238,8 +240,8 @@ export default function InventoryPage() {
     const target = rows.find((r) => r.id === id);
     if (target && qty > 0) {
       setStock(id, target.stock + qty);
-      toast.success("Stock added", {
-        description: `Added ${qty} units to ${target.name}.`,
+      toast.success("재고를 추가했습니다", {
+        description: `${target.name}의 재고를 ${qty}개 추가했습니다.`,
       });
     }
     setAddOpen(false);
@@ -248,55 +250,55 @@ export default function InventoryPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Inventory"
-        description="Track stock levels, reorder points and SKU status."
+        title="재고"
+        description="SKU별 재고 수량, 재주문 기준 및 상태를 확인하세요."
       >
         <Button
           variant="outline"
           onClick={() =>
-            toast.success("Import started", {
-              description: "Upload a CSV to bulk-update stock levels.",
+            toast.success("가져오기를 시작했습니다", {
+              description: "CSV를 업로드해 재고 수량을 일괄 수정하세요.",
             })
           }
         >
-          <IconUpload className="size-4" /> Import
+          <IconUpload className="size-4" /> 가져오기
         </Button>
         <Button
           variant="outline"
           onClick={() =>
-            toast.success("Export ready", {
-              description: "Your inventory report is downloading as CSV.",
+            toast.success("내보낼 파일이 준비되었습니다", {
+              description: "재고 보고서를 CSV로 다운로드하고 있습니다.",
             })
           }
         >
-          <IconDownload className="size-4" /> Export
+          <IconDownload className="size-4" /> 내보내기
         </Button>
         <Button onClick={() => setAddOpen(true)}>
-          <IconPlus className="size-4" /> Add stock
+          <IconPlus className="size-4" /> 재고 추가
         </Button>
       </PageHeader>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatTile
-          label="Total SKUs"
+          label="전체 SKU"
           value={stats.total.toLocaleString()}
           icon={IconBox}
           tone="bg-blue-500/10 text-blue-600 dark:text-blue-400"
         />
         <StatTile
-          label="In stock"
+          label="재고 있음"
           value={stats.inStock.toLocaleString()}
           icon={IconCircleCheck}
           tone="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
         />
         <StatTile
-          label="Low stock"
+          label="재고 부족"
           value={stats.low.toLocaleString()}
           icon={IconAlertTriangle}
           tone="bg-amber-500/10 text-amber-600 dark:text-amber-400"
         />
         <StatTile
-          label="Out of stock"
+          label="품절"
           value={stats.out.toLocaleString()}
           icon={IconCircleX}
           tone="bg-rose-500/10 text-rose-600 dark:text-rose-400"
@@ -312,24 +314,24 @@ export default function InventoryPage() {
                 <Input
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search by product or SKU…"
+                  placeholder="상품명 또는 SKU 검색…"
                   className="pl-9"
                 />
               </div>
               <Select value={status} onValueChange={setStatus}>
                 <SelectTrigger className="w-full sm:w-44">
-                  <SelectValue placeholder="Status" />
+                  <SelectValue placeholder="상태" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All statuses</SelectItem>
-                  <SelectItem value="In Stock">In Stock</SelectItem>
-                  <SelectItem value="Low Stock">Low Stock</SelectItem>
-                  <SelectItem value="Out of Stock">Out of Stock</SelectItem>
+                  <SelectItem value="all">전체 상태</SelectItem>
+                  <SelectItem value="In Stock">재고 있음</SelectItem>
+                  <SelectItem value="Low Stock">재고 부족</SelectItem>
+                  <SelectItem value="Out of Stock">품절</SelectItem>
                 </SelectContent>
               </Select>
             </div>
             <p className="text-sm text-muted-foreground">
-              {filtered.length} SKU{filtered.length === 1 ? "" : "s"}
+              SKU {filtered.length}개
             </p>
           </div>
 
@@ -337,13 +339,13 @@ export default function InventoryPage() {
             <Table className="min-w-[840px]">
               <TableHeader>
                 <TableRow>
-                  <TableHead className="pl-6">Product</TableHead>
+                  <TableHead className="pl-6">상품</TableHead>
                   <TableHead>SKU</TableHead>
-                  <TableHead>Category</TableHead>
-                  <TableHead className="text-right">Stock</TableHead>
-                  <TableHead className="text-right">Reorder point</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead className="pr-6 text-right">Actions</TableHead>
+                  <TableHead>카테고리</TableHead>
+                  <TableHead className="text-right">재고</TableHead>
+                  <TableHead className="text-right">재주문 기준 수량</TableHead>
+                  <TableHead>상태</TableHead>
+                  <TableHead className="pr-6 text-right">작업</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -368,7 +370,7 @@ export default function InventoryPage() {
                         {r.id}
                       </TableCell>
                       <TableCell className="text-muted-foreground">
-                        {r.category}
+                        {commerceLabel(r.category)}
                       </TableCell>
                       <TableCell className="text-right font-medium tabular-nums">
                         {r.stock.toLocaleString()}
@@ -378,7 +380,7 @@ export default function InventoryPage() {
                       </TableCell>
                       <TableCell>
                         <Badge variant="secondary" className={statusStyles[s]}>
-                          {s}
+                          {commerceLabel(s)}
                         </Badge>
                       </TableCell>
                       <TableCell className="pr-6 text-right">
@@ -398,7 +400,7 @@ export default function InventoryPage() {
                       className="py-12 text-center text-muted-foreground"
                     >
                       <IconPackage className="mx-auto mb-2 size-6 opacity-50" />
-                      No SKUs match your filters.
+                      조건에 맞는 SKU가 없습니다.
                     </TableCell>
                   </TableRow>
                 )}
@@ -413,17 +415,17 @@ export default function InventoryPage() {
         <DialogContent>
           <form onSubmit={handleAddStock}>
             <DialogHeader>
-              <DialogTitle>Add stock</DialogTitle>
+              <DialogTitle>재고 추가</DialogTitle>
               <DialogDescription>
-                Receive inventory and top up a SKU&apos;s stock level.
+                입고된 수량을 SKU 재고에 추가하세요.
               </DialogDescription>
             </DialogHeader>
             <div className="grid gap-4 py-4">
               <div className="space-y-2">
-                <Label htmlFor="stock-product">Product</Label>
+                <Label htmlFor="stock-product">상품</Label>
                 <Select name="product" defaultValue={rows[0]?.id}>
                   <SelectTrigger id="stock-product" className="w-full">
-                    <SelectValue placeholder="Select a product" />
+                    <SelectValue placeholder="상품 선택" />
                   </SelectTrigger>
                   <SelectContent>
                     {rows.map((r) => (
@@ -435,7 +437,7 @@ export default function InventoryPage() {
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="stock-qty">Quantity to add</Label>
+                <Label htmlFor="stock-qty">추가 수량</Label>
                 <Input
                   id="stock-qty"
                   name="qty"
@@ -450,11 +452,11 @@ export default function InventoryPage() {
             <DialogFooter>
               <DialogClose asChild>
                 <Button type="button" variant="outline">
-                  Cancel
+                  취소
                 </Button>
               </DialogClose>
               <Button type="submit">
-                <IconPlus className="size-4" /> Add stock
+                <IconPlus className="size-4" /> 재고 추가
               </Button>
             </DialogFooter>
           </form>

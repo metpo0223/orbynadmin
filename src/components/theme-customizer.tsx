@@ -138,7 +138,7 @@ export function CustomizerButton() {
       variant="ghost"
       size="icon"
       className="rounded-full"
-      aria-label="Customize theme"
+      aria-label="테마 설정"
       onClick={() => setOpen(true)}
     >
       <IconPalette className="size-5" />
@@ -199,8 +199,8 @@ export function ThemeCustomizer() {
   function copyConfig() {
     const css = buildThemeCss(config);
     navigator.clipboard.writeText(css).then(
-      () => toast.success("Theme copied", { description: "Paste it into your globals.css" }),
-      () => toast.error("Could not copy to clipboard")
+      () => toast.success("테마 설정을 복사했습니다.", { description: "globals.css에 붙여넣으세요." }),
+      () => toast.error("클립보드에 복사하지 못했습니다.")
     );
   }
 
@@ -208,29 +208,29 @@ export function ThemeCustomizer() {
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetContent className="flex w-full flex-col gap-0 p-0 sm:max-w-sm">
         <SheetHeader className="shrink-0 border-b">
-          <SheetTitle>Customize</SheetTitle>
+          <SheetTitle>테마 설정</SheetTitle>
           <SheetDescription>
-            Tune the theme and copy the config into your project.
+            테마를 조정하고 설정을 복사해 프로젝트에 적용할 수 있습니다.
           </SheetDescription>
         </SheetHeader>
 
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
           <div className="space-y-6 p-4">
-            <Section label="Mode">
+            <Section label="화면 모드">
               <div className="grid grid-cols-3 gap-2">
                 <OptionButton active={theme === "light"} onClick={() => setTheme("light")}>
-                  <IconSun className="size-4" /> Light
+                  <IconSun className="size-4" /> 밝게
                 </OptionButton>
                 <OptionButton active={theme === "dark"} onClick={() => setTheme("dark")}>
-                  <IconMoon className="size-4" /> Dark
+                  <IconMoon className="size-4" /> 어둡게
                 </OptionButton>
                 <OptionButton active={theme === "system"} onClick={() => setTheme("system")}>
-                  <IconDeviceDesktop className="size-4" /> Auto
+                  <IconDeviceDesktop className="size-4" /> 자동
                 </OptionButton>
               </div>
             </Section>
 
-            <Section label="Accent color">
+            <Section label="강조 색상">
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-2">
                 {accents.map((a) => (
                   <button
@@ -254,7 +254,7 @@ export function ThemeCustomizer() {
               </div>
             </Section>
 
-            <Section label="Radius">
+            <Section label="모서리 둥글기">
               <div className="grid grid-cols-6 gap-2">
                 {radii.map((r) => (
                   <OptionButton
@@ -268,7 +268,7 @@ export function ThemeCustomizer() {
               </div>
             </Section>
 
-            <Section label="Font">
+            <Section label="글꼴">
               <div className="grid grid-cols-2 gap-2">
                 {fonts.map((f) => (
                   <OptionButton
@@ -284,7 +284,7 @@ export function ThemeCustomizer() {
 
             <Separator />
 
-            <Section label="Sidebar style">
+            <Section label="사이드바 스타일">
               <div className="grid grid-cols-3 gap-2">
                 {sidebarVariants.map((v) => (
                   <OptionButton
@@ -300,7 +300,7 @@ export function ThemeCustomizer() {
               </div>
             </Section>
 
-            <Section label="Sidebar collapse">
+            <Section label="사이드바 접기 방식">
               <div className="grid grid-cols-2 gap-2">
                 {collapsibleModes.map((m) => (
                   <OptionButton
@@ -316,7 +316,7 @@ export function ThemeCustomizer() {
               </div>
             </Section>
 
-            <Section label="Content layout">
+            <Section label="콘텐츠 배치">
               <div className="grid grid-cols-2 gap-2">
                 {contentLayouts.map((l) => (
                   <OptionButton
@@ -336,10 +336,10 @@ export function ThemeCustomizer() {
 
         <div className="flex shrink-0 gap-2 border-t p-4">
           <Button variant="outline" className="flex-1" onClick={reset}>
-            Reset
+            초기화
           </Button>
           <Button className="flex-1" onClick={copyConfig}>
-            <IconCopy className="size-4" /> Copy config
+            <IconCopy className="size-4" /> 설정 복사
           </Button>
         </div>
       </SheetContent>
